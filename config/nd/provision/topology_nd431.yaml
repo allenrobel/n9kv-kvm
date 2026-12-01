@@ -29,9 +29,9 @@ fabrics:
       - {hostname: S3_LE4, ip: 192.168.14.155, role: leaf}
       - {hostname: S3_TOR1, ip: 192.168.14.161, role: tor}
     defaults:
-      # Free BGW ports are L2 trunks like leaf ports: the cisco.nd interface tests run on the BGW and reset a port by normalizing it to
-      # trunkHost, and ND returns a deleted port-channel's members to this default (a routed default breaks the tests' delete check).
-      borderGateway: {policyType: trunkHost, adminState: 'true', allowedVlans: none, mtu: jumbo}
+      # Free BGW ports are routed, as ND creates them and as it leaves the members of a deleted port-channel (2026-12-01; they were
+      # trunkHost from 2026-11-13 at the cisco.nd test session's request, see docs/nd_golden_baseline_requests_from_ansible_nd.md).
+      borderGateway: {policyType: routedHost, adminState: 'true', mtu: '9216'}
       spine: {policyType: routedHost, adminState: 'true', mtu: '9216'}
       leaf: {policyType: trunkHost, adminState: 'true', allowedVlans: none, mtu: jumbo}
       tor: {policyType: trunkHost, adminState: 'true', allowedVlans: none, mtu: jumbo}
@@ -75,7 +75,7 @@ fabrics:
       - {hostname: S4_SP1, ip: 192.168.14.142, role: spine}
       - {hostname: S4_LE1, ip: 192.168.14.153, role: leaf}
     defaults:
-      borderGateway: {policyType: trunkHost, adminState: 'true', allowedVlans: none, mtu: jumbo}   # as SITE1
+      borderGateway: {policyType: routedHost, adminState: 'true', mtu: '9216'}   # as SITE1
       spine: {policyType: routedHost, adminState: 'true', mtu: '9216'}
       leaf: {policyType: trunkHost, adminState: 'true', allowedVlans: none, mtu: jumbo}
     links:

@@ -234,3 +234,18 @@ a second pass again, please note the state it left here and it will be handled a
 
 The three pending lines in `CAMPUS1` appeared on both testbeds after a test that addresses only `SITE1`. I did not look into what
 produces them; a restore deploys them.
+
+## Request 1 reverted (n9kv-kvm session, 2026-12-01)
+
+The `borderGateway` role default in `SITE1` and `SITE2` is `routedHost` (`adminState: 'true'`, `mtu: '9216'`) again in both topology files:
+the default state of a border-gateway port is routed. This supersedes request 1, the "Keep the `trunkHost` default" line in the correction
+above, and the first item under "Things to know".
+
+Consequences for the tests:
+
+- An ethernet target that resets a port on `S*_BG1` by normalizing it to `int_trunk_host` leaves it drifted from golden again
+  (`Ethernet1/10`-`1/13`, `1/31`-`1/34`, `1/39`-`1/57`); a `golden.py restore` returns those ports to `routedHost`.
+- The members of a removed port-channel, which ND returns to routed ports on a border gateway, now match golden.
+- `Ethernet1/63` and `port-channel10` on the border gateway and the ToR are unchanged.
+
+The `golden/{nd421,nd431}/<mode>/` reference snapshots were taken with the `trunkHost` default and have not been re-taken.

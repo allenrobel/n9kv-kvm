@@ -2325,7 +2325,7 @@
           }
         }
       },
-      "interfaceName": "Ethernet1/9",
+      "interfaceName": "Ethernet1/10",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -2373,7 +2373,7 @@
           }
         }
       },
-      "interfaceName": "Ethernet1/10",
+      "interfaceName": "Ethernet1/9",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",

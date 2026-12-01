@@ -2156,6 +2156,7 @@
         "networkOS": {
           "networkOSType": "nx-os",
           "policy": {
+            "accessVlan": 2,
             "adminState": true,
             "bpduFilter": "default",
             "bpduGuard": "default",

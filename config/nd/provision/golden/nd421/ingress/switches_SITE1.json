@@ -42,7 +42,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "92IAYR41NF3",
       "switchRole": "borderGateway",
-      "systemUpTime": "14 days, 05:38:21",
+      "systemUpTime": "02:11:54",
       "vpcConfigured": false
     },
     {
@@ -81,7 +81,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9UDEG98YLEY",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:39:07",
+      "systemUpTime": "02:13:31",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -130,7 +130,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9C68L63CT9E",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:38:28",
+      "systemUpTime": "02:12:37",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -169,7 +169,7 @@
       },
       "advisoryLevel": "none",
       "alertSuspend": "disabled",
-      "anomalyLevel": "healthy",
+      "anomalyLevel": "minor",
       "fabricManagementIp": "192.168.12.154",
       "fabricName": "SITE1",
       "fabricType": "vxlanIbgp",
@@ -179,7 +179,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "92615XPSM8T",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:37:45",
+      "systemUpTime": "02:13:25",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -218,7 +218,7 @@
       },
       "advisoryLevel": "none",
       "alertSuspend": "disabled",
-      "anomalyLevel": "healthy",
+      "anomalyLevel": "minor",
       "fabricManagementIp": "192.168.12.155",
       "fabricName": "SITE1",
       "fabricType": "vxlanIbgp",
@@ -228,7 +228,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "967H2HM3169",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:38:11",
+      "systemUpTime": "02:13:22",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -277,7 +277,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9N3T3ATJWN8",
       "switchRole": "spine",
-      "systemUpTime": "14 days, 05:36:54",
+      "systemUpTime": "02:12:32",
       "vpcConfigured": false
     },
     {
@@ -316,7 +316,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9WO9329PPCP",
       "switchRole": "tor",
-      "systemUpTime": "14 days, 05:36:59",
+      "systemUpTime": "02:13:16",
       "vpcConfigured": false
     }
   ]

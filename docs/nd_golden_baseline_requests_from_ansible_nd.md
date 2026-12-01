@@ -248,4 +248,5 @@ Consequences for the tests:
 - The members of a removed port-channel, which ND returns to routed ports on a border gateway, now match golden.
 - `Ethernet1/63` and `port-channel10` on the border gateway and the ToR are unchanged.
 
-The `golden/{nd421,nd431}/<mode>/` reference snapshots were taken with the `trunkHost` default and have not been re-taken.
+All four `golden/{nd421,nd431}/<mode>/` reference snapshots were re-taken on 2026-12-01 with the routed default: each controller was dumped in
+ingress, converted to multicast with `golden.py convert`, dumped, and converted back to ingress, with zero drift after every step.

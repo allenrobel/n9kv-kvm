@@ -42,7 +42,7 @@
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV1701",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 06:28:14",
+      "systemUpTime": "02:14:57",
       "vpcConfigured": false
     },
     {
@@ -81,7 +81,7 @@
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV1702",
       "switchRole": "spine",
-      "systemUpTime": "14 days, 06:28:14",
+      "systemUpTime": "02:14:57",
       "vpcConfigured": false
     },
     {
@@ -120,7 +120,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "92IAYR41NF3",
       "switchRole": "borderGateway",
-      "systemUpTime": "14 days, 05:38:17",
+      "systemUpTime": "02:11:48",
       "vpcConfigured": false
     },
     {
@@ -159,7 +159,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9UDEG98YLEY",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:39:03",
+      "systemUpTime": "02:13:24",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -208,7 +208,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9C68L63CT9E",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:38:23",
+      "systemUpTime": "02:12:30",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -247,7 +247,7 @@
       },
       "advisoryLevel": "none",
       "alertSuspend": "disabled",
-      "anomalyLevel": "healthy",
+      "anomalyLevel": "minor",
       "fabricManagementIp": "192.168.12.154",
       "fabricName": "SITE1",
       "fabricType": "vxlanIbgp",
@@ -257,7 +257,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "92615XPSM8T",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:37:41",
+      "systemUpTime": "02:13:18",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -296,7 +296,7 @@
       },
       "advisoryLevel": "none",
       "alertSuspend": "disabled",
-      "anomalyLevel": "healthy",
+      "anomalyLevel": "minor",
       "fabricManagementIp": "192.168.12.155",
       "fabricName": "SITE1",
       "fabricType": "vxlanIbgp",
@@ -306,7 +306,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "967H2HM3169",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:38:07",
+      "systemUpTime": "02:13:15",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -355,7 +355,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9N3T3ATJWN8",
       "switchRole": "spine",
-      "systemUpTime": "14 days, 05:36:50",
+      "systemUpTime": "02:12:25",
       "vpcConfigured": false
     },
     {
@@ -394,7 +394,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9WO9329PPCP",
       "switchRole": "tor",
-      "systemUpTime": "14 days, 05:36:55",
+      "systemUpTime": "02:13:09",
       "vpcConfigured": false
     },
     {
@@ -433,7 +433,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9FHI8FTNWEW",
       "switchRole": "borderGateway",
-      "systemUpTime": "14 days, 05:37:01",
+      "systemUpTime": "02:12:49",
       "vpcConfigured": false
     },
     {
@@ -472,7 +472,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9MFE5PGFUJC",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:09:38",
+      "systemUpTime": "02:11:55",
       "vpcConfigured": false
     },
     {
@@ -511,7 +511,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9X7M368D5G2",
       "switchRole": "spine",
-      "systemUpTime": "14 days, 05:36:32",
+      "systemUpTime": "02:12:20",
       "vpcConfigured": false
     },
     {
@@ -550,7 +550,7 @@
       "softwareVersion": "17.15.5",
       "switchId": "9S3F1H79UZU",
       "switchRole": "coreRouter",
-      "systemUpTime": "14 days, 06:31:14",
+      "systemUpTime": "02:17:57",
       "vpcConfigured": false
     }
   ]

@@ -42,7 +42,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9FHI8FTNWEW",
       "switchRole": "borderGateway",
-      "systemUpTime": "14 days, 05:37:13",
+      "systemUpTime": "02:13:05",
       "vpcConfigured": false
     },
     {
@@ -81,7 +81,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9MFE5PGFUJC",
       "switchRole": "leaf",
-      "systemUpTime": "14 days, 05:09:51",
+      "systemUpTime": "02:12:12",
       "vpcConfigured": false
     },
     {
@@ -120,7 +120,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9X7M368D5G2",
       "switchRole": "spine",
-      "systemUpTime": "14 days, 05:36:44",
+      "systemUpTime": "02:12:37",
       "vpcConfigured": false
     }
   ]

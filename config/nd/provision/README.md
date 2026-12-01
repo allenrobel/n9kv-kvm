@@ -103,7 +103,8 @@ Rules:
   and a `PUT` on it is ignored, so the repair is two ops per member copy: `put_network_ir` (PUT the live copy with `enableIr: true`), then
   `deploy_network_ir` (`networkActions/deploy` for that network on the switches it is attached to). The deploy is its own action so it always runs
   after the PUT and after any attach. A copy attached nowhere gets the PUT alone.
-- The baseline for a free border-gateway port is `trunkHost` (`allowedVlans: none`, `mtu: jumbo`), like a leaf port. `Ethernet1/63` (`routedHost`,
+- The baseline for a free border-gateway port is `routedHost` (MTU 9216), like a spine port and as ND creates it. It was `trunkHost` from 2026-11-13
+  to 2026-12-01; the `golden/` reference snapshots still record that. `Ethernet1/63` (`routedHost`,
   MTU 9216) and `port-channel10` (`l3Po`, MTU 9216, "Routed subinterface parent for integration tests") are pinned on the SITE1 ToR and border gateway as
   subinterface parents for the `cisco.nd` integration tests.
 - `golden/{nd421,nd431}/<mode>/` are reference snapshots only; the topology yaml is the golden.

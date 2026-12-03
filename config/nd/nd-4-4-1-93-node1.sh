@@ -23,9 +23,13 @@ if [ "$(virsh -c qemu:///system domstate $ND_RETIRED 2>/dev/null)" = "running" ]
 fi
 mkdir $ND_INSTALL_DIR
 qemu-img create -f qcow2 -F qcow2 -b $ND_SOURCE_DIR/$ND_IMAGE $ND_INSTALL_DIR/$ND_DISK1_IMAGE
-qemu-img create -f qcow2 $ND_INSTALL_DIR/$ND_DISK2_IMAGE 500G
-sudo virt-install --name $ND_NAME \
-    --vcpus 16 --ram 96000 --osinfo linux2020 \
+# ND 4.4 refuses to bootstrap the "app" virtual profile (16 vCPU / 64 GB / 550 GB) that earlier scripts used:
+# "Current virtual profile is not allowed for fresh install". This is the "data" profile: 32 vCPU / 128 GB / 3 TB.
+# The data disk is sparse; the volume holding ND_INSTALL_DIR is smaller than 3 TB, so watch its free space.
+qemu-img create -f qcow2 $ND_INSTALL_DIR/$ND_DISK2_IMAGE 3072G
+# No sudo: members of the libvirt group can define system domains, so the script can be run unattended.
+virt-install --connect qemu:///system --name $ND_NAME \
+    --vcpus 32 --ram 131072 --osinfo linux2020 \
     --graphics none \
     --disk path=$ND_INSTALL_DIR/$ND_DISK1_IMAGE \
     --disk path=$ND_INSTALL_DIR/$ND_DISK2_IMAGE \

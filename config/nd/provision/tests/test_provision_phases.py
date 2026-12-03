@@ -1290,3 +1290,72 @@ def test_main_rejects_a_mode_for_a_topology_without_replication_modes(capsys):
         provision.main(["--topology", str(fixture), "--replication-mode", "ingress", "--dry-run"])
 
     assert exc.value.code == 2
+
+
+class _StubClientImporting(StubClient):
+    """GET /fabrics/SITE1/switches lists S1_BG1 in the states ND 4.4.1.93 showed for a VXLAN fabric import, one per read,
+    repeating the last: listed at once in systemMode "migration", then "normal" but discoveryStatus "unreachable"
+    while the switch reloads after its write-erase, then reachable again. configSave answers HTTP 500 "Switch import
+    is not yet completed" until then."""
+
+    def __init__(self, states: list[tuple[str, str]]) -> None:
+        super().__init__()
+        self.states = states
+        self.reads = 0
+
+    def get(self, path: str, params: dict | None = None):
+        if path != "/fabrics/SITE1/switches":
+            return super().get(path, params)
+        self.calls.append(("GET", path, params))
+        mode, discovery = self.states[min(self.reads, len(self.states) - 1)]
+        self.reads += 1
+        return {"switches": [{"hostname": "S1_BG1", "serialNumber": "SN-BG1", "additionalData": {"systemMode": mode, "discoveryStatus": discovery}}]}
+
+
+def test_wait_for_switches_waits_until_the_import_is_over_and_the_switch_is_reachable_again():
+    client = _StubClientImporting([("migration", "ok"), ("migration", "unreachable"), ("normal", "unreachable"), ("normal", "ok")])
+    Provisioner(client, _topo()).wait_for_switches("SITE1", ["S1_BG1"])
+    assert client.reads == 4
+
+
+@pytest.mark.parametrize("state", [("migration", "ok"), ("normal", "unreachable")])
+def test_wait_for_switches_times_out_naming_the_switches_still_importing(state):
+    client = _StubClientImporting([state])
+    with pytest.raises(TimeoutError, match=rf"SITE1: switches still importing: \{{'S1_BG1': 'systemMode {state[0]}, discoveryStatus {state[1]}'\}}"):
+        Provisioner(client, _topo()).wait_for_switches("SITE1", ["S1_BG1"], timeout=0.05)
+
+
+def test_wait_for_switches_accepts_a_listing_without_import_fields():
+    """A record with no additionalData (older stubs, a release that omits the fields) counts as imported."""
+    client = StubClient({("/fabrics/SITE1/switches", ()): {"switches": [{"hostname": "S1_BG1", "serialNumber": "SN-BG1"}]}})
+    Provisioner(client, _topo()).wait_for_switches("SITE1", ["S1_BG1"])
+
+
+class _StubClientReloading(StubClient):
+    """Every SITE1 switch is already listed; the first `reloading_reads` reads show them unreachable (still reloading
+    after an import a previous, interrupted run started), later reads show them reachable."""
+
+    def __init__(self, fabric, reloading_reads: int) -> None:
+        super().__init__()
+        self.fabric = fabric
+        self.reloading_reads = reloading_reads
+        self.reads = 0
+
+    def get(self, path: str, params: dict | None = None):
+        if path != "/fabrics/SITE1/switches":
+            return super().get(path, params)
+        self.calls.append(("GET", path, params))
+        self.reads += 1
+        discovery = "unreachable" if self.reads <= self.reloading_reads else "ok"
+        listed = _already_present(self.fabric)["switches"]
+        return {"switches": [dict(entry, additionalData={"systemMode": "normal", "discoveryStatus": discovery}) for entry in listed]}
+
+
+def test_phase_switches_rerun_waits_for_listed_switches_to_finish_importing_before_config_save():
+    topo = _topo()
+    site1 = next(f for f in topo.fabrics if f.name == "SITE1")
+    client = _StubClientReloading(site1, reloading_reads=3)
+    Provisioner(client, replace(topo, fabrics=[site1])).phase_switches()
+    save = client.calls.index(("POST", "/fabrics/SITE1/actions/configSave", None))
+    reads_before_save = [c for c in client.calls[:save] if c[:2] == ("GET", "/fabrics/SITE1/switches")]
+    assert len(reads_before_save) >= 4  # three reads still reloading, then the one that shows every switch reachable

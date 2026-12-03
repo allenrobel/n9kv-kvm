@@ -357,15 +357,31 @@ class Provisioner:
             return f"<{hostname}-serial>"
         raise RuntimeError(f"{hostname} is not in fabric {fabric} on {self.client.creds.ip}; run --phase switches first")
 
-    def wait_for_switches(self, fabric_name: str, hostnames: list[str], timeout: int = 900) -> None:
+    def wait_for_switches(self, fabric_name: str, hostnames: list[str], timeout: float = 1800) -> None:
+        """Wait until ND lists every added switch, has finished importing it and can reach it again.
+
+        ND 4.4 lists a switch as soon as it is added. For a VXLAN fabric the import write-erases and reloads the switch:
+        `additionalData.systemMode` reads "migration" for under a minute, then "normal" with `discoveryStatus`
+        "unreachable" until the switch is back (several minutes on a Nexus 9000v). Until then configSave answers
+        HTTP 500 "Switch import is not yet completed". A record without these fields counts as imported."""
         deadline = time.time() + timeout
-        present: dict[str, dict] = {}
-        while time.time() < deadline:
+        while True:
             present = self.fabric_switches(fabric_name)
-            if all(hostname in present for hostname in hostnames):
+            unlisted = [h for h in hostnames if h not in present]
+            importing = {}
+            for hostname in hostnames:
+                data = present.get(hostname, {}).get("additionalData") or {}
+                mode, discovery = data.get("systemMode", "normal"), data.get("discoveryStatus", "ok")
+                if mode == "migration" or discovery != "ok":
+                    importing[hostname] = f"systemMode {mode}, discoveryStatus {discovery}"
+            if not unlisted and not importing:
                 return
+            if time.time() >= deadline:
+                break
             time.sleep(15)
-        raise TimeoutError(f"{fabric_name}: switches never listed: {[h for h in hostnames if h not in present]}")
+        if unlisted:
+            raise TimeoutError(f"{fabric_name}: switches never listed: {unlisted}")
+        raise TimeoutError(f"{fabric_name}: switches still importing: {importing}")
 
     def _pending_counts(self, fabric_name: str) -> dict[str, int]:
         """hostname -> pending line count for every switch in the fabric (404-tolerant; used for the redeploy check)."""
@@ -457,6 +473,9 @@ class Provisioner:
                     if not self.dry_run:
                         self.wait_for_switches(fabric.name, [s.hostname for s in to_add])
                         present = self.fabric_switches(fabric.name)
+            if not self.dry_run:
+                # A rerun after an interrupted import finds the switches listed but possibly still reloading.
+                self.wait_for_switches(fabric.name, [s.hostname for s in fabric.switches if s.hostname in present])
             wrong = [
                 {"switchId": present[s.hostname]["serialNumber"], "role": s.role}
                 for s in fabric.switches

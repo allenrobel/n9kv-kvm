@@ -45,7 +45,7 @@ def _live():
 
 def test_read_live_from_snapshot_loads_every_golden_fabric_and_group():
     live = _live()
-    assert set(live) == {"SITE1", "SITE2", "ISN", "CAMPUS1", "MSD"} and live["MSD"].category == "fabricGroup"
+    assert set(live) == {"SITE1", "SITE2", "ISN", "CAMPUS1", "LAN1", "MSD"} and live["MSD"].category == "fabricGroup"
     assert live["SITE1"].switches["S1_SP1"]["switchRole"] == "spine" and len(live["SITE1"].interfaces["S1_SP1"]) > 40
     assert all(a["attach"] for a in live["SITE1"].vrf_attachments) and live["SITE1"].vrf_attachments
 

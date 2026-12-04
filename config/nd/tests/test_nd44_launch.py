@@ -17,7 +17,12 @@ case "$*" in
   *"list --name --state-running"*) cat "$STUB/running";;
 esac
 """
-RECORDER = '#!/bin/sh\necho "$(basename "$0") $*" >> "$STUB/calls"\n'
+RECORDER = """#!/bin/sh
+echo "$(basename "$0") $*" >> "$STUB/calls"
+[ -e "$STUB/fail_$(basename "$0")" ] && exit 1
+for arg; do case "$arg" in */install/*.qcow2) touch "$arg";; esac; done
+exit 0
+"""
 
 
 @pytest.fixture
@@ -112,3 +117,13 @@ def test_it_refuses_to_run_over_existing_disks(host, disk):
 
     assert done.returncode == 1 and created == []
     assert (host / "install" / BUILD / disk).read_text() == "precious"
+
+
+@pytest.mark.parametrize("failing, ran", [("qemu-img", ["qemu-img"]), ("virt-install", ["qemu-img", "qemu-img", "virt-install"])])
+def test_a_failed_create_leaves_nothing_behind_so_the_launch_can_be_repeated(host, failing, ran):
+    (host / f"fail_{failing}").write_text("")
+
+    done, created = _run(host, BUILD)
+
+    assert done.returncode == 1 and [c.split()[0] for c in created] == ran
+    assert not (host / "install" / BUILD).exists()

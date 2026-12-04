@@ -18,11 +18,13 @@ line or in a log. Each step's output goes to a log file under ~/tmp/nd44-rebuild
 from __future__ import annotations
 
 import argparse
+import importlib
 import os
 import pty
 import re
 import select
 import shutil
+import socket
 import subprocess
 import sys
 import time
@@ -36,6 +38,7 @@ STEPS = ("preflight", "retire", "launch", "firstboot", "bootstrap", "wait", "pro
 PHASES_AFTER_FABRICS = ("msd", "switches", "vpc", "tor", "isn", "overlay", "deploy")
 BUILD_RE = re.compile(r"4\.4\.\d+\.\d+")
 DOMAIN_RE = re.compile(r"nd\.(4\.4\.\d+\.\d+)\.node1")
+ND_IP = "10.10.20.10"  # every 4.4 build takes this management address (and 10.10.20.10/16, gateway 10.10.0.1, at first boot)
 RETIRED = "nd.4.2.1.10.node1"  # shares 10.10.20.10 and the persistent IPs with every 4.4 build; must stay shut off
 LIBVIRT = ("virsh", "-c", "qemu:///system")
 BOOTSTRAP_CONFIG = "nd_bootstrap_4.4.vnode1.yaml"
@@ -43,7 +46,19 @@ BOOTSTRAP_CONFIG = "nd_bootstrap_4.4.vnode1.yaml"
 # timed out at 900 s on 4.4.1.93 while the install carried on and completed), so the poll result is not what decides this step.
 BOOTSTRAP_ACCEPTED = ("Cluster bootstrap initiated successfully.", "Bootstrap configuration already sent.")
 # What `provision.py --phase fabrics` answers while a new install is still coming up or activating services (about 25 minutes on 4.4.1.93).
-NOT_READY = ("Telemetry Collection service not available", "timed out", "Connection refused", "Max retries exceeded", "HTTP 502", "HTTP 503", "HTTP 504")
+# Only the end of the output is searched: an earlier log line that mentions a timeout must not turn a real failure into a two-hour wait.
+NOT_READY = (
+    "Telemetry Collection service not available",
+    "the API is not ready",
+    "timed out",
+    "Connection refused",
+    "Connection aborted",
+    "Max retries exceeded",
+    "HTTP 502",
+    "HTTP 503",
+    "HTTP 504",
+)
+NOT_READY_TAIL_LINES = 5
 WAIT_SECONDS = 120
 WAIT_TRIES = 61  # the first try plus 60 waits: two hours
 SHUTDOWN_POLL_SECONDS = 10
@@ -58,6 +73,31 @@ PINGS = """Container pings need root on the lab host; run them to check the data
 
 class StepFailed(RuntimeError):
     """A step could not finish; the run stops and names the step to resume from."""
+
+
+class ConsoleClosed(StepFailed):
+    """The serial console ended (virsh console exited) before the prompts were all answered."""
+
+
+class Redactor:
+    """Hides a secret in text that arrives in pieces (a console echo can split it anywhere): `feed` returns what is safe to write now and
+    holds back a tail that could still be the start of the secret; `flush` returns the rest."""
+
+    def __init__(self, secret: str) -> None:
+        self.secret = secret
+        self.held = ""
+
+    def feed(self, text: str) -> str:
+        if not self.secret:
+            return text
+        data = (self.held + text).replace(self.secret, "****")
+        keep = next((n for n in range(min(len(self.secret) - 1, len(data)), 0, -1) if self.secret.startswith(data[-n:])), 0)
+        self.held = data[len(data) - keep :]  # noqa: E203 (black)
+        return data[: len(data) - keep]
+
+    def flush(self) -> str:
+        held, self.held = self.held, ""
+        return held
 
 
 @dataclass(frozen=True)
@@ -94,11 +134,12 @@ class Rebuild:
     log_dir: Path
     live_fabrics: Callable[[], list[str]]
     console: Console
+    ui_online: Callable[[], bool]
     sleep: Callable[[float], Any] = time.sleep
     say: Callable[[str], Any] = print
     free_bytes: Callable[[Path], int] = lambda path: shutil.disk_usage(path).free
     min_free_bytes: int = MIN_FREE_BYTES
-    nd_ip: str = "10.10.20.10"
+    nd_ip: str = ND_IP
     mgmt_cidr: str = "10.10.20.10/16"
     gateway: str = "10.10.0.1"
     topology: str = "config/nd/provision/topology_nd441.yaml"
@@ -120,15 +161,45 @@ class Rebuild:
         """The libvirt state of `domain`, or virsh's error text when it cannot say."""
         return self._virsh("domstate", domain).out.strip()
 
+    def _defined(self) -> list[str]:
+        """Every defined domain. A virsh that cannot answer is an error, never "there are none": disks are deleted on this answer."""
+        listed = self._virsh("list", "--all", "--name")
+        if listed.code != 0:
+            raise StepFailed(f"virsh could not list the domains:\n{_tail(listed.out)}")
+        return listed.out.split()
+
     def _other_builds(self) -> list[str]:
         """Defined domains of other ND 4.4 builds. The name must match exactly: nd.4.3.1.44.node1 or a node2 is never one of them."""
-        names = self._virsh("list", "--all", "--name").out.split()
-        return [name for name in names if DOMAIN_RE.fullmatch(name) and name != self.domain]
+        return [name for name in self._defined() if DOMAIN_RE.fullmatch(name) and name != self.domain]
 
     def _other_build_dirs(self) -> list[Path]:
         if not self.install_root.is_dir():
             return []
         return sorted(p for p in self.install_root.iterdir() if p.is_dir() and not p.is_symlink() and BUILD_RE.fullmatch(p.name) and p.name != self.build)
+
+    @property
+    def _image(self) -> Path:
+        return self.source_root / self.build / f"nd-dk9.{self.build}.qcow2"
+
+    def _destruction_problems(self) -> list[str]:
+        """Why the previous build must not be retired yet. Checked by preflight and again by retire itself, so that `--from retire` or
+        `--only retire` cannot delete a working instance for a build that cannot be installed, or wipe someone else's fabrics."""
+        problems: list[str] = []
+        root, source = self.install_root, self.source_root
+        if not root.is_absolute() or root == source or source in root.parents:
+            problems.append(f"install root {root} must be an absolute path outside the image store {source}: retire deletes build directories under it")
+        if not self._image.is_file():
+            problems.append(f"base image {self._image} does not exist")
+        if self.discard_extra_fabrics:
+            return problems
+        others = self._other_builds()
+        running = [name for name in others if self._state(name) != "shut off"]
+        stopped = [name for name in others if name not in running]
+        if stopped:
+            problems.append(f"{', '.join(stopped)} is not running, so its fabrics cannot be checked; pass --discard-extra-fabrics to delete it as it is")
+        if running:
+            problems.extend(self._extra_fabric_problems(running))
+        return problems
 
     def _baseline_fabrics(self) -> set[str]:
         data = yaml.safe_load((self.repo / self.topology).read_text(encoding="utf-8"))
@@ -147,10 +218,7 @@ class Rebuild:
     # -- steps ---------------------------------------------------------------------------------------------
     def preflight(self) -> None:
         """Everything that would make a later step fail or destroy something it should not, reported together. Changes nothing."""
-        problems: list[str] = []
-        image = self.source_root / self.build / f"nd-dk9.{self.build}.qcow2"
-        if not image.is_file():
-            problems.append(f"base image {image} does not exist")
+        problems = self._destruction_problems()
         if not (self.bootstrap_dir / BOOTSTRAP_CONFIG).is_file():
             problems.append(f"{self.bootstrap_dir / BOOTSTRAP_CONFIG} does not exist (pull the nd-bootstrap checkout, or pass --bootstrap-dir)")
         missing = [name for name in REQUIRED_ENV if not self.env.get(name)]
@@ -159,34 +227,38 @@ class Rebuild:
         retired = self._state(RETIRED)
         if retired != "shut off":
             problems.append(f"{RETIRED} shares {self.nd_ip} with every 4.4 build and is not shut off (state: {retired})")
-        defined = self._virsh("list", "--all", "--name").out.split()
-        if self.domain in defined:
+        if self.domain in self._defined():
             problems.append(f"{self.domain} is already defined: resume with --from firstboot (or a later step), or undefine it and delete its disks by hand")
-        running = [name for name in self._other_builds() if self._state(name) != "shut off"]
-        if running and not self.discard_extra_fabrics:
-            problems.extend(self._extra_fabric_problems(running))
-        reclaim = sum(_tree_bytes(path) for path in self._other_build_dirs())
-        free = self.free_bytes(self.install_root) + reclaim
-        if free < self.min_free_bytes:
-            problems.append(f"{self.install_root}: {free / 2**30:.0f} GiB free after retiring the old build, need {self.min_free_bytes / 2**30:.0f} GiB")
+        if self.install_root.is_dir():
+            reclaim = sum(_tree_bytes(path) for path in self._other_build_dirs())
+            free = self.free_bytes(self.install_root) + reclaim
+            if free < self.min_free_bytes:
+                problems.append(f"{self.install_root}: {free / 2**30:.0f} GiB free after retiring the old build, need {self.min_free_bytes / 2**30:.0f} GiB")
+        else:
+            problems.append(f"install root {self.install_root} is not a directory")
         if problems:
             raise StepFailed("\n".join(f"- {p}" for p in problems))
-        self.say(f"preflight: ok ({self.domain} from {image})")
+        self.say(f"preflight: ok ({self.domain} from {self._image})")
 
     def _extra_fabric_problems(self, running: list[str]) -> list[str]:
         """The rebuild deletes every fabric on the running instance. One that is not in the baseline belongs to someone else's work
         (a PROBE_* fabric of the ansible-nd session): stop unless told to go ahead."""
         try:
             extra = sorted(set(self.live_fabrics()) - self._baseline_fabrics())
-        except Exception as exc:  # pylint: disable=broad-exception-caught  # any failure to ask means the answer is unknown
+        except (Exception, SystemExit) as exc:  # pylint: disable=broad-exception-caught  # any failure to ask (the client exits on a bad login) means unknown
             return [f"cannot list the fabrics on {', '.join(running)} ({type(exc).__name__}); pass --discard-extra-fabrics to rebuild anyway"]
         if not extra:
             return []
         return [f"{', '.join(running)} has fabric(s) that are not in the baseline: {', '.join(extra)}; pass --discard-extra-fabrics to delete them with it"]
 
     def retire(self) -> None:
-        """Shut down, undefine and delete the disks of every other ND 4.4 build. Safe to repeat after a partial failure."""
-        for domain in self._other_builds():
+        """Shut down, undefine and delete the disks of every other ND 4.4 build. Safe to repeat after a partial failure. A build's
+        directory is deleted only when its domain is gone: never defined, or undefined by this run after it was seen shut off."""
+        problems = self._destruction_problems()
+        if problems:
+            raise StepFailed("\n".join(f"- {p}" for p in problems))
+        defined = self._defined()
+        for domain in (name for name in defined if DOMAIN_RE.fullmatch(name) and name != self.domain):
             if self._state(domain) != "shut off":
                 self.say(f"retire: shutting down {domain}")
                 self._virsh("shutdown", domain)
@@ -197,6 +269,9 @@ class Rebuild:
                 else:
                     self.say(f"retire: {domain} did not shut down in {SHUTDOWN_POLLS * SHUTDOWN_POLL_SECONDS} s; powering it off (its disks are deleted next)")
                     self._virsh("destroy", domain)
+                    state = self._state(domain)
+                    if state != "shut off":
+                        raise StepFailed(f"{domain} is still running after virsh destroy (state: {state}); it was not undefined and its disks were left alone")
             self.say(f"retire: undefining {domain}")
             undefined = self._virsh("undefine", domain)
             if undefined.code != 0:
@@ -206,12 +281,19 @@ class Rebuild:
             shutil.rmtree(path)
 
     def launch(self) -> None:
-        launched = self.run(["bash", str(Path(__file__).resolve().parent / "nd-4-4-node1.sh"), self.build], log=self._log("launch"))
+        script = str(Path(__file__).resolve().parent / "nd-4-4-node1.sh")
+        roots = {"ND_SOURCE_ROOT": str(self.source_root), "ND_INSTALL_ROOT": str(self.install_root)}
+        launched = self.run(["bash", script, self.build], env=roots, log=self._log("launch"))
         if launched.code != 0:
-            raise StepFailed(f"the launch script failed:\n{_tail(launched.out)}")
+            raise StepFailed(f"the launch script failed (it removes what it created, so launch can be repeated):\n{_tail(launched.out)}")
 
     def firstboot(self) -> None:
-        """Answer the console's first-boot prompts. Takes 10-20 minutes: the node unpacks itself before the first prompt."""
+        """Answer the console's first-boot prompts. Takes 10-20 minutes: the node unpacks itself before the first prompt. The prompts
+        appear once, so this step cannot be repeated blindly: it is skipped when the UI already answers, and a failure part-way says
+        to finish on the console by hand."""
+        if self.ui_online():
+            self.say(f"firstboot: https://{self.nd_ip} already answers, so first boot was done; nothing to do")
+            return
         password = self.env["ND_PASSWORD"]
         steps: list[tuple[str, str | None]] = [
             ("Press any key to run first-boot", "\r"),
@@ -224,7 +306,14 @@ class Rebuild:
             ("Re-enter config?", "N\r"),
             ("System UI online", None),
         ]
-        self.console(self.domain, steps, self._log("firstboot"))
+        try:
+            self.console(self.domain, steps, self._log("firstboot"))
+        except StepFailed as exc:
+            by_hand = f"{' '.join(LIBVIRT)} console {self.domain}"
+            raise StepFailed(
+                f"{exc}\nThe first-boot prompts appear only once. Finish them by hand ({by_hand}; admin password, {self.mgmt_cidr}, gateway {self.gateway}, "
+                f"cluster leader Y) until 'System UI online', then: uv run config/nd/rebuild_nd44.py {self.build} --from bootstrap"
+            ) from exc
 
     def bootstrap(self) -> None:
         argv = ["uv", "run", "nd_bootstrap.py", BOOTSTRAP_CONFIG, "--poll-status"]
@@ -239,7 +328,8 @@ class Rebuild:
             tried = self._phase("fabrics")
             if tried.code == 0:
                 return
-            reason = next((text for text in NOT_READY if text in tried.out), None)
+            ending = _tail(tried.out, NOT_READY_TAIL_LINES)
+            reason = next((text for text in NOT_READY if text in ending), None)
             if reason is None:
                 raise StepFailed(f"phase fabrics failed for a reason that waiting will not fix:\n{_tail(tried.out)}")
             if attempt < WAIT_TRIES:
@@ -269,8 +359,9 @@ class Rebuild:
             self.say(f"=== {step} === (logs: {self.log_dir})")
             try:
                 getattr(self, step)()
-            except StepFailed as exc:
-                self.say(f"{step} FAILED:\n{exc}")
+            except (StepFailed, OSError, KeyError) as exc:
+                reason = exc if isinstance(exc, StepFailed) else f"{type(exc).__name__}: {exc}"
+                self.say(f"{step} FAILED:\n{reason}")
                 self.say(f"Once fixed, resume with: uv run config/nd/rebuild_nd44.py {self.build} --from {step}")
                 return 1
         if steps and steps[-1] == "restore":
@@ -333,40 +424,68 @@ def answer_prompts(
 
 
 def drive_console(domain: str, steps: list[tuple[str, str | None]], log: Path, secret: str = "", timeout: float = 2400) -> None:
-    """Attach to the domain's serial console in a pty and answer the prompts; the console text (password hidden) goes to `log`."""
+    """Attach to the domain's serial console in a pty and answer the prompts. The console text goes to `log` (mode 0600) with `secret`
+    hidden even when its echo arrives split across reads. A console that closes early is an error at once, not a wait for the timeout."""
     log.parent.mkdir(parents=True, exist_ok=True)
     pid, fd = pty.fork()
     if pid == 0:
-        os.execvp("virsh", [*LIBVIRT, "console", domain, "--force"])
-    with log.open("a", encoding="utf-8") as sink:
+        try:
+            os.execvp("virsh", [*LIBVIRT, "console", domain, "--force"])
+        finally:
+            os._exit(127)  # exec failed: never fall back into a second copy of this program
+    redactor = Redactor(secret)
+    with os.fdopen(os.open(log, os.O_WRONLY | os.O_CREAT | os.O_APPEND, 0o600), "a", encoding="utf-8") as sink:
+        recent = ""
 
         def read() -> str:
+            nonlocal recent
             ready, _, _ = select.select([fd], [], [], 5)
+            if not ready:
+                return ""
             try:
-                text = os.read(fd, 65536).decode(errors="replace") if ready else ""
-            except OSError:  # the console closed
-                text = ""
-            sink.write(text.replace(secret, "****") if secret else text)
+                data = os.read(fd, 65536)
+            except OSError:
+                data = b""
+            if not data:
+                raise ConsoleClosed(f"virsh console {domain} closed; its last output:\n{_tail(Redactor(secret).feed(recent))}")
+            text = data.decode(errors="replace")
+            recent = (recent + text)[-2000:]
+            sink.write(redactor.feed(text))
             sink.flush()
             return text
 
         try:
             answer_prompts(read, lambda reply: os.write(fd, reply.encode()), steps, timeout, secret=secret, say=print)
         finally:
+            sink.write(redactor.flush())
             try:
                 os.write(fd, b"\x1d")  # ^] leaves the console
             except OSError:
                 pass
             os.close(fd)
-            os.waitpid(pid, 0)
+            for _ in range(50):
+                if os.waitpid(pid, os.WNOHANG)[0]:
+                    break
+                time.sleep(0.1)
+            else:
+                os.kill(pid, 15)
+                os.waitpid(pid, 0)
+
+
+def ui_answers(nd_ip: str) -> bool:
+    """True when something answers HTTPS on the management address, which only happens once first boot has configured it."""
+    try:
+        with socket.create_connection((nd_ip, 443), timeout=5):
+            return True
+    except OSError:
+        return False
 
 
 def nd_fabrics(nd_ip: str) -> list[str]:
     """Names of the fabrics and fabric groups on the running ND."""
     sys.path.insert(0, str(Path(__file__).resolve().parent / "provision"))
-    from nd_client import NDClient, NDCredentials  # type: ignore[import-not-found]  # pylint: disable=import-outside-toplevel,import-error
-
-    client = NDClient(NDCredentials.from_env(nd_ip))
+    nd_client = importlib.import_module("nd_client")  # config/nd/provision is not a package; the path is added just above
+    client = nd_client.NDClient(nd_client.NDCredentials.from_env(nd_ip))
     client.login()
     rows = client.paged("/fabrics", "fabrics") + client.paged("/fabrics", "fabrics", {"category": "fabricGroup"})
     return [row["name"] for row in rows if row.get("name")]
@@ -391,10 +510,7 @@ def main(argv: list[str] | None = None) -> int:
     which.add_argument("--from", dest="first", choices=STEPS, help="resume at this step")
     which.add_argument("--only", choices=STEPS, help="run just this step")
     parser.add_argument("--discard-extra-fabrics", action="store_true", help="rebuild even if the running instance has fabrics that are not in the baseline")
-    parser.add_argument("--nd-ip", default="10.10.20.10")
     parser.add_argument("--bootstrap-dir", type=Path, default=Path.home() / "repos" / "nd-bootstrap", help="the nd-bootstrap checkout")
-    parser.add_argument("--source-root", type=Path, default=Path("/iso1/nd/beta"))
-    parser.add_argument("--install-root", type=Path, default=Path("/iso2/nd"))
     args = parser.parse_args(argv)
 
     secret = os.environ.get("ND_PASSWORD", "")
@@ -404,12 +520,12 @@ def main(argv: list[str] | None = None) -> int:
         env=os.environ,
         repo=Path(__file__).resolve().parents[2],
         bootstrap_dir=args.bootstrap_dir,
-        source_root=args.source_root,
-        install_root=args.install_root,
+        source_root=Path("/iso1/nd/beta"),
+        install_root=Path("/iso2/nd"),
         log_dir=Path.home() / "tmp" / "nd44-rebuild" / args.build,
-        live_fabrics=lambda: nd_fabrics(args.nd_ip),
+        live_fabrics=lambda: nd_fabrics(ND_IP),
         console=lambda domain, steps, log: drive_console(domain, steps, log, secret=secret),
-        nd_ip=args.nd_ip,
+        ui_online=lambda: ui_answers(ND_IP),
         discard_extra_fabrics=args.discard_extra_fabrics,
     )
     return rebuild.execute(select_steps(args.first, args.only))

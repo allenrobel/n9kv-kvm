@@ -534,3 +534,35 @@ def test_a_refused_link_without_numbered_addresses_is_not_parked():
         _applier(client).apply([Op("put_link", "SITE1", "PUT", "/links/A", {"configData": {"policyType": "ebgpVrfLite", "templateInputs": {}}})])
 
     assert len(client.writes) == 1
+
+
+def test_a_failure_after_parking_says_which_links_sit_on_spare_subnets_and_how_to_recover():
+    client = Stub(put_errors=[RuntimeError(ALLOCATION_ERROR), None, None, RuntimeError("PUT /links/A -> HTTP 500: boom")])
+
+    with pytest.raises(ApplyError, match=r"(?s)boom.*parked.*/links/A on 10\.14\.0\.254/10\.14\.0\.253.*/links/B on 10\.14\.0\.249/10\.14\.0\.250.*restore again"):
+        _applier(client).apply([_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.0.5", "10.14.0.6")])
+
+
+def test_a_later_link_refused_after_parking_also_reports_the_parked_links():
+    client = Stub(put_errors=[RuntimeError(ALLOCATION_ERROR), None, None, None, RuntimeError(ALLOCATION_ERROR)])
+
+    with pytest.raises(ApplyError, match=r"(?s)/links/B.*allocation failed.*parked.*/links/B on 10\.14\.0\.249"):
+        _applier(client).apply([_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.0.5", "10.14.0.6")])
+
+
+def test_links_in_two_address_blocks_are_parked_each_in_its_own_block():
+    client = Stub(put_errors=[RuntimeError(ALLOCATION_ERROR)])
+
+    _applier(client).apply([_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.1.5", "10.14.1.6"), _link_op("C", "10.14.0.9", "10.14.0.10")])
+
+    parked = [_ips(c) for c in client.writes[1:4]]
+    assert parked == [("/links/A", "10.14.0.254", "10.14.0.253"), ("/links/B", "10.14.1.253", "10.14.1.254"), ("/links/C", "10.14.0.249", "10.14.0.250")]
+
+
+def test_an_allocation_failure_that_does_not_name_a_holder_is_not_parked():
+    client = Stub(put_errors=[RuntimeError("PUT /links/A -> HTTP 400: IP/Subnet allocation failed: pool SUBNET exhausted")])
+
+    with pytest.raises(ApplyError, match="exhausted"):
+        _applier(client).apply([_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.0.5", "10.14.0.6")])
+
+    assert len(client.writes) == 1

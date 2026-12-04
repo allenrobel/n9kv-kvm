@@ -101,7 +101,8 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
 - **ND 4.4 dev builds are reinstalled, never upgraded.** Each new build is a qcow2 under `/iso1/nd/beta/<build>/`; `config/nd/rebuild_nd44.py <build>`
   rebuilds the 10.10.20.10 testbed from it to zero drift (steps `preflight retire launch firstboot bootstrap wait provision restore`, `--from` to
   resume). Its `retire` step deletes the previous 4.4 build's domain and disks, by design; it refuses to wipe a fabric that is not in the baseline
-  (another session's `PROBE_*`) without `--discard-extra-fabrics`. Unlike the other ND launch scripts, the 4.4 one takes the build as an argument.
+  (another session's `PROBE_*`), or an old
+  build that is shut off and so cannot be asked, without `--discard-extra-fabrics`. Unlike the other ND launch scripts, the 4.4 one takes the build as an argument.
 - **Every launch rebuilds the per-VM disk from the base image** (`_prepare_vm_disk` in all three launchers), so a plain relaunch boots day-0 and
   needs a full ND re-provision. After a host reboot relaunch with `--reuse-disk` (`site*.sh` pass it through), which keeps the existing qcow2 and
   its saved startup-config; the launcher falls back to the copy only when no disk exists.

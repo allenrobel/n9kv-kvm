@@ -53,7 +53,8 @@ ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from this testbed'
   its pinned address works, because ND releases the old /30 on the `PUT`; that was done by hand for seven links (SITE1 five, SITE2 two), after
   which `restore` applied the rest and `drift` exited 0. `restore` now does this itself: on that refusal it parks the fabric's numbered links
   still to be sent on spare /30s (top of the same /24, not used by any baseline link) and then pins them. Unit-tested only so far; the next
-  4.4 build is its first lab run.
+  4.4 build is its first lab run. If anything fails after links were parked, the error lists them: they hold spare addresses in ND's intent
+  (not deployed) until `restore` is run again.
 - 4.4 development builds cannot be upgraded in place. Each is a new qcow2 installed from scratch, so the testbed is rebuilt per build:
   `uv run config/nd/rebuild_nd44.py <build>` (see its docstring) retires the previous build, installs and bootstraps the new one, waits for
   its services, runs every phase here, then `golden.py restore` and `drift`. `--from <step>` resumes after a failure.

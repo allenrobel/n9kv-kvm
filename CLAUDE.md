@@ -39,7 +39,8 @@ hardcoded defaults. Changing IPs/credentials should be done via the env scripts,
 - Line length is **169** everywhere — `black`, `flake8`, and `pylint` are all configured to it in `pyproject.toml` / `.flake8`. Don't reformat to PEP 8's 79/88 default.
 - Unit tests (`pytest`) live in a `tests/` directory beside the code: `config/nd/provision/tests` (the bulk), `config/nd/tests`, `config/cat9kv/tests`,
   `config/8000v/tests` and `config/nexus9000v/tests`. Run them all with `uv run pytest config -q`, or one directory at a time. `config/containers/`,
-  `monitor/` and the shell scripts have none, except `nd-4-4-node1.sh`, which `config/nd/tests` runs against stub `virsh`/`qemu-img`/`virt-install`. The tests run without a lab, so a green run says nothing about behaviour against a live ND or switch: also validate Python changes
+  `monitor/` and the shell scripts have none, except `nd-4-4-node1.sh`, which `config/nd/tests` runs against stub `virsh`/`qemu-img`/`virt-install`.
+  The tests run without a lab, so a green run says nothing about behaviour against a live ND or switch: also validate Python changes
   with `mypy`, `flake8`, and by exercising the script against the lab (or `--dry-run` where supported), and report the two separately.
 - Use `pymarkdown scan <file>` to ensure Markdown files are formatted correctly and `pymarkdown fix <file>` to fix.
 

@@ -6,7 +6,8 @@ used to live only in the `provision-isn` skill and `docs/nd4_fabrics_bringup.md`
 
 ## Files
 
-- `topology_nd441.yaml` / `topology_nd431.yaml` - the two testbeds (SITE1/SITE2/ISN/MSD + the CAMPUS1 Cat9kv leaf per controller); differ only in hostnames and mgmt IPs
+- `topology_nd441.yaml` / `topology_nd431.yaml` - the two testbeds (SITE1/SITE2/ISN/MSD, the CAMPUS1 Cat9kv leaf and spine and the LAN1
+  aggregation pair per controller); differ only in hostnames and mgmt IPs
 - `provision.py` - phased, idempotent, `--dry-run` (phases: fabrics, msd, switches, vpc, tor, isn, overlay, deploy); `--replication-mode multicast|ingress`
 - `snapshot.py` - `dump` (read-only) and `diff` (normalized)
 - `golden.py` - `drift` / `restore` / `adopt` / `convert` of the live ND against the topology files (see "Golden baseline" and "Replication modes" below)
@@ -15,7 +16,8 @@ used to live only in the `provision-isn` skill and `docs/nd4_fabrics_bringup.md`
 - `replication.py` - replication-mode knowledge shared by `provision.py` and the golden tools (multicast-only keys, per-mode policy names, mode state)
 - `golden/nd441/<mode>/`, `golden/nd431/<mode>/` - reference snapshots (`snapshot.py dump`, credential hashes scrubbed), one directory per replication
   mode; the tool does not read them. Both `multicast/` and `ingress/` exist for each testbed. `golden/nd441/ingress/` was re-taken on ND 4.4.1.93
-  (2026-12-04); `golden/nd441/multicast/` is still the dump taken on ND 4.2.1.10 and has not been re-taken on 4.4.
+  (2026-12-04); `golden/nd441/multicast/` is still the dump taken on ND 4.2.1.10 and has not been re-taken on 4.4. Both `ingress/` directories were
+  re-taken on 2026-12-04 with `LAN1`; the `multicast/` ones predate it and have no `LAN1` files.
 - `nd_client.py`, `topology.py` - library code; `tests/` - pytest for the pure parts; `tests/fixtures/` - the two base topology files the golden tests
   use, and `tests/fixtures/snapshots/` - the older dumps frozen with them (the tests do not read `golden/`); the `nd441` fixtures are
   the ND 4.2.1 captures under the testbed's new name
@@ -58,6 +60,26 @@ ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from this testbed'
 - 4.4 development builds cannot be upgraded in place. Each is a new qcow2 installed from scratch, so the testbed is rebuilt per build:
   `uv run config/nd/rebuild_nd44.py <build>` (see its docstring) retires the previous build, installs and bootstraps the new one, waits for
   its services, runs every phase here, then `golden.py restore` and `drift`. `--from <step>` resumes after a failure.
+
+## LAN1: the Classic LAN aggregation pair
+
+`LAN1` is a `classicLanEnhanced` fabric (ASN 65004, not in `MSD`) holding one vPC pair of aggregation switches: `S1_AG1`/`S1_AG2`
+(192.168.12.191/.192) on ND 4.4.1 and `S3_AG1`/`S3_AG2` (192.168.14.191/.192) on ND 4.3.1, peer-link on `Ethernet1/1`. It exists so the
+`cisco.nd` interface tests have Classic LAN ports that ND has never written to. Verified on both controllers on 2026-12-04:
+
+- ND will not Recalculate a Classic LAN fabric whose aggregation switches are unpaired (`configSave` answers HTTP 500 "vPC mandated at
+  Aggregation layer"), so `--phase switches` leaves the deploy to `--phase vpc`, which pairs the switches and then deploys. No access
+  layer is needed. ND gives that answer even before the import's reload, so the vpc phase waits out "reloading or not reachable" too.
+- After the deploy the 63 free ports of each switch (`Ethernet1/2`-`1/64`) still carry exactly the eight policy keys of a fresh import
+  (`adminState`, `allowedVlans`, `bpduGuard`, `mtu`, `netflow`, `policyType`, `portTypeEdgeTrunk`, `speed`). ND adds `port-channel500`
+  (`vpcPeerlinkPo`) and makes `Ethernet1/1` a `vpcPeerLinkMember`.
+- `pristine_ports: true` on the fabric makes `drift` report a free port that carries more keys than that as `written`. A write through the
+  API expands a port to 23-32 keys and no API call shrinks it back, so `restore` leaves it and names the remedy:
+  `golden.py restore --reimport LAN1` removes the fabric's switches from ND (unpairing first), imports and pairs them again, then runs
+  the normal restore. Each switch reloads; allow about 15 minutes. `--reimport` refuses a fabric that is in a fabric group or has
+  golden links, a ToR pairing or overlay attachments.
+- `provision.py --fabric NAME` (repeatable) limits the switches and vpc phases to the named fabrics.
+- On ND 4.3.1 the switch add for the two aggregation switches takes longer than 60 s to answer; the add uses the fabric-action timeout.
 
 ## Golden baseline (drift, restore, adopt)
 

@@ -1530,38 +1530,6 @@
           }
         }
       },
-      "interfaceName": "Ethernet1/58",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE2",
-        "vlanRange": "-1"
-      },
-      "switchId": "9C68L63CT9E"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "speed": "auto"
-          }
-        }
-      },
       "interfaceName": "Ethernet1/15",
       "interfaceType": "ethernet",
       "operData": {
@@ -2011,6 +1979,60 @@
         }
       },
       "interfaceName": "Ethernet1/4",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE2",
+        "vlanRange": "-1"
+      },
+      "switchId": "9C68L63CT9E"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduFilter": "default",
+            "bpduGuard": "default",
+            "cdp": true,
+            "duplexMode": "auto",
+            "errorDetectionAcl": true,
+            "fec": "auto",
+            "flowcontrolReceive": "off",
+            "flowcontrolSend": "off",
+            "guardMode": "delete",
+            "linkType": "auto",
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "monitor": false,
+            "mtu": "jumbo",
+            "negotiateAuto": true,
+            "netflow": false,
+            "orphanPort": false,
+            "pfc": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "spanningTreePortType": "default",
+            "speed": "auto",
+            "stormControl": false,
+            "stormControlAction": "default",
+            "vlanMapping": false
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/58",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",

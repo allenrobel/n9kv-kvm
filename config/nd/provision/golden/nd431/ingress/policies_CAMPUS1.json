@@ -2296,6 +2296,23 @@
     "updateTimestamp": "2026-09-15T04:44:41.272Z"
   },
   {
+    "createTimestamp": "2026-12-02T19:04:11.522Z",
+    "description": null,
+    "entityName": "GigabitEthernet1/0/22",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet1/0/22\n no switchport\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-322910",
+    "priority": 450,
+    "source": "GigabitEthernet1/0/22",
+    "switchId": "CAT9KV3702",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet1/0/22"
+    },
+    "templateName": "ios_xe_interface_no_switchport",
+    "updateTimestamp": "2026-12-02T19:04:11.522Z"
+  },
+  {
     "createTimestamp": "2026-09-15T04:44:40.612Z",
     "description": null,
     "entityName": "GigabitEthernet1/0/21",
@@ -2601,37 +2618,6 @@
     "updateTimestamp": "2026-09-15T04:44:41.05Z"
   },
   {
-    "createTimestamp": "2026-09-15T04:44:40.685Z",
-    "description": null,
-    "entityName": "GigabitEthernet1/0/22",
-    "entityType": "interface",
-    "generatedConfig": "interface GigabitEthernet1/0/22\n no switchport\n no ip address\n no shutdown",
-    "markDeleted": false,
-    "policyId": "POLICY-48290",
-    "priority": 450,
-    "source": "",
-    "switchId": "CAT9KV3702",
-    "templateInputs": {
-      "ADMIN_STATE": "true",
-      "CONF": "",
-      "DESC": "",
-      "GF": "",
-      "INTF_NAME": "GigabitEthernet1/0/22",
-      "INTF_VRF": "",
-      "IP": "",
-      "MTU": "1500",
-      "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-48290",
-      "PREFIX": "",
-      "PRIORITY": "450",
-      "PTP": "false",
-      "ROUTING_TAG": "",
-      "SPEED": "Auto"
-    },
-    "templateName": "ios_xe_int_routed_host",
-    "updateTimestamp": "2026-09-15T04:44:40.685Z"
-  },
-  {
     "createTimestamp": "2026-09-15T04:44:41.795Z",
     "description": null,
     "entityName": "GigabitEthernet1/0/8",
@@ -2678,23 +2664,6 @@
     },
     "templateName": "ios_xe_int_routed_host",
     "updateTimestamp": "2026-09-15T04:44:41.404Z"
-  },
-  {
-    "createTimestamp": "2026-09-15T04:44:40.722Z",
-    "description": null,
-    "entityName": "GigabitEthernet1/0/22",
-    "entityType": "interface",
-    "generatedConfig": "interface GigabitEthernet1/0/22\n no switchport\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-48300",
-    "priority": 450,
-    "source": "GigabitEthernet1/0/22",
-    "switchId": "CAT9KV3702",
-    "templateInputs": {
-      "INTF_NAME": "GigabitEthernet1/0/22"
-    },
-    "templateName": "ios_xe_interface_no_switchport",
-    "updateTimestamp": "2026-09-15T04:44:40.722Z"
   },
   {
     "createTimestamp": "2026-09-15T04:44:41.452Z",
@@ -3186,6 +3155,23 @@
     "updateTimestamp": "2026-09-15T04:44:40.615Z"
   },
   {
+    "createTimestamp": "2026-12-02T19:04:11.528Z",
+    "description": null,
+    "entityName": "GigabitEthernet1/0/22",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet1/0/22\n no ip address\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-322920",
+    "priority": 454,
+    "source": "GigabitEthernet1/0/22",
+    "switchId": "CAT9KV3702",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet1/0/22"
+    },
+    "templateName": "ios_xe_interface_no_ipv4_addr",
+    "updateTimestamp": "2026-12-02T19:04:11.528Z"
+  },
+  {
     "createTimestamp": "2026-09-15T04:44:41.304Z",
     "description": null,
     "entityName": "GigabitEthernet1/0/3",
@@ -3303,23 +3289,6 @@
     },
     "templateName": "ios_xe_interface_no_ipv4_addr",
     "updateTimestamp": "2026-09-15T04:44:41.8Z"
-  },
-  {
-    "createTimestamp": "2026-09-15T04:44:40.727Z",
-    "description": null,
-    "entityName": "GigabitEthernet1/0/22",
-    "entityType": "interface",
-    "generatedConfig": "interface GigabitEthernet1/0/22\n no ip address\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-48310",
-    "priority": 454,
-    "source": "GigabitEthernet1/0/22",
-    "switchId": "CAT9KV3702",
-    "templateInputs": {
-      "INTF_NAME": "GigabitEthernet1/0/22"
-    },
-    "templateName": "ios_xe_interface_no_ipv4_addr",
-    "updateTimestamp": "2026-09-15T04:44:40.727Z"
   },
   {
     "createTimestamp": "2026-09-15T04:44:41.457Z",
@@ -3594,6 +3563,23 @@
     "updateTimestamp": "2026-09-15T04:44:40.623Z"
   },
   {
+    "createTimestamp": "2026-12-02T19:04:11.535Z",
+    "description": null,
+    "entityName": "GigabitEthernet1/0/22",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet1/0/22\n no shutdown\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-322930",
+    "priority": 458,
+    "source": "GigabitEthernet1/0/22",
+    "switchId": "CAT9KV3702",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet1/0/22"
+    },
+    "templateName": "ios_xe_noshut_interface",
+    "updateTimestamp": "2026-12-02T19:04:11.535Z"
+  },
+  {
     "createTimestamp": "2026-09-15T04:44:41.325Z",
     "description": null,
     "entityName": "GigabitEthernet1/0/3",
@@ -3711,23 +3697,6 @@
     },
     "templateName": "ios_xe_noshut_interface",
     "updateTimestamp": "2026-09-15T04:44:41.809Z"
-  },
-  {
-    "createTimestamp": "2026-09-15T04:44:40.737Z",
-    "description": null,
-    "entityName": "GigabitEthernet1/0/22",
-    "entityType": "interface",
-    "generatedConfig": "interface GigabitEthernet1/0/22\n no shutdown\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-48320",
-    "priority": 458,
-    "source": "GigabitEthernet1/0/22",
-    "switchId": "CAT9KV3702",
-    "templateInputs": {
-      "INTF_NAME": "GigabitEthernet1/0/22"
-    },
-    "templateName": "ios_xe_noshut_interface",
-    "updateTimestamp": "2026-09-15T04:44:40.737Z"
   },
   {
     "createTimestamp": "2026-09-15T04:44:41.476Z",
@@ -4059,7 +4028,7 @@
       "flowMonitors": ""
     },
     "templateName": "ios_xe_int_trunk_host",
-    "updateTimestamp": "2026-11-25T00:11:13.765Z"
+    "updateTimestamp": "2026-12-04T18:51:07.999Z"
   },
   {
     "createTimestamp": "2026-09-16T18:11:51.599Z",
@@ -4112,6 +4081,7 @@
       "DESC": "",
       "FABRIC_NAME": "CAMPUS1",
       "INTF_NAME": "GigabitEthernet1/0/22",
+      "MARK_DELETED": "false",
       "MTU": "1500",
       "POLICY_DESC": "",
       "POLICY_ID": "POLICY-71000",
@@ -4122,7 +4092,7 @@
       "flowMonitors": ""
     },
     "templateName": "ios_xe_int_trunk_host",
-    "updateTimestamp": "2026-09-18T17:12:34.799Z"
+    "updateTimestamp": "2026-12-02T19:03:48.893Z"
   },
   {
     "createTimestamp": "2026-11-24T20:47:39.211Z",
@@ -4181,6 +4151,36 @@
     },
     "templateName": "ios_xe_int_mgmt",
     "updateTimestamp": "2026-09-15T07:23:15.942Z"
+  },
+  {
+    "createTimestamp": "2026-09-15T04:44:40.685Z",
+    "description": null,
+    "entityName": "GigabitEthernet1/0/22",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet1/0/22\n no switchport\n no ip address\n no shutdown",
+    "markDeleted": false,
+    "policyId": "POLICY-48290",
+    "priority": 500,
+    "source": "",
+    "switchId": "CAT9KV3702",
+    "templateInputs": {
+      "ADMIN_STATE": "true",
+      "CONF": "",
+      "DESC": "",
+      "FABRIC_NAME": "CAMPUS1",
+      "INTF_NAME": "GigabitEthernet1/0/22",
+      "INTF_VRF": "",
+      "IP": "",
+      "MARK_DELETED": "false",
+      "MTU": "1500",
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-48290",
+      "PREFIX": "",
+      "PRIORITY": "500",
+      "SPEED": "Auto"
+    },
+    "templateName": "ios_xe_int_routed_host",
+    "updateTimestamp": "2026-12-02T19:04:11.54Z"
   },
   {
     "createTimestamp": "2026-09-15T07:23:15.054Z",

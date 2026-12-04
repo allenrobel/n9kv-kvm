@@ -1356,65 +1356,7 @@
           }
         }
       },
-      "interfaceName": "Ethernet1/58",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_BG1",
-        "vlanRange": "-1"
-      },
-      "switchId": "92IAYR41NF3"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "speed": "auto"
-          }
-        }
-      },
       "interfaceName": "Ethernet1/14",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_BG1",
-        "vlanRange": "-1"
-      },
-      "switchId": "92IAYR41NF3"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/59",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -1472,65 +1414,7 @@
           }
         }
       },
-      "interfaceName": "Ethernet1/56",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_BG1",
-        "vlanRange": "-1"
-      },
-      "switchId": "92IAYR41NF3"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "speed": "auto"
-          }
-        }
-      },
       "interfaceName": "Ethernet1/12",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_BG1",
-        "vlanRange": "-1"
-      },
-      "switchId": "92IAYR41NF3"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/57",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -1618,35 +1502,6 @@
         }
       },
       "interfaceName": "Ethernet1/10",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_BG1",
-        "vlanRange": "-1"
-      },
-      "switchId": "92IAYR41NF3"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/55",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -1821,6 +1676,336 @@
         }
       },
       "interfaceName": "Ethernet1/4",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_BG1",
+        "vlanRange": "-1"
+      },
+      "switchId": "92IAYR41NF3"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "bfdEcho": false,
+            "bfdInterval": false,
+            "cdp": true,
+            "ctsMode": "notApplicable",
+            "dampening": false,
+            "dampeningRestart": false,
+            "eigrpBfd": false,
+            "eigrpBfdDisable": false,
+            "eigrpIpv4DistributeListDirection": "out",
+            "eigrpIpv4Passive": false,
+            "eigrpIpv6DistributeListDirection": "out",
+            "eigrpIpv6Routing": false,
+            "eigrpNoIpv4Passive": false,
+            "eigrpNoIpv6Passive": false,
+            "eigrpRouting": false,
+            "eigrpShutdown": false,
+            "evpnMultisiteDciTracking": false,
+            "fec": "auto",
+            "ipRedirects": false,
+            "ipv6NdSuppressRa": false,
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "macsecInterfacePolicy": false,
+            "mtu": 9216,
+            "netflow": false,
+            "ospf": false,
+            "ospfAuthentication": false,
+            "ospfAuthenticationKeyType": "3",
+            "ospfBfdMode": "noChange",
+            "ospfMtuIgnore": false,
+            "ospfNetworkType": "noChange",
+            "ospfPassiveMode": "noChange",
+            "ospfShutdown": false,
+            "pfc": false,
+            "pimBfdInstance": false,
+            "pimSparse": false,
+            "policyType": "routedHost",
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/55",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_BG1",
+        "vlanRange": "-1"
+      },
+      "switchId": "92IAYR41NF3"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "bfdEcho": false,
+            "bfdInterval": false,
+            "cdp": true,
+            "ctsMode": "notApplicable",
+            "dampening": false,
+            "dampeningRestart": false,
+            "eigrpBfd": false,
+            "eigrpBfdDisable": false,
+            "eigrpIpv4DistributeListDirection": "out",
+            "eigrpIpv4Passive": false,
+            "eigrpIpv6DistributeListDirection": "out",
+            "eigrpIpv6Routing": false,
+            "eigrpNoIpv4Passive": false,
+            "eigrpNoIpv6Passive": false,
+            "eigrpRouting": false,
+            "eigrpShutdown": false,
+            "evpnMultisiteDciTracking": false,
+            "fec": "auto",
+            "ipRedirects": false,
+            "ipv6NdSuppressRa": false,
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "macsecInterfacePolicy": false,
+            "mtu": 9216,
+            "netflow": false,
+            "ospf": false,
+            "ospfAuthentication": false,
+            "ospfAuthenticationKeyType": "3",
+            "ospfBfdMode": "noChange",
+            "ospfMtuIgnore": false,
+            "ospfNetworkType": "noChange",
+            "ospfPassiveMode": "noChange",
+            "ospfShutdown": false,
+            "pfc": false,
+            "pimBfdInstance": false,
+            "pimSparse": false,
+            "policyType": "routedHost",
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/57",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_BG1",
+        "vlanRange": "-1"
+      },
+      "switchId": "92IAYR41NF3"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "bfdEcho": false,
+            "bfdInterval": false,
+            "cdp": true,
+            "ctsMode": "notApplicable",
+            "dampening": false,
+            "dampeningRestart": false,
+            "eigrpBfd": false,
+            "eigrpBfdDisable": false,
+            "eigrpIpv4DistributeListDirection": "out",
+            "eigrpIpv4Passive": false,
+            "eigrpIpv6DistributeListDirection": "out",
+            "eigrpIpv6Routing": false,
+            "eigrpNoIpv4Passive": false,
+            "eigrpNoIpv6Passive": false,
+            "eigrpRouting": false,
+            "eigrpShutdown": false,
+            "evpnMultisiteDciTracking": false,
+            "fec": "auto",
+            "ipRedirects": false,
+            "ipv6NdSuppressRa": false,
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "macsecInterfacePolicy": false,
+            "mtu": 9216,
+            "netflow": false,
+            "ospf": false,
+            "ospfAuthentication": false,
+            "ospfAuthenticationKeyType": "3",
+            "ospfBfdMode": "noChange",
+            "ospfMtuIgnore": false,
+            "ospfNetworkType": "noChange",
+            "ospfPassiveMode": "noChange",
+            "ospfShutdown": false,
+            "pfc": false,
+            "pimBfdInstance": false,
+            "pimSparse": false,
+            "policyType": "routedHost",
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/56",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_BG1",
+        "vlanRange": "-1"
+      },
+      "switchId": "92IAYR41NF3"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "bfdEcho": false,
+            "bfdInterval": false,
+            "cdp": true,
+            "ctsMode": "notApplicable",
+            "dampening": false,
+            "dampeningRestart": false,
+            "eigrpBfd": false,
+            "eigrpBfdDisable": false,
+            "eigrpIpv4DistributeListDirection": "out",
+            "eigrpIpv4Passive": false,
+            "eigrpIpv6DistributeListDirection": "out",
+            "eigrpIpv6Routing": false,
+            "eigrpNoIpv4Passive": false,
+            "eigrpNoIpv6Passive": false,
+            "eigrpRouting": false,
+            "eigrpShutdown": false,
+            "evpnMultisiteDciTracking": false,
+            "fec": "auto",
+            "ipRedirects": false,
+            "ipv6NdSuppressRa": false,
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "macsecInterfacePolicy": false,
+            "mtu": 9216,
+            "netflow": false,
+            "ospf": false,
+            "ospfAuthentication": false,
+            "ospfAuthenticationKeyType": "3",
+            "ospfBfdMode": "noChange",
+            "ospfMtuIgnore": false,
+            "ospfNetworkType": "noChange",
+            "ospfPassiveMode": "noChange",
+            "ospfShutdown": false,
+            "pfc": false,
+            "pimBfdInstance": false,
+            "pimSparse": false,
+            "policyType": "routedHost",
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/59",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_BG1",
+        "vlanRange": "-1"
+      },
+      "switchId": "92IAYR41NF3"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "bfdEcho": false,
+            "bfdInterval": false,
+            "cdp": true,
+            "ctsMode": "notApplicable",
+            "dampening": false,
+            "dampeningRestart": false,
+            "eigrpBfd": false,
+            "eigrpBfdDisable": false,
+            "eigrpIpv4DistributeListDirection": "out",
+            "eigrpIpv4Passive": false,
+            "eigrpIpv6DistributeListDirection": "out",
+            "eigrpIpv6Routing": false,
+            "eigrpNoIpv4Passive": false,
+            "eigrpNoIpv6Passive": false,
+            "eigrpRouting": false,
+            "eigrpShutdown": false,
+            "evpnMultisiteDciTracking": false,
+            "fec": "auto",
+            "ipRedirects": false,
+            "ipv6NdSuppressRa": false,
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "macsecInterfacePolicy": false,
+            "mtu": 9216,
+            "netflow": false,
+            "ospf": false,
+            "ospfAuthentication": false,
+            "ospfAuthenticationKeyType": "3",
+            "ospfBfdMode": "noChange",
+            "ospfMtuIgnore": false,
+            "ospfNetworkType": "noChange",
+            "ospfPassiveMode": "noChange",
+            "ospfShutdown": false,
+            "pfc": false,
+            "pimBfdInstance": false,
+            "pimSparse": false,
+            "policyType": "routedHost",
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/58",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",

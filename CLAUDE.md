@@ -92,7 +92,10 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
   (10.10.20.20, data on `BR_ND_DATA_14`), with identical fabric names, ASNs and pools. Only hostnames, sids and the
   third octet of the mgmt IPs (12 -> 14) differ. `9914-bridges.yaml` is the
   SITE3/SITE4 bridge set including their management bridge `BR_ND_DATA_14`. Each controller also has a `CAMPUS1` campus fabric with
-  a Catalyst 9000v leaf and spine (`C1_LE1`/`C1_SP1`, `C3_LE1`/`C3_SP1`, `.181`/`.182`) joined by one link on the leaf's `Gi1/0/8`.
+  a Catalyst 9000v leaf and spine (`C1_LE1`/`C1_SP1`, `C3_LE1`/`C3_SP1`, `.181`/`.182`) joined by one link on the leaf's `Gi1/0/8`,
+  and a `LAN1` Classic LAN fabric with an aggregation vPC pair (`S1_AG1`/`S1_AG2`, `S3_AG1`/`S3_AG2`, `.191`/`.192`, launched by
+  `config/nexus9000v/lan_s1.sh`/`lan_s3.sh`). `LAN1`'s free ports must stay as ND imported them (`pristine_ports`): `drift` reports a
+  written one and only `golden.py restore --reimport LAN1` (switches reload) clears it.
 - **ND has multiple coexisting versions** (`nd_321e.sh`, `nd_411g.sh`, `nd-42-1-*-node*.sh`, …). Each is a distinct VM definition; the lab can run several
   ND clusters simultaneously on different bridges. The numeric suffixes (`.105`, `.119`, `.4`) are the management IP last octet, not version numbers.
   The retired `nd.4.2.1.10.node1` is kept shut off (disks under `/var/lib/libvirt/images/nd/4.2.1.10/`) and shares 10.10.20.10 with
@@ -121,7 +124,8 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
 - Lab IPs, fabric names, and credentials are read from environment variables with hardcoded fallbacks in `dynamic_inventory.py`. When adding a new
   switch/device, update both the dynamic inventory and the env scripts.
 - Switch/host hostnames encode site explicitly: `S<site>_<role><idx>` (e.g. `S1_BG1`, `S2_SP1`, `S1_LE1`, `S1_H1`, `S1_TOR1`). Roles: `BG` (border gateway),
-  `SP` (spine), `LE` (leaf), `TOR` (top-of-rack), `H` (host container). Indices renumber per-site starting at 1. Catalyst 9000v campus leaves use
+  `SP` (spine), `LE` (leaf), `TOR` (top-of-rack), `AG` (Classic LAN aggregation, sid role digit `8`),
+  `H` (host container). Indices renumber per-site starting at 1. Catalyst 9000v campus leaves use
   `C<n>_LE<idx>` (`C1_LE1` on ND 4.4.1, `C3_LE1` on the ND 4.3.1 mirror); their `sid` uses SRII role digit `7` (1701, 3701) and their mgmt IPs the
   `.18x` block. Campus spines use `C<n>_SP<idx>` (`C1_SP1`, `C3_SP1`); their `sid` uses the same role digit `7` with the `02` suffix (1702, 3702) and
   mgmt `.182`. Bridge names are subject to the Linux

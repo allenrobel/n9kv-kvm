@@ -1,23 +1,23 @@
 [
   {
-    "createTimestamp": "2026-11-19T19:11:19.387Z",
+    "createTimestamp": "2026-12-01T22:10:03.499Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "",
     "markDeleted": false,
-    "policyId": "POLICY-240720",
+    "policyId": "POLICY-283720",
     "priority": 10,
     "source": "",
     "switchId": "91NL39Q6LYP",
     "templateInputs": {
       "MARK_DELETED": "false",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-240720",
+      "POLICY_ID": "POLICY-283720",
       "PRIORITY": "10"
     },
     "templateName": "ingress_rep_simulated",
-    "updateTimestamp": "2026-12-01T20:47:42.632Z"
+    "updateTimestamp": "2026-12-01T22:18:01.348Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:58.966Z",
@@ -38,7 +38,7 @@
       "id": "1"
     },
     "templateName": "nve_lb_id",
-    "updateTimestamp": "2026-12-01T20:47:41.089Z"
+    "updateTimestamp": "2026-12-01T22:18:00.009Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:58.968Z",
@@ -59,7 +59,7 @@
       "SWITCH_ROLE": "border gateway"
     },
     "templateName": "switch_role_simulated",
-    "updateTimestamp": "2026-12-01T20:47:41.096Z"
+    "updateTimestamp": "2026-12-01T22:18:00.016Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:41.494Z",
@@ -80,7 +80,7 @@
       "id": "0"
     },
     "templateName": "bgp_lb_id",
-    "updateTimestamp": "2026-12-01T20:47:36.552Z"
+    "updateTimestamp": "2026-12-01T22:17:55.695Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:56.065Z",
@@ -101,7 +101,7 @@
       "id": "1"
     },
     "templateName": "nve_lb_id",
-    "updateTimestamp": "2026-12-01T20:47:39.524Z"
+    "updateTimestamp": "2026-12-01T22:17:58.424Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:56.073Z",
@@ -122,7 +122,7 @@
       "SWITCH_ROLE": "leaf"
     },
     "templateName": "switch_role_simulated",
-    "updateTimestamp": "2026-12-01T20:47:39.532Z"
+    "updateTimestamp": "2026-12-01T22:17:58.431Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:41.106Z",
@@ -143,27 +143,27 @@
       "id": "0"
     },
     "templateName": "bgp_lb_id",
-    "updateTimestamp": "2026-12-01T20:47:36.459Z"
+    "updateTimestamp": "2026-12-01T22:17:55.582Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:18.002Z",
+    "createTimestamp": "2026-12-01T22:10:02.058Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "",
     "markDeleted": false,
-    "policyId": "POLICY-240630",
+    "policyId": "POLICY-283630",
     "priority": 10,
     "source": "",
     "switchId": "9TNWE163CJY",
     "templateInputs": {
       "MARK_DELETED": "false",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-240630",
+      "POLICY_ID": "POLICY-283630",
       "PRIORITY": "10"
     },
     "templateName": "ingress_rep_simulated",
-    "updateTimestamp": "2026-12-01T20:47:41.066Z"
+    "updateTimestamp": "2026-12-01T22:17:59.988Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:41.286Z",
@@ -184,7 +184,7 @@
       "id": "0"
     },
     "templateName": "bgp_lb_id",
-    "updateTimestamp": "2026-12-01T20:47:36.507Z"
+    "updateTimestamp": "2026-12-01T22:17:55.651Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:49.184Z",
@@ -224,7 +224,7 @@
       "SWITCH_ROLE": "spine"
     },
     "templateName": "switch_role_simulated",
-    "updateTimestamp": "2026-12-01T20:47:37.832Z"
+    "updateTimestamp": "2026-12-01T22:17:57Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:58.81Z",
@@ -932,7 +932,7 @@
       "PRIORITY": "100"
     },
     "templateName": "switch_mtu_state",
-    "updateTimestamp": "2026-12-01T20:47:42.594Z"
+    "updateTimestamp": "2026-12-01T22:18:01.32Z"
   },
   {
     "createTimestamp": "2026-09-09T20:44:01.508Z",
@@ -968,13 +968,13 @@
     "updateTimestamp": "2026-09-09T20:44:01.515Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:05.93Z",
+    "createTimestamp": "2026-12-01T22:14:49.062Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "route-map RMAP-REDIST-DIRECT permit 10\n\n  match tag 54321\n\nevpn multisite border-gateway 65002\n\n  delay-restore time 300 \n\nrouter bgp 65002\n\n  address-family ipv4 unicast\n    redistribute direct route-map RMAP-REDIST-DIRECT\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241600",
+    "policyId": "POLICY-284600",
     "priority": 100,
     "source": "",
     "switchId": "91NL39Q6LYP",
@@ -986,7 +986,7 @@
       "siteId": "65002"
     },
     "templateName": "ext_base_border_multisite",
-    "updateTimestamp": "2026-11-19T19:16:05.93Z"
+    "updateTimestamp": "2026-12-01T22:14:49.062Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:40.448Z",
@@ -1196,7 +1196,7 @@
       "PRIORITY": "100"
     },
     "templateName": "switch_mtu_state",
-    "updateTimestamp": "2026-12-01T20:47:41.018Z"
+    "updateTimestamp": "2026-12-01T22:17:59.959Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:40.974Z",
@@ -1354,7 +1354,7 @@
       "PRIORITY": "100"
     },
     "templateName": "switch_mtu_state",
-    "updateTimestamp": "2026-12-01T20:47:39.417Z"
+    "updateTimestamp": "2026-12-01T22:17:58.356Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:40.669Z",
@@ -1542,16 +1542,16 @@
       "PRIORITY": "150"
     },
     "templateName": "ptp_sim",
-    "updateTimestamp": "2026-12-01T20:47:42.624Z"
+    "updateTimestamp": "2026-12-01T22:18:01.341Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:05.401Z",
+    "createTimestamp": "2026-12-01T22:14:48.512Z",
     "description": null,
     "entityName": "loopback100",
     "entityType": "interface",
     "generatedConfig": "interface loopback100\n  ip address 10.10.0.2/32 tag 54321\n  ip router ospf UNDERLAY area 0.0.0.0\n  description Multi-Site VIP loopback interface\n  no shutdown",
     "markDeleted": false,
-    "policyId": "POLICY-241540",
+    "policyId": "POLICY-284540",
     "priority": 150,
     "source": "MS_UNDERLAY_LOOPBACK",
     "switchId": "91NL39Q6LYP",
@@ -1564,7 +1564,7 @@
       "LINK_STATE_ROUTING": "ospf",
       "OSPF_AREA_ID": "0.0.0.0",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-241540",
+      "POLICY_ID": "POLICY-284540",
       "PRIORITY": "150",
       "REPLICATION_MODE": "Ingress",
       "ROUTING_TAG": "54321",
@@ -1572,16 +1572,34 @@
       "routerId": "UNDERLAY"
     },
     "templateName": "int_multisite_loopback",
-    "updateTimestamp": "2026-11-19T19:16:05.401Z"
+    "updateTimestamp": "2026-12-01T22:14:48.512Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:42.491Z",
+    "createTimestamp": "2026-12-01T22:14:49.052Z",
+    "description": null,
+    "entityName": "nve1",
+    "entityType": "interface",
+    "generatedConfig": "interface nve1\n  multisite border-gateway interface loopback100\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-284590",
+    "priority": 150,
+    "source": "",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "INTF_NAME": "nve1",
+      "MS_LOOPBACK_ID": "100"
+    },
+    "templateName": "nve_interface_multisite",
+    "updateTimestamp": "2026-12-01T22:14:49.052Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T22:18:01.245Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.2\n    remote-as 65002\n    update-source loopback0\n    address-family l2vpn evpn\n      send-community\n      send-community extended\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275380",
+    "policyId": "POLICY-285110",
     "priority": 150,
     "source": "UNDERLAY",
     "switchId": "91NL39Q6LYP",
@@ -1591,25 +1609,7 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "evpn_bgp_rr_neighbor",
-    "updateTimestamp": "2026-12-01T20:47:42.491Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:16:05.923Z",
-    "description": null,
-    "entityName": "nve1",
-    "entityType": "interface",
-    "generatedConfig": "interface nve1\n  multisite border-gateway interface loopback100\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-241590",
-    "priority": 150,
-    "source": "",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "INTF_NAME": "nve1",
-      "MS_LOOPBACK_ID": "100"
-    },
-    "templateName": "nve_interface_multisite",
-    "updateTimestamp": "2026-11-19T19:16:05.923Z"
+    "updateTimestamp": "2026-12-01T22:18:01.245Z"
   },
   {
     "createTimestamp": "2026-09-09T19:37:11.61Z",
@@ -1630,16 +1630,16 @@
       "PRIORITY": "150"
     },
     "templateName": "ptp_sim",
-    "updateTimestamp": "2026-12-01T20:47:41.059Z"
+    "updateTimestamp": "2026-12-01T22:17:59.983Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:40.954Z",
+    "createTimestamp": "2026-12-01T22:17:59.889Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.2\n    remote-as 65002\n    update-source loopback0\n    address-family l2vpn evpn\n      send-community\n      send-community extended\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275340",
+    "policyId": "POLICY-285070",
     "priority": 150,
     "source": "UNDERLAY",
     "switchId": "9TNWE163CJY",
@@ -1649,7 +1649,7 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "evpn_bgp_rr_neighbor",
-    "updateTimestamp": "2026-12-01T20:47:40.954Z"
+    "updateTimestamp": "2026-12-01T22:17:59.889Z"
   },
   {
     "createTimestamp": "2026-09-09T19:37:10.749Z",
@@ -1670,16 +1670,16 @@
       "PRIORITY": "150"
     },
     "templateName": "ptp_sim",
-    "updateTimestamp": "2026-12-01T20:47:39.472Z"
+    "updateTimestamp": "2026-12-01T22:17:58.389Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:39.324Z",
+    "createTimestamp": "2026-12-01T22:17:58.274Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.1\n    remote-as 65002\n    update-source loopback0\n    address-family l2vpn evpn\n      send-community\n      send-community extended\n      route-reflector-client\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275280",
+    "policyId": "POLICY-285010",
     "priority": 150,
     "source": "UNDERLAY",
     "switchId": "9PWZAIF2BFX",
@@ -1689,16 +1689,16 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "evpn_bgp_rr",
-    "updateTimestamp": "2026-12-01T20:47:39.324Z"
+    "updateTimestamp": "2026-12-01T22:17:58.274Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:39.349Z",
+    "createTimestamp": "2026-12-01T22:17:58.288Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.3\n    remote-as 65002\n    update-source loopback0\n    address-family l2vpn evpn\n      send-community\n      send-community extended\n      route-reflector-client\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275300",
+    "policyId": "POLICY-285030",
     "priority": 150,
     "source": "UNDERLAY",
     "switchId": "9PWZAIF2BFX",
@@ -1708,16 +1708,16 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "evpn_bgp_rr",
-    "updateTimestamp": "2026-12-01T20:47:39.349Z"
+    "updateTimestamp": "2026-12-01T22:17:58.288Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:42.505Z",
+    "createTimestamp": "2026-12-01T22:18:01.253Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.2\n    description to-S4_SP1\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275390",
+    "policyId": "POLICY-285120",
     "priority": 151,
     "source": "",
     "switchId": "91NL39Q6LYP",
@@ -1727,16 +1727,16 @@
       "DESC": "to-S4_SP1"
     },
     "templateName": "bgp_neighbor_desc",
-    "updateTimestamp": "2026-12-01T20:47:42.505Z"
+    "updateTimestamp": "2026-12-01T22:18:01.253Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:40.967Z",
+    "createTimestamp": "2026-12-01T22:17:59.901Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.2\n    description to-S4_SP1\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275350",
+    "policyId": "POLICY-285080",
     "priority": 151,
     "source": "",
     "switchId": "9TNWE163CJY",
@@ -1746,16 +1746,16 @@
       "DESC": "to-S4_SP1"
     },
     "templateName": "bgp_neighbor_desc",
-    "updateTimestamp": "2026-12-01T20:47:40.967Z"
+    "updateTimestamp": "2026-12-01T22:17:59.901Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:39.339Z",
+    "createTimestamp": "2026-12-01T22:17:58.281Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.1\n    description to-S4_LE1\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275290",
+    "policyId": "POLICY-285020",
     "priority": 151,
     "source": "",
     "switchId": "9PWZAIF2BFX",
@@ -1765,16 +1765,16 @@
       "DESC": "to-S4_LE1"
     },
     "templateName": "bgp_neighbor_desc",
-    "updateTimestamp": "2026-12-01T20:47:39.339Z"
+    "updateTimestamp": "2026-12-01T22:17:58.281Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:39.358Z",
+    "createTimestamp": "2026-12-01T22:17:58.294Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n  neighbor 10.21.0.3\n    description to-S4_BG1\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275310",
+    "policyId": "POLICY-285040",
     "priority": 151,
     "source": "",
     "switchId": "9PWZAIF2BFX",
@@ -1784,35 +1784,16 @@
       "DESC": "to-S4_BG1"
     },
     "templateName": "bgp_neighbor_desc",
-    "updateTimestamp": "2026-12-01T20:47:39.358Z"
+    "updateTimestamp": "2026-12-01T22:17:58.294Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:18.111Z",
-    "description": null,
-    "entityName": "loopback1",
-    "entityType": "interface",
-    "generatedConfig": "interface loopback1\n  ip address 10.22.0.2/32 tag 54321\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-240640",
-    "priority": 300,
-    "source": "loopback1",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "INTF_NAME": "loopback1",
-      "IP": "10.22.0.2",
-      "ROUTE_MAP_TAG": "54321"
-    },
-    "templateName": "loopback_interface_with_tag",
-    "updateTimestamp": "2026-11-19T19:11:18.111Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:11:10.506Z",
+    "createTimestamp": "2026-12-01T22:09:54.167Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  ip address 10.21.0.3/32 tag 54321\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240190",
+    "policyId": "POLICY-283190",
     "priority": 300,
     "source": "loopback0",
     "switchId": "91NL39Q6LYP",
@@ -1822,16 +1803,35 @@
       "ROUTE_MAP_TAG": "54321"
     },
     "templateName": "loopback_interface_with_tag",
-    "updateTimestamp": "2026-11-19T19:11:10.506Z"
+    "updateTimestamp": "2026-12-01T22:09:54.167Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:16.151Z",
+    "createTimestamp": "2026-12-01T22:10:02.162Z",
+    "description": null,
+    "entityName": "loopback1",
+    "entityType": "interface",
+    "generatedConfig": "interface loopback1\n  ip address 10.22.0.2/32 tag 54321\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-283640",
+    "priority": 300,
+    "source": "loopback1",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "INTF_NAME": "loopback1",
+      "IP": "10.22.0.2",
+      "ROUTE_MAP_TAG": "54321"
+    },
+    "templateName": "loopback_interface_with_tag",
+    "updateTimestamp": "2026-12-01T22:10:02.162Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T22:10:00.451Z",
     "description": null,
     "entityName": "loopback1",
     "entityType": "interface",
     "generatedConfig": "interface loopback1\n  ip address 10.22.0.1/32\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240550",
+    "policyId": "POLICY-283550",
     "priority": 300,
     "source": "loopback1",
     "switchId": "9TNWE163CJY",
@@ -1840,16 +1840,16 @@
       "IP": "10.22.0.1"
     },
     "templateName": "loopback_interface",
-    "updateTimestamp": "2026-11-19T19:11:16.151Z"
+    "updateTimestamp": "2026-12-01T22:10:00.451Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.175Z",
+    "createTimestamp": "2026-12-01T22:09:53.737Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  ip address 10.21.0.1/32\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240110",
+    "policyId": "POLICY-283110",
     "priority": 300,
     "source": "loopback0",
     "switchId": "9TNWE163CJY",
@@ -1858,16 +1858,16 @@
       "IP": "10.21.0.1"
     },
     "templateName": "loopback_interface",
-    "updateTimestamp": "2026-11-19T19:11:10.175Z"
+    "updateTimestamp": "2026-12-01T22:09:53.737Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.34Z",
+    "createTimestamp": "2026-12-01T22:09:53.969Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  ip address 10.21.0.2/32\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240150",
+    "policyId": "POLICY-283150",
     "priority": 300,
     "source": "loopback0",
     "switchId": "9PWZAIF2BFX",
@@ -1876,7 +1876,7 @@
       "IP": "10.21.0.2"
     },
     "templateName": "loopback_interface",
-    "updateTimestamp": "2026-11-19T19:11:10.34Z"
+    "updateTimestamp": "2026-12-01T22:09:53.969Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:58.84Z",
@@ -1911,7 +1911,7 @@
       "ospfAuthKeychainName": ""
     },
     "templateName": "int_fabric_loopback_11_1",
-    "updateTimestamp": "2026-11-19T19:11:18.129Z"
+    "updateTimestamp": "2026-12-01T22:10:02.183Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:41.381Z",
@@ -1946,16 +1946,16 @@
       "ospfAuthKeychainName": ""
     },
     "templateName": "int_fabric_loopback_11_1",
-    "updateTimestamp": "2026-11-19T19:11:10.525Z"
+    "updateTimestamp": "2026-12-01T22:09:54.191Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:05.885Z",
+    "createTimestamp": "2026-12-01T22:14:49.022Z",
     "description": null,
     "entityName": "loopback100",
     "entityType": "interface",
     "generatedConfig": "interface loopback100\n  ip address 10.10.0.2/32 tag 54321\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241550",
+    "policyId": "POLICY-284550",
     "priority": 301,
     "source": "loopback100",
     "switchId": "91NL39Q6LYP",
@@ -1965,7 +1965,7 @@
       "ROUTE_MAP_TAG": "54321"
     },
     "templateName": "loopback_interface_with_tag",
-    "updateTimestamp": "2026-11-19T19:16:05.885Z"
+    "updateTimestamp": "2026-12-01T22:14:49.022Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:55.932Z",
@@ -2000,14 +2000,14 @@
       "ospfAuthKeychainName": ""
     },
     "templateName": "int_fabric_loopback_11_1",
-    "updateTimestamp": "2026-11-19T19:11:16.173Z"
+    "updateTimestamp": "2026-12-01T22:10:00.471Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:40.991Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
-    "generatedConfig": "interface loopback0\n  ip address 10.21.0.1/32\n  description Routing loopback interface\n  no shutdown\n  ip router ospf UNDERLAY area 0.0.0.0",
+    "generatedConfig": "interface loopback0\n  ip address 10.21.0.1/32\n  no shutdown\n  ip router ospf UNDERLAY area 0.0.0.0\n  description Routing loopback interface",
     "markDeleted": false,
     "policyId": "POLICY-28560",
     "priority": 301,
@@ -2035,7 +2035,7 @@
       "ospfAuthKeychainName": ""
     },
     "templateName": "int_fabric_loopback_11_1",
-    "updateTimestamp": "2026-11-19T19:11:10.191Z"
+    "updateTimestamp": "2026-12-01T22:09:53.758Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:41.184Z",
@@ -2070,44 +2070,16 @@
       "ospfAuthKeychainName": ""
     },
     "templateName": "int_fabric_loopback_11_1",
-    "updateTimestamp": "2026-11-19T19:11:10.36Z"
+    "updateTimestamp": "2026-12-01T22:09:53.992Z"
   },
   {
-    "createTimestamp": "2026-09-09T20:43:58.991Z",
-    "description": null,
-    "entityName": "nve1",
-    "entityType": "interface",
-    "generatedConfig": "interface nve1\n  source-interface loopback1\n  host-reachability protocol bgp\n  no shutdown",
-    "markDeleted": false,
-    "policyId": "POLICY-33520",
-    "priority": 310,
-    "source": "UNDERLAY",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "ADMIN_STATE": "true",
-      "ANYCAST_INTF_NAME": "",
-      "CONF": "",
-      "DESC": "",
-      "FABRIC_NAME": "SITE2",
-      "HD_TIME": "180",
-      "INTF_NAME": "nve1",
-      "MARK_DELETED": "false",
-      "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-33520",
-      "PRIORITY": "310",
-      "SOURCE_INTF_NAME": "loopback1"
-    },
-    "templateName": "int_nve",
-    "updateTimestamp": "2026-12-01T20:47:41.201Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:11:14.701Z",
+    "createTimestamp": "2026-12-01T22:09:58.933Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "",
     "markDeleted": false,
-    "policyId": "POLICY-240370",
+    "policyId": "POLICY-283370",
     "priority": 310,
     "source": "LINK",
     "switchId": "91NL39Q6LYP",
@@ -2138,7 +2110,7 @@
       "OSPF_AUTH_KEY_ID": "",
       "PIM_HELLO_AUTH_KEY": "",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-240370",
+      "POLICY_ID": "POLICY-283370",
       "PORT_TYPE_FABRIC": "",
       "PREFIX": "30",
       "PRIORITY": "310",
@@ -2152,16 +2124,44 @@
       "pimAuthKeychainName": ""
     },
     "templateName": "int_fabric_num_11_1",
-    "updateTimestamp": "2026-11-19T19:11:14.701Z"
+    "updateTimestamp": "2026-12-01T22:09:58.933Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:41.158Z",
+    "createTimestamp": "2026-09-09T20:43:58.991Z",
+    "description": null,
+    "entityName": "nve1",
+    "entityType": "interface",
+    "generatedConfig": "interface nve1\n  source-interface loopback1\n  host-reachability protocol bgp\n  no shutdown",
+    "markDeleted": false,
+    "policyId": "POLICY-33520",
+    "priority": 310,
+    "source": "UNDERLAY",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "ADMIN_STATE": "true",
+      "ANYCAST_INTF_NAME": "",
+      "CONF": "",
+      "DESC": "",
+      "FABRIC_NAME": "SITE2",
+      "HD_TIME": "180",
+      "INTF_NAME": "nve1",
+      "MARK_DELETED": "false",
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-33520",
+      "PRIORITY": "310",
+      "SOURCE_INTF_NAME": "loopback1"
+    },
+    "templateName": "int_nve",
+    "updateTimestamp": "2026-12-01T22:18:00.071Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T22:18:00.061Z",
     "description": null,
     "entityName": "nve1",
     "entityType": "interface",
     "generatedConfig": "interface nve1\n  source-interface loopback1\n  host-reachability protocol bgp\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275360",
+    "policyId": "POLICY-285090",
     "priority": 310,
     "source": "nve1",
     "switchId": "91NL39Q6LYP",
@@ -2170,25 +2170,7 @@
       "SOURCE_INTF_NAME": "loopback1"
     },
     "templateName": "nve_interface",
-    "updateTimestamp": "2026-12-01T20:47:41.158Z"
-  },
-  {
-    "createTimestamp": "2026-12-01T20:47:39.601Z",
-    "description": null,
-    "entityName": "nve1",
-    "entityType": "interface",
-    "generatedConfig": "interface nve1\n  source-interface loopback1\n  host-reachability protocol bgp\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-275320",
-    "priority": 310,
-    "source": "nve1",
-    "switchId": "9TNWE163CJY",
-    "templateInputs": {
-      "INTF_NAME": "nve1",
-      "SOURCE_INTF_NAME": "loopback1"
-    },
-    "templateName": "nve_interface",
-    "updateTimestamp": "2026-12-01T20:47:39.601Z"
+    "updateTimestamp": "2026-12-01T22:18:00.061Z"
   },
   {
     "createTimestamp": "2026-09-09T20:43:56.108Z",
@@ -2216,16 +2198,34 @@
       "SOURCE_INTF_NAME": "loopback1"
     },
     "templateName": "int_nve",
-    "updateTimestamp": "2026-12-01T20:47:39.617Z"
+    "updateTimestamp": "2026-12-01T22:17:58.506Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.771Z",
+    "createTimestamp": "2026-12-01T22:17:58.491Z",
+    "description": null,
+    "entityName": "nve1",
+    "entityType": "interface",
+    "generatedConfig": "interface nve1\n  source-interface loopback1\n  host-reachability protocol bgp\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-285050",
+    "priority": 310,
+    "source": "nve1",
+    "switchId": "9TNWE163CJY",
+    "templateInputs": {
+      "INTF_NAME": "nve1",
+      "SOURCE_INTF_NAME": "loopback1"
+    },
+    "templateName": "nve_interface",
+    "updateTimestamp": "2026-12-01T22:17:58.491Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T22:09:57.731Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "",
     "markDeleted": false,
-    "policyId": "POLICY-240300",
+    "policyId": "POLICY-283300",
     "priority": 310,
     "source": "LINK",
     "switchId": "9TNWE163CJY",
@@ -2256,7 +2256,7 @@
       "OSPF_AUTH_KEY_ID": "",
       "PIM_HELLO_AUTH_KEY": "",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-240300",
+      "POLICY_ID": "POLICY-283300",
       "PORT_TYPE_FABRIC": "",
       "PREFIX": "30",
       "PRIORITY": "310",
@@ -2270,16 +2270,16 @@
       "pimAuthKeychainName": ""
     },
     "templateName": "int_fabric_num_11_1",
-    "updateTimestamp": "2026-11-19T19:11:13.771Z"
+    "updateTimestamp": "2026-12-01T22:09:57.731Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.471Z",
+    "createTimestamp": "2026-12-01T22:09:57.42Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "",
     "markDeleted": false,
-    "policyId": "POLICY-240230",
+    "policyId": "POLICY-283230",
     "priority": 310,
     "source": "LINK",
     "switchId": "9PWZAIF2BFX",
@@ -2310,7 +2310,7 @@
       "OSPF_AUTH_KEY_ID": "",
       "PIM_HELLO_AUTH_KEY": "",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-240230",
+      "POLICY_ID": "POLICY-283230",
       "PORT_TYPE_FABRIC": "",
       "PREFIX": "30",
       "PRIORITY": "310",
@@ -2324,16 +2324,16 @@
       "pimAuthKeychainName": ""
     },
     "templateName": "int_fabric_num_11_1",
-    "updateTimestamp": "2026-11-19T19:11:13.471Z"
+    "updateTimestamp": "2026-12-01T22:09:57.42Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.049Z",
+    "createTimestamp": "2026-12-01T22:09:59.288Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "",
     "markDeleted": false,
-    "policyId": "POLICY-240440",
+    "policyId": "POLICY-283440",
     "priority": 310,
     "source": "LINK",
     "switchId": "9PWZAIF2BFX",
@@ -2364,7 +2364,7 @@
       "OSPF_AUTH_KEY_ID": "",
       "PIM_HELLO_AUTH_KEY": "",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-240440",
+      "POLICY_ID": "POLICY-283440",
       "PORT_TYPE_FABRIC": "",
       "PREFIX": "30",
       "PRIORITY": "310",
@@ -2378,16 +2378,16 @@
       "pimAuthKeychainName": ""
     },
     "templateName": "int_fabric_num_11_1",
-    "updateTimestamp": "2026-11-19T19:11:15.049Z"
+    "updateTimestamp": "2026-12-01T22:09:59.288Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:05.905Z",
+    "createTimestamp": "2026-12-01T22:14:49.033Z",
     "description": null,
     "entityName": "loopback100",
     "entityType": "interface",
     "generatedConfig": "interface loopback100\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241560",
+    "policyId": "POLICY-284560",
     "priority": 320,
     "source": "loopback100",
     "switchId": "91NL39Q6LYP",
@@ -2397,16 +2397,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:16:05.905Z"
+    "updateTimestamp": "2026-12-01T22:14:49.033Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:04.471Z",
+    "createTimestamp": "2026-12-01T22:14:47.612Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  no switchport\n  ip address 10.10.1.1/30 tag 54321\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241390",
+    "policyId": "POLICY-284390",
     "priority": 350,
     "source": "LINK-UUID-7140",
     "switchId": "91NL39Q6LYP",
@@ -2416,16 +2416,16 @@
       "ROUTING_TAG": "54321"
     },
     "templateName": "p2p_ext_interface_tag",
-    "updateTimestamp": "2026-11-19T19:16:04.471Z"
+    "updateTimestamp": "2026-12-01T22:14:47.612Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:14.758Z",
+    "createTimestamp": "2026-12-01T22:09:58.994Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  no switchport\n  ip address 10.24.0.1/30\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240380",
+    "policyId": "POLICY-283380",
     "priority": 350,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "91NL39Q6LYP",
@@ -2435,16 +2435,16 @@
       "PREFIX": "30"
     },
     "templateName": "p2p_routed_interface",
-    "updateTimestamp": "2026-11-19T19:11:14.758Z"
+    "updateTimestamp": "2026-12-01T22:09:58.994Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.852Z",
+    "createTimestamp": "2026-12-01T22:09:57.798Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  no switchport\n  ip address 10.24.0.6/30\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240310",
+    "policyId": "POLICY-283310",
     "priority": 350,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9TNWE163CJY",
@@ -2454,16 +2454,16 @@
       "PREFIX": "30"
     },
     "templateName": "p2p_routed_interface",
-    "updateTimestamp": "2026-11-19T19:11:13.852Z"
+    "updateTimestamp": "2026-12-01T22:09:57.798Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.522Z",
+    "createTimestamp": "2026-12-01T22:09:57.524Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  no switchport\n  ip address 10.24.0.5/30\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240240",
+    "policyId": "POLICY-283240",
     "priority": 350,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -2473,16 +2473,16 @@
       "PREFIX": "30"
     },
     "templateName": "p2p_routed_interface",
-    "updateTimestamp": "2026-11-19T19:11:13.522Z"
+    "updateTimestamp": "2026-12-01T22:09:57.524Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.171Z",
+    "createTimestamp": "2026-12-01T22:09:59.377Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  no switchport\n  ip address 10.24.0.2/30\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240450",
+    "policyId": "POLICY-283450",
     "priority": 350,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -2492,16 +2492,16 @@
       "PREFIX": "30"
     },
     "templateName": "p2p_routed_interface",
-    "updateTimestamp": "2026-11-19T19:11:15.171Z"
+    "updateTimestamp": "2026-12-01T22:09:59.377Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:04.48Z",
+    "createTimestamp": "2026-12-01T22:14:47.62Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  evpn multisite dci-tracking\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241400",
+    "policyId": "POLICY-284400",
     "priority": 351,
     "source": "LINK-UUID-7140",
     "switchId": "91NL39Q6LYP",
@@ -2510,16 +2510,16 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "evpn_multisite_interface",
-    "updateTimestamp": "2026-11-19T19:16:04.48Z"
+    "updateTimestamp": "2026-12-01T22:14:47.62Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:07.183Z",
+    "createTimestamp": "2026-12-01T22:14:50.533Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  evpn multisite fabric-tracking\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241610",
+    "policyId": "POLICY-284610",
     "priority": 351,
     "source": "MS_UNDERLAY",
     "switchId": "91NL39Q6LYP",
@@ -2528,16 +2528,16 @@
       "INTF_NAME": "Ethernet1/2"
     },
     "templateName": "evpn_multisite_interface",
-    "updateTimestamp": "2026-11-19T19:16:07.183Z"
+    "updateTimestamp": "2026-12-01T22:14:50.533Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:18.117Z",
+    "createTimestamp": "2026-12-01T22:10:02.171Z",
     "description": null,
     "entityName": "loopback1",
     "entityType": "interface",
     "generatedConfig": "interface loopback1\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240650",
+    "policyId": "POLICY-283650",
     "priority": 352,
     "source": "loopback1",
     "switchId": "91NL39Q6LYP",
@@ -2547,16 +2547,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:18.117Z"
+    "updateTimestamp": "2026-12-01T22:10:02.171Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:18.121Z",
+    "createTimestamp": "2026-12-01T22:10:02.175Z",
     "description": null,
     "entityName": "loopback1",
     "entityType": "interface",
     "generatedConfig": "interface loopback1\n  description VTEP loopback interface\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240660",
+    "policyId": "POLICY-283660",
     "priority": 352,
     "source": "loopback1",
     "switchId": "91NL39Q6LYP",
@@ -2565,16 +2565,16 @@
       "INTF_NAME": "loopback1"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:18.121Z"
+    "updateTimestamp": "2026-12-01T22:10:02.175Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:18.125Z",
+    "createTimestamp": "2026-12-01T22:10:02.179Z",
     "description": null,
     "entityName": "loopback1",
     "entityType": "interface",
     "generatedConfig": "interface loopback1\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240670",
+    "policyId": "POLICY-283670",
     "priority": 352,
     "source": "loopback1",
     "switchId": "91NL39Q6LYP",
@@ -2582,16 +2582,16 @@
       "INTF_NAME": "loopback1"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:18.125Z"
+    "updateTimestamp": "2026-12-01T22:10:02.179Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.513Z",
+    "createTimestamp": "2026-12-01T22:09:54.176Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240200",
+    "policyId": "POLICY-283200",
     "priority": 352,
     "source": "loopback0",
     "switchId": "91NL39Q6LYP",
@@ -2601,16 +2601,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:10.513Z"
+    "updateTimestamp": "2026-12-01T22:09:54.176Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.516Z",
+    "createTimestamp": "2026-12-01T22:09:54.182Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  description Routing loopback interface\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240210",
+    "policyId": "POLICY-283210",
     "priority": 352,
     "source": "loopback0",
     "switchId": "91NL39Q6LYP",
@@ -2619,16 +2619,16 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:10.516Z"
+    "updateTimestamp": "2026-12-01T22:09:54.182Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.519Z",
+    "createTimestamp": "2026-12-01T22:09:54.186Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240220",
+    "policyId": "POLICY-283220",
     "priority": 352,
     "source": "loopback0",
     "switchId": "91NL39Q6LYP",
@@ -2636,34 +2636,16 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:10.519Z"
+    "updateTimestamp": "2026-12-01T22:09:54.186Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:04.486Z",
-    "description": null,
-    "entityName": "Ethernet1/1",
-    "entityType": "interface",
-    "generatedConfig": "interface Ethernet1/1\n  mtu 9216\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-241410",
-    "priority": 352,
-    "source": "LINK-UUID-7140",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "INTF_NAME": "Ethernet1/1",
-      "MTU": "9216"
-    },
-    "templateName": "interface_mtu",
-    "updateTimestamp": "2026-11-19T19:16:04.486Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:11:14.77Z",
+    "createTimestamp": "2026-12-01T22:09:59.015Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  description connected-to-S4_SP1-Ethernet1/1\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240390",
+    "policyId": "POLICY-283390",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "91NL39Q6LYP",
@@ -2672,34 +2654,34 @@
       "INTF_NAME": "Ethernet1/2"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:14.77Z"
+    "updateTimestamp": "2026-12-01T22:09:59.015Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:14.786Z",
+    "createTimestamp": "2026-12-01T22:14:47.626Z",
     "description": null,
-    "entityName": "Ethernet1/2",
+    "entityName": "Ethernet1/1",
     "entityType": "interface",
-    "generatedConfig": "interface Ethernet1/2\n  mtu 9216\n\n\n",
+    "generatedConfig": "interface Ethernet1/1\n  mtu 9216\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240400",
+    "policyId": "POLICY-284410",
     "priority": 352,
-    "source": "Ethernet1/2_FABRIC",
+    "source": "LINK-UUID-7140",
     "switchId": "91NL39Q6LYP",
     "templateInputs": {
-      "INTF_NAME": "Ethernet1/2",
+      "INTF_NAME": "Ethernet1/1",
       "MTU": "9216"
     },
     "templateName": "interface_mtu",
-    "updateTimestamp": "2026-11-19T19:11:14.786Z"
+    "updateTimestamp": "2026-12-01T22:14:47.626Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:04.505Z",
+    "createTimestamp": "2026-12-01T22:14:47.643Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  description connected-to-S3_BG1-Ethernet1/1\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241430",
+    "policyId": "POLICY-284430",
     "priority": 352,
     "source": "LINK-UUID-7140",
     "switchId": "91NL39Q6LYP",
@@ -2708,16 +2690,34 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:16:04.505Z"
+    "updateTimestamp": "2026-12-01T22:14:47.643Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.021Z",
+    "createTimestamp": "2026-12-01T22:09:59.028Z",
+    "description": null,
+    "entityName": "Ethernet1/2",
+    "entityType": "interface",
+    "generatedConfig": "interface Ethernet1/2\n  mtu 9216\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-283400",
+    "priority": 352,
+    "source": "Ethernet1/2_FABRIC",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "INTF_NAME": "Ethernet1/2",
+      "MTU": "9216"
+    },
+    "templateName": "interface_mtu",
+    "updateTimestamp": "2026-12-01T22:09:59.028Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T22:09:59.272Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240410",
+    "policyId": "POLICY-283410",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "91NL39Q6LYP",
@@ -2727,16 +2727,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:15.021Z"
+    "updateTimestamp": "2026-12-01T22:09:59.272Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.027Z",
+    "createTimestamp": "2026-12-01T22:09:59.276Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  ip ospf network point-to-point\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240420",
+    "policyId": "POLICY-283420",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "91NL39Q6LYP",
@@ -2744,16 +2744,16 @@
       "INTF_NAME": "Ethernet1/2"
     },
     "templateName": "ospf_p2p_interface",
-    "updateTimestamp": "2026-11-19T19:11:15.027Z"
+    "updateTimestamp": "2026-12-01T22:09:59.276Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.033Z",
+    "createTimestamp": "2026-12-01T22:09:59.279Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240430",
+    "policyId": "POLICY-283430",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "91NL39Q6LYP",
@@ -2761,16 +2761,16 @@
       "INTF_NAME": "Ethernet1/2"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:15.033Z"
+    "updateTimestamp": "2026-12-01T22:09:59.279Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:05.91Z",
+    "createTimestamp": "2026-12-01T22:14:49.038Z",
     "description": null,
     "entityName": "loopback100",
     "entityType": "interface",
     "generatedConfig": "interface loopback100\n  description Multi-Site VIP loopback interface\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241570",
+    "policyId": "POLICY-284570",
     "priority": 352,
     "source": "loopback100",
     "switchId": "91NL39Q6LYP",
@@ -2779,34 +2779,16 @@
       "INTF_NAME": "loopback100"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:16:05.91Z"
+    "updateTimestamp": "2026-12-01T22:14:49.038Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.185Z",
-    "description": null,
-    "entityName": "loopback0",
-    "entityType": "interface",
-    "generatedConfig": "interface loopback0\n  description Routing loopback interface\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-240130",
-    "priority": 352,
-    "source": "loopback0",
-    "switchId": "9TNWE163CJY",
-    "templateInputs": {
-      "DESC": "Routing loopback interface",
-      "INTF_NAME": "loopback0"
-    },
-    "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:10.185Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:11:10.188Z",
+    "createTimestamp": "2026-12-01T22:09:53.754Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240140",
+    "policyId": "POLICY-283140",
     "priority": 352,
     "source": "loopback0",
     "switchId": "9TNWE163CJY",
@@ -2814,16 +2796,16 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:10.188Z"
+    "updateTimestamp": "2026-12-01T22:09:53.754Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:16.16Z",
+    "createTimestamp": "2026-12-01T22:10:00.461Z",
     "description": null,
     "entityName": "loopback1",
     "entityType": "interface",
     "generatedConfig": "interface loopback1\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240560",
+    "policyId": "POLICY-283560",
     "priority": 352,
     "source": "loopback1",
     "switchId": "9TNWE163CJY",
@@ -2833,16 +2815,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:16.16Z"
+    "updateTimestamp": "2026-12-01T22:10:00.461Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:16.164Z",
+    "createTimestamp": "2026-12-01T22:10:00.466Z",
     "description": null,
     "entityName": "loopback1",
     "entityType": "interface",
     "generatedConfig": "interface loopback1\n  description VTEP loopback interface\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240570",
+    "policyId": "POLICY-283570",
     "priority": 352,
     "source": "loopback1",
     "switchId": "9TNWE163CJY",
@@ -2851,16 +2833,33 @@
       "INTF_NAME": "loopback1"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:16.164Z"
+    "updateTimestamp": "2026-12-01T22:10:00.466Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.865Z",
+    "createTimestamp": "2026-12-01T22:10:00.468Z",
+    "description": null,
+    "entityName": "loopback1",
+    "entityType": "interface",
+    "generatedConfig": "interface loopback1\n  no shutdown\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-283580",
+    "priority": 352,
+    "source": "loopback1",
+    "switchId": "9TNWE163CJY",
+    "templateInputs": {
+      "INTF_NAME": "loopback1"
+    },
+    "templateName": "no_shut_interface",
+    "updateTimestamp": "2026-12-01T22:10:00.468Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T22:09:57.821Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  description connected-to-S4_SP1-Ethernet1/2\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240320",
+    "policyId": "POLICY-283320",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9TNWE163CJY",
@@ -2869,33 +2868,16 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:13.865Z"
+    "updateTimestamp": "2026-12-01T22:09:57.821Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:16.168Z",
-    "description": null,
-    "entityName": "loopback1",
-    "entityType": "interface",
-    "generatedConfig": "interface loopback1\n  no shutdown\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-240580",
-    "priority": 352,
-    "source": "loopback1",
-    "switchId": "9TNWE163CJY",
-    "templateInputs": {
-      "INTF_NAME": "loopback1"
-    },
-    "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:16.168Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:11:13.88Z",
+    "createTimestamp": "2026-12-01T22:09:57.828Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  mtu 9216\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240330",
+    "policyId": "POLICY-283330",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9TNWE163CJY",
@@ -2904,16 +2886,16 @@
       "MTU": "9216"
     },
     "templateName": "interface_mtu",
-    "updateTimestamp": "2026-11-19T19:11:13.88Z"
+    "updateTimestamp": "2026-12-01T22:09:57.828Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:14.059Z",
+    "createTimestamp": "2026-12-01T22:09:58.069Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240340",
+    "policyId": "POLICY-283340",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9TNWE163CJY",
@@ -2923,16 +2905,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:14.059Z"
+    "updateTimestamp": "2026-12-01T22:09:58.069Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:14.063Z",
+    "createTimestamp": "2026-12-01T22:09:58.075Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  ip ospf network point-to-point\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240350",
+    "policyId": "POLICY-283350",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9TNWE163CJY",
@@ -2940,16 +2922,16 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "ospf_p2p_interface",
-    "updateTimestamp": "2026-11-19T19:11:14.063Z"
+    "updateTimestamp": "2026-12-01T22:09:58.075Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:14.071Z",
+    "createTimestamp": "2026-12-01T22:09:58.079Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240360",
+    "policyId": "POLICY-283360",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9TNWE163CJY",
@@ -2957,16 +2939,16 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:14.071Z"
+    "updateTimestamp": "2026-12-01T22:09:58.079Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.182Z",
+    "createTimestamp": "2026-12-01T22:09:53.746Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240120",
+    "policyId": "POLICY-283120",
     "priority": 352,
     "source": "loopback0",
     "switchId": "9TNWE163CJY",
@@ -2976,16 +2958,34 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:10.182Z"
+    "updateTimestamp": "2026-12-01T22:09:53.746Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.348Z",
+    "createTimestamp": "2026-12-01T22:09:53.751Z",
+    "description": null,
+    "entityName": "loopback0",
+    "entityType": "interface",
+    "generatedConfig": "interface loopback0\n  description Routing loopback interface\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-283130",
+    "priority": 352,
+    "source": "loopback0",
+    "switchId": "9TNWE163CJY",
+    "templateInputs": {
+      "DESC": "Routing loopback interface",
+      "INTF_NAME": "loopback0"
+    },
+    "templateName": "interface_desc",
+    "updateTimestamp": "2026-12-01T22:09:53.751Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T22:09:53.979Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240160",
+    "policyId": "POLICY-283160",
     "priority": 352,
     "source": "loopback0",
     "switchId": "9PWZAIF2BFX",
@@ -2995,16 +2995,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:10.348Z"
+    "updateTimestamp": "2026-12-01T22:09:53.979Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.351Z",
+    "createTimestamp": "2026-12-01T22:09:53.984Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  description Routing loopback interface\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240170",
+    "policyId": "POLICY-283170",
     "priority": 352,
     "source": "loopback0",
     "switchId": "9PWZAIF2BFX",
@@ -3013,16 +3013,16 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:10.351Z"
+    "updateTimestamp": "2026-12-01T22:09:53.984Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:10.355Z",
+    "createTimestamp": "2026-12-01T22:09:53.988Z",
     "description": null,
     "entityName": "loopback0",
     "entityType": "interface",
     "generatedConfig": "interface loopback0\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240180",
+    "policyId": "POLICY-283180",
     "priority": 352,
     "source": "loopback0",
     "switchId": "9PWZAIF2BFX",
@@ -3030,16 +3030,16 @@
       "INTF_NAME": "loopback0"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:10.355Z"
+    "updateTimestamp": "2026-12-01T22:09:53.988Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.534Z",
+    "createTimestamp": "2026-12-01T22:09:57.538Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  description connected-to-S4_LE1-Ethernet1/1\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240250",
+    "policyId": "POLICY-283250",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3048,16 +3048,16 @@
       "INTF_NAME": "Ethernet1/2"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:13.534Z"
+    "updateTimestamp": "2026-12-01T22:09:57.538Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.544Z",
+    "createTimestamp": "2026-12-01T22:09:57.548Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  mtu 9216\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240260",
+    "policyId": "POLICY-283260",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3066,16 +3066,16 @@
       "MTU": "9216"
     },
     "templateName": "interface_mtu",
-    "updateTimestamp": "2026-11-19T19:11:13.544Z"
+    "updateTimestamp": "2026-12-01T22:09:57.548Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.751Z",
+    "createTimestamp": "2026-12-01T22:09:57.715Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240270",
+    "policyId": "POLICY-283270",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3085,16 +3085,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:13.751Z"
+    "updateTimestamp": "2026-12-01T22:09:57.715Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.758Z",
+    "createTimestamp": "2026-12-01T22:09:57.719Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  ip ospf network point-to-point\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240280",
+    "policyId": "POLICY-283280",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3102,16 +3102,16 @@
       "INTF_NAME": "Ethernet1/2"
     },
     "templateName": "ospf_p2p_interface",
-    "updateTimestamp": "2026-11-19T19:11:13.758Z"
+    "updateTimestamp": "2026-12-01T22:09:57.719Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:13.762Z",
+    "createTimestamp": "2026-12-01T22:09:57.722Z",
     "description": null,
     "entityName": "Ethernet1/2",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/2\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240290",
+    "policyId": "POLICY-283290",
     "priority": 352,
     "source": "Ethernet1/2_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3119,16 +3119,16 @@
       "INTF_NAME": "Ethernet1/2"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:13.762Z"
+    "updateTimestamp": "2026-12-01T22:09:57.722Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.185Z",
+    "createTimestamp": "2026-12-01T22:09:59.435Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  description connected-to-S4_BG1-Ethernet1/2\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240460",
+    "policyId": "POLICY-283460",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3137,16 +3137,16 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "interface_desc",
-    "updateTimestamp": "2026-11-19T19:11:15.185Z"
+    "updateTimestamp": "2026-12-01T22:09:59.435Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.193Z",
+    "createTimestamp": "2026-12-01T22:09:59.449Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  mtu 9216\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240470",
+    "policyId": "POLICY-283470",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3155,16 +3155,16 @@
       "MTU": "9216"
     },
     "templateName": "interface_mtu",
-    "updateTimestamp": "2026-11-19T19:11:15.193Z"
+    "updateTimestamp": "2026-12-01T22:09:59.449Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.392Z",
+    "createTimestamp": "2026-12-01T22:09:59.655Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  ip router ospf UNDERLAY area 0.0.0.0\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240480",
+    "policyId": "POLICY-283480",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3174,16 +3174,16 @@
       "OSPF_TAG": "UNDERLAY"
     },
     "templateName": "ospf_interface_11_1",
-    "updateTimestamp": "2026-11-19T19:11:15.392Z"
+    "updateTimestamp": "2026-12-01T22:09:59.655Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.4Z",
+    "createTimestamp": "2026-12-01T22:09:59.66Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  ip ospf network point-to-point\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240490",
+    "policyId": "POLICY-283490",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3191,16 +3191,16 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "ospf_p2p_interface",
-    "updateTimestamp": "2026-11-19T19:11:15.4Z"
+    "updateTimestamp": "2026-12-01T22:09:59.66Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:11:15.404Z",
+    "createTimestamp": "2026-12-01T22:09:59.664Z",
     "description": null,
     "entityName": "Ethernet1/1",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/1\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-240500",
+    "policyId": "POLICY-283500",
     "priority": 352,
     "source": "Ethernet1/1_FABRIC",
     "switchId": "9PWZAIF2BFX",
@@ -3208,16 +3208,16 @@
       "INTF_NAME": "Ethernet1/1"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:11:15.404Z"
+    "updateTimestamp": "2026-12-01T22:09:59.664Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:04.519Z",
+    "createTimestamp": "2026-12-01T22:14:47.661Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "router bgp 65002\n\n  address-family ipv4 unicast\n    maximum-paths 64\n    maximum-paths ibgp 64\n  address-family ipv6 unicast\n    maximum-paths 64\n    maximum-paths ibgp 64\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241450",
+    "policyId": "POLICY-284450",
     "priority": 401,
     "source": "",
     "switchId": "91NL39Q6LYP",
@@ -3226,16 +3226,16 @@
       "asn": "65002"
     },
     "templateName": "bgp_max_paths",
-    "updateTimestamp": "2026-11-19T19:16:04.519Z"
+    "updateTimestamp": "2026-12-01T22:14:47.661Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:16:04.514Z",
+    "createTimestamp": "2026-12-01T22:14:47.656Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "\nrouter bgp 65002\n\n  neighbor 10.10.1.2\n    remote-as 65001\n    update-source Ethernet1/1\n    address-family ipv4 unicast\n      next-hop-self\n\n      send-community both\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241440",
+    "policyId": "POLICY-284440",
     "priority": 410,
     "source": "LINK-UUID-7140",
     "switchId": "91NL39Q6LYP",
@@ -3252,7 +3252,7 @@
       "intfFullName": "Ethernet1/1"
     },
     "templateName": "ext_bgp_neighbor",
-    "updateTimestamp": "2026-11-19T19:16:04.514Z"
+    "updateTimestamp": "2026-12-01T22:14:47.656Z"
   },
   {
     "createTimestamp": "2026-12-01T20:44:37.062Z",
@@ -4275,30 +4275,13 @@
     "updateTimestamp": "2026-12-01T20:44:36.45Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:44:24.542Z",
-    "description": null,
-    "entityName": "Ethernet1/16",
-    "entityType": "interface",
-    "generatedConfig": "interface Ethernet1/16\n  no switchport\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-274410",
-    "priority": 450,
-    "source": "Ethernet1/16",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "INTF_NAME": "Ethernet1/16"
-    },
-    "templateName": "routed_interface",
-    "updateTimestamp": "2026-12-01T20:44:24.542Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:16:10.975Z",
+    "createTimestamp": "2026-12-01T22:14:54.973Z",
     "description": null,
     "entityName": "SWITCH",
     "entityType": "switch",
     "generatedConfig": "\n\nrouter bgp 65002\n  neighbor 10.11.0.3\n\n    description multi-site overlay session to S3_BG1\n    remote-as 65001\n    update-source Loopback0\n    ebgp-multihop 5\n\n    peer-type fabric-external\n    address-family l2vpn evpn\n      send-community\n      send-community extended\n      rewrite-evpn-rt-asn\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-241650",
+    "policyId": "POLICY-284650",
     "priority": 450,
     "source": "LINK-UUID-37000",
     "switchId": "91NL39Q6LYP",
@@ -4319,7 +4302,24 @@
       "asn": "65002"
     },
     "templateName": "ext_multisite_overlay_setup_11_1",
-    "updateTimestamp": "2026-11-19T19:16:10.975Z"
+    "updateTimestamp": "2026-12-01T22:14:54.973Z"
+  },
+  {
+    "createTimestamp": "2026-12-01T20:44:24.542Z",
+    "description": null,
+    "entityName": "Ethernet1/16",
+    "entityType": "interface",
+    "generatedConfig": "interface Ethernet1/16\n  no switchport\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-274410",
+    "priority": 450,
+    "source": "Ethernet1/16",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "INTF_NAME": "Ethernet1/16"
+    },
+    "templateName": "routed_interface",
+    "updateTimestamp": "2026-12-01T20:44:24.542Z"
   },
   {
     "createTimestamp": "2026-09-09T19:37:11.201Z",
@@ -14676,13 +14676,13 @@
     "updateTimestamp": "2026-12-01T20:44:08.072Z"
   },
   {
-    "createTimestamp": "2026-11-19T19:13:40.357Z",
+    "createTimestamp": "2026-12-01T22:12:25.712Z",
     "description": null,
     "entityName": "Ethernet1/3",
     "entityType": "interface",
     "generatedConfig": "interface Ethernet1/3\n  no switchport\n  mtu 9000\n  description connected-to-WAN2-GigabitEthernet3\n  no shutdown",
     "markDeleted": false,
-    "policyId": "POLICY-240810",
+    "policyId": "POLICY-283810",
     "priority": 500,
     "source": "LINK-UUID-15510",
     "switchId": "91NL39Q6LYP",
@@ -14697,7 +14697,7 @@
       "IP": "",
       "MTU": "9000",
       "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-240810",
+      "POLICY_ID": "POLICY-283810",
       "PREFIX": "",
       "PRIORITY": "500",
       "ROUTING_TAG": "",
@@ -14708,7 +14708,7 @@
       "ttag": "false"
     },
     "templateName": "ext_int_routed_host_11_1",
-    "updateTimestamp": "2026-11-19T19:13:40.357Z"
+    "updateTimestamp": "2026-12-01T22:12:25.712Z"
   },
   {
     "createTimestamp": "2026-09-09T20:44:07.006Z",
@@ -14969,6 +14969,43 @@
     "updateTimestamp": "2026-12-01T20:44:17.566Z"
   },
   {
+    "createTimestamp": "2026-12-01T22:14:47.548Z",
+    "description": null,
+    "entityName": "Ethernet1/1",
+    "entityType": "interface",
+    "generatedConfig": "",
+    "markDeleted": false,
+    "policyId": "POLICY-284380",
+    "priority": 500,
+    "source": "LINK-UUID-7140",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "ADMIN_STATE": "true",
+      "CONF": "",
+      "DEPLOY_DCI_TRACKING": "true",
+      "DESC": "connected-to-S3_BG1-Ethernet1/1",
+      "DISABLE_IP_REDIRECTS": "false",
+      "FABRIC_TYPE": "Switch_Fabric",
+      "FEC": "auto",
+      "IF_NAME": "Ethernet1/1",
+      "IP_MASK": "10.10.1.1/30",
+      "IPv6_MASK": "",
+      "IS_PORT_CHANNEL": "false",
+      "MTU": "9216",
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-284380",
+      "PRIORITY": "500",
+      "ROUTING_TAG": "54321",
+      "SOURCE": "LINK-UUID-7140",
+      "SPEED": "Auto",
+      "SWITCH_ROLE": "border gateway",
+      "inheritTtagFabricSetting": "true",
+      "ttagValue": "false"
+    },
+    "templateName": "ext_fabric_multisite_intf_11_1",
+    "updateTimestamp": "2026-12-01T22:14:47.548Z"
+  },
+  {
     "createTimestamp": "2026-09-09T20:44:08.265Z",
     "description": null,
     "entityName": "Ethernet1/14",
@@ -15053,43 +15090,6 @@
     },
     "templateName": "int_routed_host",
     "updateTimestamp": "2026-12-01T20:44:35.866Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:16:04.408Z",
-    "description": null,
-    "entityName": "Ethernet1/1",
-    "entityType": "interface",
-    "generatedConfig": "",
-    "markDeleted": false,
-    "policyId": "POLICY-241380",
-    "priority": 500,
-    "source": "LINK-UUID-7140",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "ADMIN_STATE": "true",
-      "CONF": "",
-      "DEPLOY_DCI_TRACKING": "true",
-      "DESC": "connected-to-S3_BG1-Ethernet1/1",
-      "DISABLE_IP_REDIRECTS": "false",
-      "FABRIC_TYPE": "Switch_Fabric",
-      "FEC": "auto",
-      "IF_NAME": "Ethernet1/1",
-      "IP_MASK": "10.10.1.1/30",
-      "IPv6_MASK": "",
-      "IS_PORT_CHANNEL": "false",
-      "MTU": "9216",
-      "POLICY_DESC": "",
-      "POLICY_ID": "POLICY-241380",
-      "PRIORITY": "500",
-      "ROUTING_TAG": "54321",
-      "SOURCE": "LINK-UUID-7140",
-      "SPEED": "Auto",
-      "SWITCH_ROLE": "border gateway",
-      "inheritTtagFabricSetting": "true",
-      "ttagValue": "false"
-    },
-    "templateName": "ext_fabric_multisite_intf_11_1",
-    "updateTimestamp": "2026-11-19T19:16:04.408Z"
   },
   {
     "createTimestamp": "2026-09-09T20:44:05.429Z",
@@ -15221,6 +15221,23 @@
     "updateTimestamp": "2026-12-01T20:44:18.184Z"
   },
   {
+    "createTimestamp": "2026-12-01T22:14:47.639Z",
+    "description": null,
+    "entityName": "Ethernet1/1",
+    "entityType": "interface",
+    "generatedConfig": "interface Ethernet1/1\n  no shutdown\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-284420",
+    "priority": 500,
+    "source": "LINK-UUID-7140",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "INTF_NAME": "Ethernet1/1"
+    },
+    "templateName": "no_shut_interface",
+    "updateTimestamp": "2026-12-01T22:14:47.639Z"
+  },
+  {
     "createTimestamp": "2026-09-09T20:44:08.352Z",
     "description": null,
     "entityName": "Ethernet1/59",
@@ -15305,23 +15322,6 @@
     },
     "templateName": "int_routed_host",
     "updateTimestamp": "2026-12-01T20:44:36.48Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:16:04.5Z",
-    "description": null,
-    "entityName": "Ethernet1/1",
-    "entityType": "interface",
-    "generatedConfig": "interface Ethernet1/1\n  no shutdown\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-241420",
-    "priority": 500,
-    "source": "LINK-UUID-7140",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "INTF_NAME": "Ethernet1/1"
-    },
-    "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:16:04.5Z"
   },
   {
     "createTimestamp": "2026-09-09T20:44:05.493Z",
@@ -16012,6 +16012,23 @@
     "updateTimestamp": "2026-12-01T20:44:20.913Z"
   },
   {
+    "createTimestamp": "2026-12-01T22:14:49.047Z",
+    "description": null,
+    "entityName": "loopback100",
+    "entityType": "interface",
+    "generatedConfig": "interface loopback100\n  no shutdown\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-284580",
+    "priority": 500,
+    "source": "loopback100",
+    "switchId": "91NL39Q6LYP",
+    "templateInputs": {
+      "INTF_NAME": "loopback100"
+    },
+    "templateName": "no_shut_interface",
+    "updateTimestamp": "2026-12-01T22:14:49.047Z"
+  },
+  {
     "createTimestamp": "2026-09-09T20:44:08.646Z",
     "description": null,
     "entityName": "Ethernet1/57",
@@ -16055,13 +16072,13 @@
     "updateTimestamp": "2026-12-01T20:44:30.331Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:41.191Z",
+    "createTimestamp": "2026-12-01T22:18:00.068Z",
     "description": null,
     "entityName": "nve1",
     "entityType": "interface",
     "generatedConfig": "interface nve1\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275370",
+    "policyId": "POLICY-285100",
     "priority": 500,
     "source": "nve1",
     "switchId": "91NL39Q6LYP",
@@ -16069,24 +16086,7 @@
       "INTF_NAME": "nve1"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-12-01T20:47:41.191Z"
-  },
-  {
-    "createTimestamp": "2026-11-19T19:16:05.917Z",
-    "description": null,
-    "entityName": "loopback100",
-    "entityType": "interface",
-    "generatedConfig": "interface loopback100\n  no shutdown\n\n\n",
-    "markDeleted": false,
-    "policyId": "POLICY-241580",
-    "priority": 500,
-    "source": "loopback100",
-    "switchId": "91NL39Q6LYP",
-    "templateInputs": {
-      "INTF_NAME": "loopback100"
-    },
-    "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-11-19T19:16:05.917Z"
+    "updateTimestamp": "2026-12-01T22:18:00.068Z"
   },
   {
     "createTimestamp": "2026-09-09T20:44:05.736Z",
@@ -16579,13 +16579,13 @@
     "updateTimestamp": "2026-10-31T00:34:46.933Z"
   },
   {
-    "createTimestamp": "2026-12-01T20:47:39.611Z",
+    "createTimestamp": "2026-12-01T22:17:58.503Z",
     "description": null,
     "entityName": "nve1",
     "entityType": "interface",
     "generatedConfig": "interface nve1\n  no shutdown\n\n\n",
     "markDeleted": false,
-    "policyId": "POLICY-275330",
+    "policyId": "POLICY-285060",
     "priority": 500,
     "source": "nve1",
     "switchId": "9TNWE163CJY",
@@ -16593,7 +16593,7 @@
       "INTF_NAME": "nve1"
     },
     "templateName": "no_shut_interface",
-    "updateTimestamp": "2026-12-01T20:47:39.611Z"
+    "updateTimestamp": "2026-12-01T22:17:58.503Z"
   },
   {
     "createTimestamp": "2026-09-09T19:36:35.957Z",
@@ -16880,7 +16880,7 @@
     "entityType": "configProfile",
     "generatedConfig": "vlan 2001\n  vn-segment 50001\nvrf context LAB\n  vni 50001\n  rd auto\n  address-family ipv4 unicast\n    route-target both auto\n    route-target both auto evpn\n  address-family ipv6 unicast\n    route-target both auto\n    route-target both auto evpn\ninterface Vlan2001\n  vrf member LAB\n  ip forward\n  ipv6 forward\n  no ip redirects\n  no ipv6 redirects\n  mtu 9216\n  no shutdown\nrouter bgp 65002\n  vrf LAB\n    address-family ipv4 unicast\n      advertise l2vpn evpn\n      redistribute direct route-map FABRIC-RMAP-REDIST-SUBNET\n    address-family ipv6 unicast\n      advertise l2vpn evpn\n      redistribute direct route-map FABRIC-RMAP-REDIST-SUBNET\ninterface nve1\n  member vni 50001 associate-vrf\n",
     "markDeleted": false,
-    "policyId": "PROFILE-VRF-20",
+    "policyId": "PROFILE-VRF-30",
     "priority": 1100,
     "source": "OVERLAY",
     "switchId": "91NL39Q6LYP",
@@ -16977,7 +16977,7 @@
       "vrfVlanName": ""
     },
     "templateName": "Default_VRF_Extension_Universal",
-    "updateTimestamp": "2026-11-19T19:17:33.653Z"
+    "updateTimestamp": "2026-12-01T22:16:14.804Z"
   },
   {
     "description": null,
@@ -16985,7 +16985,7 @@
     "entityType": "configProfile",
     "generatedConfig": "vlan 2001\n  vn-segment 50001\nvrf context LAB\n  vni 50001\n  rd auto\n  address-family ipv4 unicast\n    route-target both auto\n    route-target both auto evpn\n  address-family ipv6 unicast\n    route-target both auto\n    route-target both auto evpn\ninterface Vlan2001\n  vrf member LAB\n  ip forward\n  ipv6 forward\n  no ip redirects\n  no ipv6 redirects\n  mtu 9216\n  no shutdown\nrouter bgp 65002\n  vrf LAB\n    address-family ipv4 unicast\n      advertise l2vpn evpn\n      redistribute direct route-map FABRIC-RMAP-REDIST-SUBNET\n    address-family ipv6 unicast\n      advertise l2vpn evpn\n      redistribute direct route-map FABRIC-RMAP-REDIST-SUBNET\ninterface nve1\n  member vni 50001 associate-vrf\n",
     "markDeleted": false,
-    "policyId": "PROFILE-VRF-19",
+    "policyId": "PROFILE-VRF-29",
     "priority": 1100,
     "source": "OVERLAY",
     "switchId": "9TNWE163CJY",
@@ -17082,7 +17082,7 @@
       "vrfVlanName": ""
     },
     "templateName": "Default_VRF_Universal",
-    "updateTimestamp": "2026-11-19T19:17:33.063Z"
+    "updateTimestamp": "2026-12-01T22:16:14.103Z"
   },
   {
     "description": null,
@@ -17090,7 +17090,7 @@
     "entityType": "configProfile",
     "generatedConfig": "vlan 2\n  vn-segment 30001\ninterface nve1\n  member vni 30001\n    multisite ingress-replication\n    ingress-replication protocol bgp\nevpn\n  vni 30001 l2\n    rd auto\n    route-target import auto\n    route-target export auto\n",
     "markDeleted": false,
-    "policyId": "PROFILE-NETWORK-59",
+    "policyId": "PROFILE-NETWORK-81",
     "priority": 1500,
     "source": "OVERLAY",
     "switchId": "91NL39Q6LYP",
@@ -17166,7 +17166,23 @@
       "xconnect": "false"
     },
     "templateName": "Default_Network_Extension_Universal",
-    "updateTimestamp": "2026-11-19T19:17:33.583Z"
+    "updateTimestamp": "2026-12-01T22:16:14.743Z"
+  },
+  {
+    "description": null,
+    "entityName": "Ethernet1/2",
+    "entityType": "interface",
+    "generatedConfig": "interface Ethernet1/2\n  switchport access vlan 2\n",
+    "markDeleted": false,
+    "policyId": "PROFILE-NETWORK-79",
+    "priority": 1525,
+    "secondaryEntityName": "LAB_NET1",
+    "secondaryEntityType": "configProfile",
+    "source": "OVERLAY",
+    "switchId": "9TNWE163CJY",
+    "templateInputs": {},
+    "templateName": "NA",
+    "updateTimestamp": "2026-12-01T22:16:14.092Z"
   },
   {
     "description": null,
@@ -17174,7 +17190,7 @@
     "entityType": "configProfile",
     "generatedConfig": "vlan 2\n  vn-segment 30001\ninterface Vlan2\n  vrf member LAB\n  ip address 192.0.1.1/24\n  fabric forwarding mode anycast-gateway\n  no shutdown\ninterface nve1\n  member vni 30001\n    ingress-replication protocol bgp\nevpn\n  vni 30001 l2\n    rd auto\n    route-target import auto\n    route-target export auto\n",
     "markDeleted": false,
-    "policyId": "PROFILE-NETWORK-58",
+    "policyId": "PROFILE-NETWORK-80",
     "priority": 1500,
     "source": "OVERLAY",
     "switchId": "9TNWE163CJY",
@@ -17250,22 +17266,6 @@
       "xconnect": "false"
     },
     "templateName": "Default_Network_Universal",
-    "updateTimestamp": "2026-11-19T19:17:33.053Z"
-  },
-  {
-    "description": null,
-    "entityName": "Ethernet1/2",
-    "entityType": "interface",
-    "generatedConfig": "interface Ethernet1/2\n  switchport access vlan 2\n",
-    "markDeleted": false,
-    "policyId": "PROFILE-NETWORK-57",
-    "priority": 1525,
-    "secondaryEntityName": "LAB_NET1",
-    "secondaryEntityType": "configProfile",
-    "source": "OVERLAY",
-    "switchId": "9TNWE163CJY",
-    "templateInputs": {},
-    "templateName": "NA",
-    "updateTimestamp": "2026-11-19T19:17:33.045Z"
+    "updateTimestamp": "2026-12-01T22:16:14.099Z"
   }
 ]

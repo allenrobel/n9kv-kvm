@@ -1,0 +1,36 @@
+{
+  "attachments": [
+    {
+      "attach": false,
+      "errorMessage": null,
+      "instanceValues": {},
+      "peerSwitchId": "93Y7VTE76OV",
+      "showVlan": false,
+      "status": "notApplicable",
+      "switchFabricName": "LAN1",
+      "switchId": "94148F4M70I",
+      "switchName": "S3_AG1",
+      "switchRole": "aggregation",
+      "vrfName": "default"
+    },
+    {
+      "attach": false,
+      "errorMessage": null,
+      "instanceValues": {},
+      "peerSwitchId": "94148F4M70I",
+      "showVlan": false,
+      "status": "notApplicable",
+      "switchFabricName": "LAN1",
+      "switchId": "93Y7VTE76OV",
+      "switchName": "S3_AG2",
+      "switchRole": "aggregation",
+      "vrfName": "default"
+    }
+  ],
+  "meta": {
+    "counts": {
+      "remaining": 0,
+      "total": 2
+    }
+  }
+}

@@ -1,0 +1,80 @@
+[
+  {
+    "aggregatedAdminStatus": "up",
+    "aggregatedOperStatus": "up",
+    "dstFabricName": "LAN1",
+    "dstInterfaceName": "Ethernet1/1",
+    "dstSwitchId": "94148F4M70I",
+    "dstSwitchInfo": {
+      "interfaceAdminStatus": "up",
+      "interfaceOperReason": "none",
+      "interfaceOperStatus": "up",
+      "switchModelName": "N9K-C9300v",
+      "switchRole": "aggregation",
+      "vdc": false,
+      "vdcId": 0
+    },
+    "dstSwitchName": "S3_AG1",
+    "ipMtu": 9216,
+    "linkDiscovered": false,
+    "linkId": "LINK-UUID-344730",
+    "linkPlanned": false,
+    "linkPresent": true,
+    "linkState": "linkPresent",
+    "linkType": "ethisl",
+    "memberLink": true,
+    "portChannel": false,
+    "srcFabricName": "LAN1",
+    "srcInterfaceName": "Ethernet1/1",
+    "srcSwitchId": "93Y7VTE76OV",
+    "srcSwitchInfo": {
+      "interfaceAdminStatus": "up",
+      "interfaceOperReason": "none",
+      "interfaceOperStatus": "up",
+      "switchModelName": "N9K-C9300v",
+      "switchRole": "aggregation",
+      "vdc": false,
+      "vdcId": 0
+    },
+    "srcSwitchName": "S3_AG2"
+  },
+  {
+    "aggregatedAdminStatus": "up",
+    "aggregatedOperStatus": "up",
+    "dstFabricName": "LAN1",
+    "dstInterfaceName": "Port-channel500",
+    "dstSwitchId": "94148F4M70I",
+    "dstSwitchInfo": {
+      "interfaceAdminStatus": "up",
+      "interfaceOperReason": "none",
+      "interfaceOperStatus": "up",
+      "switchModelName": "N9K-C9300v",
+      "switchRole": "aggregation",
+      "vdc": false,
+      "vdcId": 0
+    },
+    "dstSwitchName": "S3_AG1",
+    "ipMtu": 9216,
+    "linkDiscovered": false,
+    "linkId": "LINK-UUID-344880",
+    "linkPlanned": false,
+    "linkPresent": true,
+    "linkState": "linkPresent",
+    "linkType": "ethisl",
+    "memberLink": false,
+    "portChannel": true,
+    "srcFabricName": "LAN1",
+    "srcInterfaceName": "Port-channel500",
+    "srcSwitchId": "93Y7VTE76OV",
+    "srcSwitchInfo": {
+      "interfaceAdminStatus": "up",
+      "interfaceOperReason": "none",
+      "interfaceOperStatus": "up",
+      "switchModelName": "N9K-C9300v",
+      "switchRole": "aggregation",
+      "vdc": false,
+      "vdcId": 0
+    },
+    "srcSwitchName": "S3_AG2"
+  }
+]

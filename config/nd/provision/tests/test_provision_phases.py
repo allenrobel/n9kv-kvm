@@ -101,7 +101,8 @@ def test_phase_fabrics_creates_and_merges_settings_when_absent():
     Provisioner(client, topo).phase_fabrics()
 
     posts = _posts(client)
-    assert [p[2]["name"] for p in posts] == ["SITE1", "SITE2", "ISN", "CAMPUS1"]
+    assert [p[2]["name"] for p in posts] == ["SITE1", "SITE2", "ISN", "CAMPUS1", "LAN1"]
+    assert posts[-1][2]["management"] == {"type": "classicLanEnhanced", "bgpAsn": "65004"}  # LAN1 has no settings, so no PUT follows
     puts = _puts(client)
     assert [p[1] for p in puts] == ["/fabrics/SITE1", "/fabrics/SITE2", "/fabrics/ISN", "/fabrics/CAMPUS1"]
     by_path = {p[1]: p[2] for p in puts}
@@ -146,7 +147,7 @@ def test_phase_fabrics_dry_run_logs_already_applied_when_settings_match(capsys):
     assert _puts(client) == []
     out = capsys.readouterr().out
     for fabric in topo.fabrics:
-        assert f"settings already applied on /fabrics/{fabric.name}" in out
+        assert (f"settings already applied on /fabrics/{fabric.name}" in out) == bool(fabric.settings)
     assert "would merge" not in out
     assert "PUT" not in out
 
@@ -166,9 +167,9 @@ def test_phase_fabrics_dry_run_logs_would_apply_when_fabrics_absent(capsys):
     assert _puts(client) == []
     out = capsys.readouterr().out
     create_lines = [line for line in out.splitlines() if line.startswith("[dry-run] POST /fabrics ")]
-    assert len(create_lines) == 4
+    assert len(create_lines) == 5
     for fabric in topo.fabrics:
-        assert f"would apply settings to new fabric /fabrics/{fabric.name}" in out
+        assert (f"would apply settings to new fabric /fabrics/{fabric.name}" in out) == bool(fabric.settings)
 
 
 def test_phase_fabrics_live_puts_only_the_fabric_missing_a_setting(capsys):
@@ -198,7 +199,7 @@ def test_phase_fabrics_live_re_reads_after_create_then_puts_merged_settings():
     it yet), and the guarded re-read picks up the freshly-created object so settings still get merged/PUT."""
     topo = _topo()
     responses = {
-        ("/fabrics", ()): {"fabrics": [{"name": "SITE2"}, {"name": "ISN"}, {"name": "CAMPUS1"}]},
+        ("/fabrics", ()): {"fabrics": [{"name": "SITE2"}, {"name": "ISN"}, {"name": "CAMPUS1"}, {"name": "LAN1"}]},
         ("/fabrics", (("category", "fabricGroup"),)): {"fabrics": []},
     }
     for fabric in topo.fabrics:
@@ -487,11 +488,12 @@ def test_phase_switches_live_discovers_then_adds_only_manageable_switches(monkey
     monkeypatch.setenv("NXOS_PASSWORD", "nxos-pw")  # ggignore: unit-test placeholder, not a credential
     monkeypatch.setenv("IOSXE_PASSWORD", "iosxe-pw")  # ggignore: unit-test placeholder, not a credential
     topo = _topo()
-    site1, isn, campus = topo.fabrics[0], topo.fabrics[2], topo.fabrics[3]
+    site1, isn, campus, lan = topo.fabrics[0], topo.fabrics[2], topo.fabrics[3], topo.fabrics[4]
     responses = {
         ("/fabrics/SITE1/switches", ()): _already_present(site1),
         ("/fabrics/ISN/switches", ()): _already_present(isn),
         ("/fabrics/CAMPUS1/switches", ()): _already_present(campus),
+        ("/fabrics/LAN1/switches", ()): _already_present(lan),
         "/fabrics/SITE2/actions/shallowDiscovery": {
             "switches": [
                 {"ip": "192.168.12.132", "hostname": "S2_BG1", "serialNumber": "SN-BG1", "model": "N9K-C9300v", "softwareVersion": "10.6(2)", "status": "manageable"},
@@ -516,6 +518,8 @@ def test_phase_switches_live_discovers_then_adds_only_manageable_switches(monkey
         "/fabrics/ISN/actions/deploy",
         "/fabrics/CAMPUS1/actions/configSave",
         "/fabrics/CAMPUS1/actions/deploy",
+        "/fabrics/LAN1/actions/configSave",
+        "/fabrics/LAN1/actions/deploy",
     ]
     discovery = next(p[2] for p in posts if p[1].endswith("shallowDiscovery"))
     assert discovery["seedIpCollection"] == ["192.168.12.132", "192.168.12.142", "192.168.12.153"] and discovery["maxHop"] == 0
@@ -880,6 +884,8 @@ def test_phase_deploy_dry_run_deploys_every_fabric_and_does_not_check_pending(ca
         "/fabrics/ISN/actions/deploy",
         "/fabrics/CAMPUS1/actions/configSave",
         "/fabrics/CAMPUS1/actions/deploy",
+        "/fabrics/LAN1/actions/configSave",
+        "/fabrics/LAN1/actions/deploy",
         "/fabrics/MSD/actions/configSave",
         "/fabrics/MSD/actions/deploy",
     ]
@@ -912,6 +918,8 @@ def test_phase_deploy_live_prints_pending_config_for_every_switch(capsys):
         "/fabrics/ISN/actions/deploy",
         "/fabrics/CAMPUS1/actions/configSave",
         "/fabrics/CAMPUS1/actions/deploy",
+        "/fabrics/LAN1/actions/configSave",
+        "/fabrics/LAN1/actions/deploy",
         "/fabrics/MSD/actions/configSave",
         "/fabrics/MSD/actions/deploy",
     ]
@@ -1013,7 +1021,7 @@ def test_phase_vpc_dry_run_logs_one_put_per_pair_then_recalculate_and_deploy(cap
     topo = _topo()
     client = StubClient({("/fabrics/SITE1/switches", ()): _site1_present(topo)})
 
-    Provisioner(client, topo, dry_run=True).phase_vpc()
+    Provisioner(client, topo, dry_run=True, only={"SITE1"}).phase_vpc()
 
     assert _posts(client) == [] and _puts(client) == []
     out = capsys.readouterr().out
@@ -1033,7 +1041,7 @@ def test_phase_vpc_live_skips_pairs_nd_already_lists_in_either_order(capsys):
     responses.update({(f"/fabrics/SITE1/switches/SN-{s.hostname}/pendingConfig", ()): {"pendingConfigs": []} for s in topo.fabrics[0].switches})
     client = StubClient(responses)
 
-    Provisioner(client, topo, settle_seconds=0).phase_vpc()
+    Provisioner(client, topo, settle_seconds=0, only={"SITE1"}).phase_vpc()
 
     assert [p[1] for p in _puts(client)] == ["/fabrics/SITE1/switches/SN-S1_LE3/vpcPair"]
     assert [p[1] for p in _posts(client)] == ["/fabrics/SITE1/actions/configSave", "/fabrics/SITE1/actions/deploy"]
@@ -1053,7 +1061,7 @@ def test_phase_vpc_live_is_a_no_op_when_every_pair_exists():
     }
     client = StubClient(responses)
 
-    Provisioner(client, topo, settle_seconds=0).phase_vpc()
+    Provisioner(client, topo, settle_seconds=0, only={"SITE1"}).phase_vpc()
 
     assert _puts(client) == [] and _posts(client) == []
 
@@ -1419,3 +1427,73 @@ def test_phase_switches_gives_up_on_an_import_that_never_ends():
     prov.import_timeout = 0.05
     with pytest.raises(TimeoutError, match=r"SITE1: import still in progress after 0.05s: .*reloading or not reachable"):
         prov.phase_switches()
+
+
+# -- LAN1: a Classic LAN fabric cannot be Recalculated before its aggregation switches are paired --------------------------------
+
+
+def _lan1_only():
+    topo = _topo()
+    lan = next(f for f in topo.fabrics if f.name == "LAN1")
+    return lan, replace(topo, fabrics=[lan])
+
+
+class _StubClientVpcMandated(StubClient):
+    """LAN1 is listed; configSave answers HTTP 500 with `message` on every call."""
+
+    def __init__(self, fabric, message: str) -> None:
+        super().__init__({("/fabrics/LAN1/switches", ()): _already_present(fabric)})
+        self.message = message
+
+    def post(self, path: str, json=None, timeout=None):
+        if path == "/fabrics/LAN1/actions/configSave":
+            self.calls.append(("POST", path, json))
+            raise RuntimeError(f'POST {path} -> HTTP 500: {{"code":500,"description":"","message":"{self.message}"}}')
+        return super().post(path, json, timeout)
+
+
+def test_phase_switches_leaves_the_deploy_of_an_unpaired_aggregation_fabric_to_the_vpc_phase(capsys):
+    lan, topo = _lan1_only()
+    client = _StubClientVpcMandated(lan, "vPC mandated at Aggregation layer")
+    Provisioner(client, topo).phase_switches()
+    assert [call[1] for call in _posts(client)] == ["/fabrics/LAN1/actions/configSave"]  # one try, no deploy
+    assert "LAN1: ND will not Recalculate before its aggregation switches are paired" in capsys.readouterr().out
+
+
+def test_phase_switches_raises_the_vpc_refusal_for_a_fabric_without_a_golden_pair():
+    lan, topo = _lan1_only()
+    client = _StubClientVpcMandated(lan, "vPC mandated at Aggregation layer")
+    with pytest.raises(RuntimeError, match="vPC mandated"):
+        Provisioner(client, replace(topo, vpc_pairs=[p for p in topo.vpc_pairs if p.fabric != "LAN1"])).phase_switches()
+
+
+def test_phase_switches_raises_any_other_refusal_on_an_aggregation_fabric():
+    lan, topo = _lan1_only()
+    with pytest.raises(RuntimeError, match="deployment-freeze"):
+        Provisioner(_StubClientVpcMandated(lan, "Fabric is in deployment-freeze mode"), topo).phase_switches()
+
+
+def test_phase_vpc_pairs_the_aggregation_switches_then_deploys_lan1():
+    lan, topo = _lan1_only()
+    responses = {("/fabrics/LAN1/switches", ()): _already_present(lan), ("/fabrics/LAN1/vpcPairs", ()): {"vpcPairs": []}}
+    responses.update({(f"/fabrics/LAN1/switches/SN-{s.hostname}/pendingConfig", ()): {"pendingConfigs": []} for s in lan.switches})
+    client = StubClient(responses)
+    Provisioner(client, topo, settle_seconds=0, only={"LAN1"}).phase_vpc()
+    assert _puts(client) == [("PUT", "/fabrics/LAN1/switches/SN-S1_AG1/vpcPair", provision.vpc_pair_payload("SN-S1_AG1", "SN-S1_AG2"))]
+    assert [p[1] for p in _posts(client)] == ["/fabrics/LAN1/actions/configSave", "/fabrics/LAN1/actions/deploy"]
+
+
+def test_only_limits_the_switches_phase_to_the_named_fabrics():
+    topo = _topo()
+    lan = next(f for f in topo.fabrics if f.name == "LAN1")
+    client = StubClient({("/fabrics/LAN1/switches", ()): _already_present(lan)})
+    Provisioner(client, topo, only={"LAN1"}).phase_switches()
+    assert {call[1].split("/")[2] for call in client.calls} == {"LAN1"}
+
+
+def test_main_rejects_a_fabric_the_topology_does_not_have(capsys):
+    with pytest.raises(SystemExit) as exc:
+        provision.main(["--topology", str(HERE / "topology_nd431.yaml"), "--replication-mode", "ingress", "--fabric", "LAN9", "--dry-run"])
+
+    assert exc.value.code == 2
+    assert "--fabric LAN9: not in topology_nd431.yaml" in capsys.readouterr().out

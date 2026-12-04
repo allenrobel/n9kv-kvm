@@ -30,7 +30,8 @@ import requests
 
 from golden_adopt import bootstrap_adoptions, bootstrap_conflicts, write_adoptions
 from golden_apply import ApplyError, Applier
-from golden_drift import Adoption, Drift, Op, compute, format_report
+import golden_reimport
+from golden_drift import Adoption, Drift, Op, compute, format_report, written_fabrics
 from golden_live import LiveFabric, LiveReadError, read_live, read_live_from_snapshot
 from nd_client import NDClient, NDCredentials
 from provision import Provisioner
@@ -57,12 +58,45 @@ def _ask_default(prompt: str) -> str:
         return ""
 
 
+def _written_hint(drifts: list[Drift], out: Out) -> None:
+    """One line per fabric with written ports: no ordinary restore repairs them."""
+    for fabric in written_fabrics(drifts):
+        out(f"{fabric}: written ports stay until its switches are imported again: golden.py restore --reimport {fabric} (each switch reloads)")
+
+
 def run_drift(topo: Topology, live: dict[str, LiveFabric], out: Out) -> list[Drift]:
     """Compute and print the drift report; return the drifts."""
     drifts = compute(topo, live)
     if drifts:
         out(format_report(drifts))
+        _written_hint(drifts, out)
     return drifts
+
+
+def run_reimport(args: argparse.Namespace, topo: Topology, prov: Provisioner, ask: Ask, out: Out) -> int:
+    """Remove and import again the switches of every --reimport fabric. 0 when done, else the exit code; nothing is sent before every
+    fabric has passed the check and the user has agreed."""
+    try:
+        fabrics = [golden_reimport.check(topo, name) for name in dict.fromkeys(args.reimport)]
+    except golden_reimport.ReimportRefused as exc:
+        out(f"restore: {exc}")
+        return 2
+    if not args.yes:
+        hosts = ", ".join(s.hostname for f in fabrics for s in f.switches)
+        answer = ask(f"Remove {hosts} from {', '.join(f.name for f in fabrics)} on {_nd_ip(args, prov)} and import them again (each switch reloads)? [y/N] ")
+        if answer.strip().lower() not in ("y", "yes"):
+            out("restore: cancelled")
+            return 2
+    for fabric in fabrics:
+        try:
+            golden_reimport.run(prov, topo, fabric, out)
+        except SystemExit as exc:  # phase_switches exits when NXOS_PASSWORD / IOSXE_PASSWORD is unset
+            out(f"restore: reimport of {fabric.name} failed: {exc}")
+            return 4
+        except (TimeoutError, ValueError, *READ_ERRORS) as exc:
+            out(f"restore: reimport of {fabric.name} failed: {exc}")
+            return 4
+    return 0
 
 
 def run_drift_pending(prov: Provisioner, topo: Topology, live: dict[str, LiveFabric], out: Out) -> bool:
@@ -240,6 +274,7 @@ def run_restore(args: argparse.Namespace, topo: Topology, live: dict[str, LiveFa
         out(f"golden: cannot read {nd_ip}: {exc}")
         return 3
     remaining = compute(topo, after)
+    _written_hint(remaining, out)
     resets = sum(1 for o in deletes if o.action == "reset_interface")  # a "delete" of a free physical port is a PUT back to its role default
     out(f"restore: {len(remaining)} drift item(s) remain")
     _pending_report(prov, topo, after, out)
@@ -327,6 +362,13 @@ def _parser() -> argparse.ArgumentParser:
     restore.add_argument("--yes", action="store_true", help="do not ask for confirmation")
     restore.add_argument("--extras", choices=["adopt", "delete", "skip"], help="what to do with live-only objects without asking")
     restore.add_argument("--no-deploy", action="store_true", help="push the changes but do not run configDeploy")
+    restore.add_argument(
+        "--reimport",
+        action="append",
+        default=[],
+        metavar="FABRIC",
+        help="first remove this standalone fabric's switches from ND and import them again (each reloads); repeatable",
+    )
     sub.choices["adopt"].add_argument("--classes", help="comma list of sections to adopt, e.g. links,interfaces,defaults")
     convert = sub.add_parser("convert")
     convert.add_argument("--topology", type=Path, required=True)
@@ -408,7 +450,17 @@ def _run(args: argparse.Namespace, ask: Ask, out: Out) -> int:
     if args.cmd == "adopt":
         return run_adopt(args, topo, live, out)
     assert client is not None
-    return run_restore(args, topo, live, Provisioner(client, topo), ask, out)
+    prov = Provisioner(client, topo)
+    if args.reimport:
+        code = run_reimport(args, topo, prov, ask, out)
+        if code:
+            return code
+        try:
+            live = read_live(client, topo)
+        except LiveReadError as exc:
+            out(f"golden: cannot read {where}: {exc}")
+            return 3
+    return run_restore(args, topo, live, prov, ask, out)
 
 
 if __name__ == "__main__":

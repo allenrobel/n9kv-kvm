@@ -19,6 +19,7 @@ BRIDGES=(
     BR_S2_LE1_H1_1
     BR_ISN_WAN_S1_1
     BR_ISN_WAN_S2_1
+    BR_S1_AG1_AG2_1
     BR_ISN_S3_S4_1
     BR_S3_BG1_SP1_1
     BR_S4_BG1_SP1_1
@@ -35,6 +36,7 @@ BRIDGES=(
     BR_S4_LE1_H1_1
     BR_ISN_WAN_S3_1
     BR_ISN_WAN_S4_1
+    BR_S3_AG1_AG2_1
 )
 
 # Detach any tap/vnet interfaces still bound to these bridges, then bring the

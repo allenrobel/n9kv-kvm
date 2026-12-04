@@ -57,6 +57,10 @@ def run(prov: Provisioner, topo: Topology, fabric: Fabric, out: Callable[[str], 
     name = fabric.name
     listed = _listed(prov, name)
     serials = {s.hostname: listed[s.hostname]["serialNumber"] for s in fabric.switches if s.hostname in listed}
+    down = sorted(h for h in serials if ((listed[h].get("additionalData") or {}).get("discoveryStatus") or "ok") != "ok")
+    if down:
+        # A switch that is still reloading cannot be discovered again, and the fabric would be left empty (ND 4.3.1, 2026-12-04).
+        raise RuntimeError(f"{name}: ND cannot reach {', '.join(down)} (still reloading?); nothing removed, run it again when they answer")
     if serials:
         for pair in prov._read(f"/fabrics/{name}/vpcPairs", "vpcPairs"):  # pylint: disable=protected-access
             # ND also lists a pair it only discovered on the switches; unPair of one of those is refused (HTTP 400)
@@ -75,5 +79,11 @@ def run(prov: Provisioner, topo: Topology, fabric: Fabric, out: Callable[[str], 
     out(f"reimport: importing {', '.join(s.hostname for s in fabric.switches)} into {name}; each switch reloads")
     scoped = Provisioner(prov.client, topo, dry_run=prov.dry_run, settle_seconds=prov.settle_seconds, only={name})
     scoped.import_timeout = prov.import_timeout
-    scoped.phase_switches()
+    try:
+        scoped.phase_switches()
+    except RuntimeError as exc:
+        missing = sorted({s.hostname for s in fabric.switches} - set(_listed(prov, name)))
+        if not missing:
+            raise
+        raise RuntimeError(f"{name}: {', '.join(missing)} not imported (not reachable from ND?); run it again when they answer. ND said: {str(exc)[:200]}") from exc
     scoped.phase_vpc()

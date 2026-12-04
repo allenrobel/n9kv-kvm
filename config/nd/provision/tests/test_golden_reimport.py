@@ -210,3 +210,13 @@ def test_run_does_not_unpair_a_pair_nd_only_discovered(monkeypatch):
     client.held = False
     golden_reimport.run(Provisioner(client, topo, settle_seconds=0), topo, golden_reimport.check(topo, "LAN1"), lambda line: None, sleep=lambda s: None)
     assert _writes(client)[:2] == ["POST /fabrics/LAN1/switchActions/remove", "POST /fabrics/LAN1/actions/shallowDiscovery"]
+
+
+def test_run_removes_nothing_while_nd_cannot_reach_a_switch(monkeypatch):
+    monkeypatch.setenv("NXOS_PASSWORD", "nxos-pw")  # ggignore: unit-test placeholder, not a credential
+    topo = _topo()
+    client = StubND(lag=0)
+    client.switches[0]["additionalData"] = {"discoveryStatus": "unreachable"}
+    with pytest.raises(RuntimeError, match="nothing removed"):
+        golden_reimport.run(Provisioner(client, topo, settle_seconds=0), topo, golden_reimport.check(topo, "LAN1"), lambda line: None, sleep=lambda s: None)
+    assert _writes(client) == []

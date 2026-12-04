@@ -1,1 +1,0 @@
-virsh -c qemu:///system start nd.4.4.1.93.node1

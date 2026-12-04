@@ -1,0 +1,8 @@
+#!/usr/bin/env bash
+# Start an installed ND 4.4 build after a host reboot.   usage: start-nd-4-4-node1 <build>   e.g. start-nd-4-4-node1 4.4.1.93
+# It shares 10.10.20.10 with the retired nd.4.2.1.10.node1 and with every other 4.4 build: never run two of them.
+if [ $# -ne 1 ] || ! [[ "$1" =~ ^4\.4\.[0-9]+\.[0-9]+$ ]]; then
+    echo "usage: $(basename "$0") <build>      e.g. $(basename "$0") 4.4.1.93"
+    exit 2
+fi
+virsh -c qemu:///system start "nd.$1.node1"

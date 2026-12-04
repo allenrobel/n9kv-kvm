@@ -3,10 +3,11 @@
 
 from __future__ import annotations
 
+import ipaddress
 import json
 import re
 import time
-from typing import Any, Callable
+from typing import Any, Callable, Iterator
 from urllib.parse import unquote
 
 import requests
@@ -61,6 +62,36 @@ def _policy_type_refusal(message: str) -> bool:
 
 def _delete_refusal(message: str) -> bool:
     return bool(_REFUSED.search(message))
+
+
+# ND allocates the intra-fabric /30s in its own order (4.4 differs from 4.2.1) and refuses a link PUT onto a /30 another link holds, but it
+# releases a link's old /30 on PUT (lab, ND 4.4.1.93, 2026-12-03). So the links are first moved to spare /30s, then to the pinned ones.
+ALLOCATION_REFUSAL = re.compile(r"IP/Subnet allocation failed: \S+ is allocated to")  # the /30 is held by another link
+
+
+def _numbered_ips(op: Op) -> tuple[str, str] | None:
+    """(srcIp, dstIp) of a put_link op that sets a numbered link's addresses; None for any other op."""
+    config = op.body.get("configData") if op.action == "put_link" and isinstance(op.body, dict) else None
+    if not isinstance(config, dict) or config.get("policyType") != "numbered":
+        return None
+    inputs = config.get("templateInputs") or {}
+    return (inputs["srcIp"], inputs["dstIp"]) if inputs.get("srcIp") and inputs.get("dstIp") else None
+
+
+def spare_link_subnets(topo: Topology, like_ip: str) -> Iterator[tuple[str, str]]:
+    """The two host addresses (lower, higher) of each /30 in `like_ip`'s /24 that no baseline link uses, highest /30 first."""
+    used = {ip for fabric in topo.fabrics for link in fabric.links for ip in (link.src_ip, link.dst_ip) if ip}
+    block = ipaddress.IPv4Network(f"{like_ip}/24", strict=False)
+    for subnet in reversed(list(block.subnets(new_prefix=30))):
+        low, high = (str(host) for host in subnet.hosts())
+        if low not in used and high not in used:
+            yield low, high
+
+
+def _with_ips(op: Op, src_ip: str, dst_ip: str) -> Op:
+    config = op.body["configData"]
+    body = {**op.body, "configData": {**config, "templateInputs": {**config["templateInputs"], "srcIp": src_ip, "dstIp": dst_ip}}}
+    return Op(op.action, op.fabric, op.method, op.path, body)
 
 
 ATTACHMENT_ACTIONS = ("attach", "detach")
@@ -162,7 +193,8 @@ class Applier:
         ordered = coalesce_attachments(sorted(ops, key=lambda o: RANK[o.action]))
         switches_added = False
         groups_to_deploy = [o.fabric for o in ordered if o.action == "add_member"]
-        for op in ordered:
+        parked: dict[str, list[str]] = {}  # fabric -> "path on spare addresses" of each link parked in this apply
+        for position, op in enumerate(ordered):
             # with no overlay op after the member add, this never fires: the final deploy (Applier.deploy) covers the membership
             if groups_to_deploy and RANK[op.action] >= OVERLAY_RANK:
                 self._deploy_membership(groups_to_deploy)
@@ -181,8 +213,54 @@ class Applier:
             if self.wait_overlay_deletes and op.action in OVERLAY_DELETES:
                 self._send_once_detached(op, f"{op.action.removeprefix('delete_')} {op.path.rsplit('/', 1)[1]}", _delete_refusal)
                 continue
+            if _numbered_ips(op) is not None:
+                self._put_link(op, ordered[position + 1 :], parked)  # noqa: E203 (black)
+                continue
             self._run(op, lambda op=op: self._send(op))
         return touched
+
+    def _put_link(self, op: Op, later: list[Op], parked: dict[str, list[str]]) -> None:
+        """Send a numbered link PUT. When ND refuses the pinned /30 because another link holds it, park this link and every numbered link
+        of the fabric still to be sent on spare /30s, then send the pinned addresses; once per fabric. Any failure after links were parked
+        names them: they sit on spare addresses in ND's intent until restore is run again."""
+        try:
+            self._run(op, lambda: self._send(op))
+            return
+        except ApplyError as exc:
+            if op.fabric in parked:
+                raise self._while_parked(exc, parked[op.fabric]) from exc
+            if not ALLOCATION_REFUSAL.search(str(exc)):
+                raise
+        moved = parked.setdefault(op.fabric, [])
+        moving = [op, *(o for o in later if o.fabric == op.fabric and _numbered_ips(o) is not None)]
+        self.prov._log(f"{op.fabric}: ND holds a pinned link subnet for another link; parking {len(moving)} link(s) on spare subnets first")
+        spares: dict[str, Iterator[tuple[str, str]]] = {}
+        for link in moving:
+            src_ip, dst_ip = _numbered_ips(link) or ("", "")
+            block = src_ip.rpartition(".")[0]
+            spare = next(spares.setdefault(block, spare_link_subnets(self.topo, src_ip)), None)
+            if spare is None:
+                raise self._while_parked(ApplyError(f"{link.action} {link.method} {link.path}: no spare /30 left in {block}.0/24 to park the link on"), moved)
+            low, high = spare
+            forward = ipaddress.IPv4Address(src_ip) < ipaddress.IPv4Address(dst_ip)
+            park = _with_ips(link, low if forward else high, high if forward else low)
+            try:
+                self._run(park, lambda park=park: self._send(park))
+            except ApplyError as exc:
+                failed = ApplyError(f"{link.action} {link.method} {link.path}: could not park the link on {low}/{high.rpartition('.')[2]}: {exc}")
+                raise self._while_parked(failed, moved) from exc
+            park_src, park_dst = _numbered_ips(park) or ("", "")
+            moved.append(f"{link.path} on {park_src}/{park_dst}")
+        try:
+            self._run(op, lambda: self._send(op))
+        except ApplyError as exc:
+            raise self._while_parked(exc, moved) from exc
+
+    @staticmethod
+    def _while_parked(exc: ApplyError, moved: list[str]) -> ApplyError:
+        if not moved:
+            return exc
+        return ApplyError(f"{exc}\nLinks parked on spare subnets (intent only, not deployed): {'; '.join(moved)}. Fix the cause and run restore again to pin them.")
 
     def _deploy_membership(self, groups: list[str]) -> None:
         """ND refuses a network attachment on a border gateway until the group deploy has generated the multisite links: deploy the member

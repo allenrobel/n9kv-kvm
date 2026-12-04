@@ -37,9 +37,10 @@ hardcoded defaults. Changing IPs/credentials should be done via the env scripts,
 
 - Python 3.13 (see `.python-version`); deps managed with `uv` (`uv.lock` present, `pyproject.toml` is the source of truth).
 - Line length is **169** everywhere — `black`, `flake8`, and `pylint` are all configured to it in `pyproject.toml` / `.flake8`. Don't reformat to PEP 8's 79/88 default.
-- Unit tests (`pytest`) live in a `tests/` directory beside the code: `config/nd/provision/tests` (the bulk), `config/cat9kv/tests`, `config/8000v/tests`
-  and `config/nexus9000v/tests`. Run them all with `uv run pytest config -q`, or one directory at a time. `config/containers/`, `monitor/` and the shell
-  scripts have none. The tests run without a lab, so a green run says nothing about behaviour against a live ND or switch: also validate Python changes
+- Unit tests (`pytest`) live in a `tests/` directory beside the code: `config/nd/provision/tests` (the bulk), `config/nd/tests`, `config/cat9kv/tests`,
+  `config/8000v/tests` and `config/nexus9000v/tests`. Run them all with `uv run pytest config -q`, or one directory at a time. `config/containers/`,
+  `monitor/` and the shell scripts have none, except `nd-4-4-node1.sh`, which `config/nd/tests` runs against stub `virsh`/`qemu-img`/`virt-install`.
+  The tests run without a lab, so a green run says nothing about behaviour against a live ND or switch: also validate Python changes
   with `mypy`, `flake8`, and by exercising the script against the lab (or `--dry-run` where supported), and report the two separately.
 - Use `pymarkdown scan <file>` to ensure Markdown files are formatted correctly and `pymarkdown fix <file>` to fix.
 
@@ -59,7 +60,7 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
 | Path | What it does |
 |------|--------------|
 | `config/nexus9000v/` | YAML per-switch configs (`S1_BG1.yaml`, `S1_SP1.yaml`, …) + `global_config.yaml`. `nexus9000v.py` reads those YAMLs and launches each switch as a raw `qemu-system-x86_64` process, attaching data interfaces to OVS bridges. `startup_config.py` renders the per-switch NX-OS day-0 startup-config and builds its boot ISO from the same YAML (the single source of truth). `con_*` / `ssh_*` are one-liner helpers that telnet/ssh to each switch's serial console or mgmt IP. |
-| `config/nd/` | Shell scripts that run `virt-install` for each ND release/node combination (e.g. `nd-42-1-4-node1.sh`). One script == one ND VM. Versions in filenames are intentional; do not consolidate. `config/nd/provision/` is a separate Python package (see below) that provisions fabrics/switches/ISN/overlay into a running ND over REST; it does not launch VMs. |
+| `config/nd/` | Shell scripts that run `virt-install` for each ND release/node combination (e.g. `nd-42-1-4-node1.sh`). One script == one ND VM. Versions in filenames are intentional; do not consolidate. The exception is ND 4.4, whose dev builds are reinstalled often: `nd-4-4-node1.sh <build>` takes the build as an argument and `rebuild_nd44.py <build>` drives a whole rebuild (see below). `config/nd/provision/` is a separate Python package (see below) that provisions fabrics/switches/ISN/overlay into a running ND over REST; it does not launch VMs. |
 | `config/nd/provision/` | Declarative, idempotent ND provisioning tool (`provision.py`, `snapshot.py`, `nd_client.py`, `topology.py`) driven by `topology_nd441.yaml` / `topology_nd431.yaml`. `provision.py --phase {fabrics,msd,switches,vpc,tor,isn,overlay,deploy,all}` builds one testbed on one ND controller (`--replication-mode multicast|ingress` picks the mode the topology files declare); `snapshot.py dump`/`diff` proves two testbeds mirror each other. `golden.py drift`/`restore`/`adopt` compare, repair or bootstrap a live ND against the topology files; `golden.py convert` moves a testbed between multicast and ingress replication. See `config/nd/provision/README.md`. |
 | `config/ansible/` and `config/ansible_local/` | Each now contains only a `dynamic_inventory.py` (env-var-driven inventory; `ansible/` covers SITE1–SITE4, `ansible_local/` covers SITE1/SITE2 + the edge router). The former `cisco.dcnm` fabric playbooks were removed — fabric/overlay config now happens through Nexus Dashboard from a separate `ansible-nd` repo. The inventories are retained for ad-hoc use and as the canonical source of per-switch IPs/interfaces. |
 | `config/containers/` | A Python package (no `__init__.py`, run via `main.py`) implementing SOLID-style orchestration for creating libvirt-LXC "host" containers (e.g. `S1_H1`, `S2_H1`, `S3_H1`, `S4_H1`) used as endpoint hosts on the leaves/TORs. See `config/containers/README.md` for the module breakdown and usage. Entry point: `sudo python3 main.py --config <yaml> <CONTAINER_NAME>`. |
@@ -95,7 +96,13 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
 - **ND has multiple coexisting versions** (`nd_321e.sh`, `nd_411g.sh`, `nd-42-1-*-node*.sh`, …). Each is a distinct VM definition; the lab can run several
   ND clusters simultaneously on different bridges. The numeric suffixes (`.105`, `.119`, `.4`) are the management IP last octet, not version numbers.
   The retired `nd.4.2.1.10.node1` is kept shut off (disks under `/var/lib/libvirt/images/nd/4.2.1.10/`) and shares 10.10.20.10 with
-  `nd.4.4.1.93.node1`: never run both. ND 4.4 dropped the app virtual profile, so `nd-4-4-1-93-node1.sh` uses the data profile (32 vCPU / 128 GB / 3 TB).
+  the running ND 4.4 build (`nd.4.4.<build>.node1`): never run both. ND 4.4 dropped the app virtual profile, so `nd-4-4-node1.sh <build>` uses the
+  data profile (32 vCPU / 128 GB / 3 TB).
+- **ND 4.4 dev builds are reinstalled, never upgraded.** Each new build is a qcow2 under `/iso1/nd/beta/<build>/`; `config/nd/rebuild_nd44.py <build>`
+  rebuilds the 10.10.20.10 testbed from it to zero drift (steps `preflight retire launch firstboot bootstrap wait provision restore`, `--from` to
+  resume). Its `retire` step deletes the previous 4.4 build's domain and disks, by design; it refuses to wipe a fabric that is not in the baseline
+  (another session's `PROBE_*`), or an old
+  build that is shut off and so cannot be asked, without `--discard-extra-fabrics`. Unlike the other ND launch scripts, the 4.4 one takes the build as an argument.
 - **Every launch rebuilds the per-VM disk from the base image** (`_prepare_vm_disk` in all three launchers), so a plain relaunch boots day-0 and
   needs a full ND re-provision. After a host reboot relaunch with `--reuse-disk` (`site*.sh` pass it through), which keeps the existing qcow2 and
   its saved startup-config; the launcher falls back to the copy only when no disk exists.

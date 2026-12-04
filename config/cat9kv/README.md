@@ -13,8 +13,8 @@ Design: `docs/superpowers/specs/2026-09-11-cat9kv-campus-leaf-design.md`.
 - `cat9kv.py` - the launcher (raw QEMU process, not libvirt; manage by PID)
 - `startup_config.py` + `iosxe_startup_config.j2` + `vswitch.xml` - day-0 config / boot ISO generator
 - `global_config.yaml` - global defaults (image paths, RAM, vCPUs, NIC type, minimum NIC count)
-- `C1_LE1.yaml`, `C3_LE1.yaml` - per-switch configs (ND 4.2.1 and ND 4.3.1 campus leaves)
-- `C1_SP1.yaml`, `C3_SP1.yaml` - per-switch configs (ND 4.2.1 and ND 4.3.1 campus spines, one leaf-spine link each)
+- `C1_LE1.yaml`, `C3_LE1.yaml` - per-switch configs (ND 4.4.1 and ND 4.3.1 campus leaves)
+- `C1_SP1.yaml`, `C3_SP1.yaml` - per-switch configs (ND 4.4.1 and ND 4.3.1 campus spines, one leaf-spine link each)
 - `con_c1_le1` / `ssh_c1_le1`, `con_c3_le1` / `ssh_c3_le1` - console / SSH one-liners (leaves)
 - `con_c1_sp1` / `ssh_c1_sp1`, `con_c3_sp1` / `ssh_c3_sp1` - console / SSH one-liners (spines)
 - `tests/` - pytest for the pure parts (`uv run pytest config/cat9kv/tests`)
@@ -85,7 +85,7 @@ sudo -E python3 startup_config.py --all             # build day-0 ISOs for every
 
 ## ND placement
 
-Each `CAMPUS1` (ND 4.2.1: `C1_LE1`/`C1_SP1`; ND 4.3.1: `C3_LE1`/`C3_SP1`) holds a leaf and a spine joined by
+Each `CAMPUS1` (ND 4.4.1: `C1_LE1`/`C1_SP1`; ND 4.3.1: `C3_LE1`/`C3_SP1`) holds a leaf and a spine joined by
 one intra-fabric link carrying the `iosXeNumbered` link policy (observed on both 4.2.1 and 4.3.1); `config/nd/provision/`
 creates the fabric and adds both switches. The link exists so the fabric-link ownership guard (PR #558) has a
 corruptible, rebuildable endpoint to test against, without touching the leaf's `GigabitEthernet1/0/1..7`, which

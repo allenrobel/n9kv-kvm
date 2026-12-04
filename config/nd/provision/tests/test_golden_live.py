@@ -39,8 +39,8 @@ MODE_BODIES = {f"/fabrics/{f}": {"management": {"replicationMode": "multicast"}}
 
 
 def _live():
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
-    return read_live_from_snapshot(SNAPSHOTS / "nd421", topo)
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
+    return read_live_from_snapshot(SNAPSHOTS / "nd441", topo)
 
 
 def test_read_live_from_snapshot_loads_every_golden_fabric_and_group():
@@ -65,17 +65,17 @@ def test_interface_paths_encode_the_slash():
 def test_read_live_fails_loud_when_fabric_controller_is_down():
     client = StubClient(error="HTTP 500 Error communicating with fabric controller")
     with pytest.raises(LiveReadError, match="fabric controller"):
-        read_live(client, load(HERE / "topology_nd421.yaml", replication_mode="multicast"))
+        read_live(client, load(HERE / "topology_nd441.yaml", replication_mode="multicast"))
 
 
 def test_read_live_fails_loud_when_a_golden_fabric_is_missing():
     client = StubClient({"/fabrics": []})
     with pytest.raises(LiveReadError, match="SITE1"):
-        read_live(client, load(HERE / "topology_nd421.yaml", replication_mode="multicast"))
+        read_live(client, load(HERE / "topology_nd441.yaml", replication_mode="multicast"))
 
 
 def _tor_stub(**kwargs):
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     site1 = next(f for f in topo.fabrics if f.name == "SITE1")
     switches = [{"hostname": s.hostname, "serialNumber": f"SN_{s.hostname}"} for s in site1.switches]
     responses = {
@@ -132,7 +132,7 @@ def test_tor_association_transport_error_is_a_live_read_error():
 
 
 def _mode_stub(policy_rows):
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     site1 = next(f for f in topo.fabrics if f.name == "SITE1")
     switches = [{"hostname": s.hostname, "serialNumber": f"SN_{s.hostname}"} for s in site1.switches]
     first, second = switches[0], switches[1]
@@ -186,7 +186,7 @@ def test_read_live_groups_policies_by_switch_when_the_filter_is_ignored():
 
 def test_read_live_modeless_topology_makes_no_per_mode_reads():
     topo, client, _, _ = _mode_stub(lambda a, b: [])
-    modeless = load(HERE / "tests" / "fixtures" / "topology_nd421_base.yaml")
+    modeless = load(HERE / "tests" / "fixtures" / "topology_nd441_base.yaml")
     assert modeless.mode_fabrics == ()
     live = read_live(client, modeless)
     assert all(f.mode_policies is None and f.pending is None for f in live.values())
@@ -241,14 +241,14 @@ def test_read_live_mode_check_skips_non_mode_fabrics_and_modeless_topologies():
     read_live(client, topo)  # ISN's empty body is not checked
     for path in MODE_BODIES:
         client.responses.pop(path)
-    read_live(client, load(HERE / "tests" / "fixtures" / "topology_nd421_base.yaml"))  # no mode fabrics: nothing is checked
+    read_live(client, load(HERE / "tests" / "fixtures" / "topology_nd441_base.yaml"))  # no mode fabrics: nothing is checked
 
 
 def test_snapshot_read_does_not_check_the_mode(tmp_path):
     import shutil
 
     snap = tmp_path / "snap"
-    shutil.copytree(SNAPSHOTS / "nd421", snap)
+    shutil.copytree(SNAPSHOTS / "nd441", snap)
     (snap / "fabric_SITE1.json").write_text('{"name": "SITE1", "management": {}}', encoding="utf-8")
-    live = read_live_from_snapshot(snap, load(HERE / "topology_nd421.yaml", replication_mode="multicast"))
+    live = read_live_from_snapshot(snap, load(HERE / "topology_nd441.yaml", replication_mode="multicast"))
     assert live["SITE1"].settings == {"name": "SITE1", "management": {}}

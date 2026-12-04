@@ -60,10 +60,10 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
 |------|--------------|
 | `config/nexus9000v/` | YAML per-switch configs (`S1_BG1.yaml`, `S1_SP1.yaml`, …) + `global_config.yaml`. `nexus9000v.py` reads those YAMLs and launches each switch as a raw `qemu-system-x86_64` process, attaching data interfaces to OVS bridges. `startup_config.py` renders the per-switch NX-OS day-0 startup-config and builds its boot ISO from the same YAML (the single source of truth). `con_*` / `ssh_*` are one-liner helpers that telnet/ssh to each switch's serial console or mgmt IP. |
 | `config/nd/` | Shell scripts that run `virt-install` for each ND release/node combination (e.g. `nd-42-1-4-node1.sh`). One script == one ND VM. Versions in filenames are intentional; do not consolidate. `config/nd/provision/` is a separate Python package (see below) that provisions fabrics/switches/ISN/overlay into a running ND over REST; it does not launch VMs. |
-| `config/nd/provision/` | Declarative, idempotent ND provisioning tool (`provision.py`, `snapshot.py`, `nd_client.py`, `topology.py`) driven by `topology_nd421.yaml` / `topology_nd431.yaml`. `provision.py --phase {fabrics,msd,switches,vpc,tor,isn,overlay,deploy,all}` builds one testbed on one ND controller (`--replication-mode multicast|ingress` picks the mode the topology files declare); `snapshot.py dump`/`diff` proves two testbeds mirror each other. `golden.py drift`/`restore`/`adopt` compare, repair or bootstrap a live ND against the topology files; `golden.py convert` moves a testbed between multicast and ingress replication. See `config/nd/provision/README.md`. |
+| `config/nd/provision/` | Declarative, idempotent ND provisioning tool (`provision.py`, `snapshot.py`, `nd_client.py`, `topology.py`) driven by `topology_nd441.yaml` / `topology_nd431.yaml`. `provision.py --phase {fabrics,msd,switches,vpc,tor,isn,overlay,deploy,all}` builds one testbed on one ND controller (`--replication-mode multicast|ingress` picks the mode the topology files declare); `snapshot.py dump`/`diff` proves two testbeds mirror each other. `golden.py drift`/`restore`/`adopt` compare, repair or bootstrap a live ND against the topology files; `golden.py convert` moves a testbed between multicast and ingress replication. See `config/nd/provision/README.md`. |
 | `config/ansible/` and `config/ansible_local/` | Each now contains only a `dynamic_inventory.py` (env-var-driven inventory; `ansible/` covers SITE1–SITE4, `ansible_local/` covers SITE1/SITE2 + the edge router). The former `cisco.dcnm` fabric playbooks were removed — fabric/overlay config now happens through Nexus Dashboard from a separate `ansible-nd` repo. The inventories are retained for ad-hoc use and as the canonical source of per-switch IPs/interfaces. |
 | `config/containers/` | A Python package (no `__init__.py`, run via `main.py`) implementing SOLID-style orchestration for creating libvirt-LXC "host" containers (e.g. `S1_H1`, `S2_H1`, `S3_H1`, `S4_H1`) used as endpoint hosts on the leaves/TORs. See `config/containers/README.md` for the module breakdown and usage. Entry point: `sudo python3 main.py --config <yaml> <CONTAINER_NAME>`. |
-| `config/8000v/` | Launches Cisco Catalyst 8000V (IOS-XE) router VMs, mirroring the `config/nexus9000v/` pattern (raw QEMU, day-0 ISO via `startup_config.py`). `WAN1.yaml`/`WAN2.yaml` are the ND 4.2.1 / ND 4.3.1 cross-site ISN routers. See `config/8000v/README.md`. |
+| `config/8000v/` | Launches Cisco Catalyst 8000V (IOS-XE) router VMs, mirroring the `config/nexus9000v/` pattern (raw QEMU, day-0 ISO via `startup_config.py`). `WAN1.yaml`/`WAN2.yaml` are the ND 4.4.1 / ND 4.3.1 cross-site ISN routers. See `config/8000v/README.md`. |
 | `config/cat9kv/` | Catalyst 9000v (IOS-XE) launcher mirroring `config/8000v/`. `C1_LE1.yaml`/`C3_LE1.yaml` are the `CAMPUS1` leaves. See its README. |
 | `config/bridges/` | Shell + netplan YAML that provisions the Linux bridges (`BR_ND_DATA_12`, `BR_S1_T1_H1_1`, etc.) connecting all the VMs. `bridges_config_ovs.sh` (re)creates them; the `*-bridges.yaml` are netplan variants. MTU 9216 is intentional (VXLAN overhead). |
 | `monitor/` | Ad hoc operator scripts (`show_bridges`, `show_nd_interfaces`, …) for inspecting the lab from the host. |
@@ -85,21 +85,24 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
   means editing the per-switch YAML or that Jinja template, not the launch script.
 - **`config/ansible/` vs `config/ansible_local/`** are not "remote vs local" — both are localhost env-var-driven inventories that target different fabrics
   (`ansible/` covers SITE1–SITE4; `ansible_local/` covers SITE1/SITE2 + the edge router). Don't merge them.
-- **Two testbeds share one host, on separate device-management (ND data) segments.** SITE1/SITE2/WAN1/S1_H1/S2_H1 belong to ND 4.2.1
-  (10.10.20.10, data on `BR_ND_DATA_12`); SITE3/SITE4/WAN2/S3_H1/S4_H1 are their exact mirror under ND 4.3.1
+- **Two testbeds share one host, on separate device-management (ND data) segments.** SITE1/SITE2/WAN1/S1_H1/S2_H1 belong to ND 4.4.1
+  (10.10.20.10, data on `BR_ND_DATA_12`; it replaced ND 4.2.1 there on 2026-12-03, hence `nd441` in file names);
+  SITE3/SITE4/WAN2/S3_H1/S4_H1 are their exact mirror under ND 4.3.1
   (10.10.20.20, data on `BR_ND_DATA_14`), with identical fabric names, ASNs and pools. Only hostnames, sids and the
   third octet of the mgmt IPs (12 -> 14) differ. `9914-bridges.yaml` is the
   SITE3/SITE4 bridge set including their management bridge `BR_ND_DATA_14`. Each controller also has a `CAMPUS1` campus fabric with
   a Catalyst 9000v leaf and spine (`C1_LE1`/`C1_SP1`, `C3_LE1`/`C3_SP1`, `.181`/`.182`) joined by one link on the leaf's `Gi1/0/8`.
 - **ND has multiple coexisting versions** (`nd_321e.sh`, `nd_411g.sh`, `nd-42-1-*-node*.sh`, …). Each is a distinct VM definition; the lab can run several
   ND clusters simultaneously on different bridges. The numeric suffixes (`.105`, `.119`, `.4`) are the management IP last octet, not version numbers.
+  The retired `nd.4.2.1.10.node1` is kept shut off (disks under `/var/lib/libvirt/images/nd/4.2.1.10/`) and shares 10.10.20.10 with
+  `nd.4.4.1.93.node1`: never run both. ND 4.4 dropped the app virtual profile, so `nd-4-4-1-93-node1.sh` uses the data profile (32 vCPU / 128 GB / 3 TB).
 - **Every launch rebuilds the per-VM disk from the base image** (`_prepare_vm_disk` in all three launchers), so a plain relaunch boots day-0 and
   needs a full ND re-provision. After a host reboot relaunch with `--reuse-disk` (`site*.sh` pass it through), which keeps the existing qcow2 and
   its saved startup-config; the launcher falls back to the copy only when no disk exists.
 - **The provision topology yaml is the golden baseline.** `config/nd/provision/golden.py restore` pushes a live ND back to `topology_nd4*.yaml`; it
   never deletes ND-generated links or switches, resets an unlisted physical port to the role default (`defaults:`) instead of deleting it, and
   really deletes only logical interfaces ND did not generate, and even with no drift it Recalculates and Deploys every golden fabric (CAMPUS1 and ISN
-  too) that has pending config. `golden/{nd421,nd431}/<mode>/` are reference snapshots it does not read. Run it only
+  too) that has pending config. `golden/{nd441,nd431}/<mode>/` are reference snapshots it does not read. Run it only
   when no tests are running. The topology files declare both replication modes (`replication_modes:`); changing a populated testbed between
   them is `golden.py convert`, which tears down the overlay and rebuilds it, not a settings edit (see the Replication modes section of
   `config/nd/provision/README.md`).
@@ -112,7 +115,7 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
   switch/device, update both the dynamic inventory and the env scripts.
 - Switch/host hostnames encode site explicitly: `S<site>_<role><idx>` (e.g. `S1_BG1`, `S2_SP1`, `S1_LE1`, `S1_H1`, `S1_TOR1`). Roles: `BG` (border gateway),
   `SP` (spine), `LE` (leaf), `TOR` (top-of-rack), `H` (host container). Indices renumber per-site starting at 1. Catalyst 9000v campus leaves use
-  `C<n>_LE<idx>` (`C1_LE1` on ND 4.2.1, `C3_LE1` on the ND 4.3.1 mirror); their `sid` uses SRII role digit `7` (1701, 3701) and their mgmt IPs the
+  `C<n>_LE<idx>` (`C1_LE1` on ND 4.4.1, `C3_LE1` on the ND 4.3.1 mirror); their `sid` uses SRII role digit `7` (1701, 3701) and their mgmt IPs the
   `.18x` block. Campus spines use `C<n>_SP<idx>` (`C1_SP1`, `C3_SP1`); their `sid` uses the same role digit `7` with the `02` suffix (1702, 3702) and
   mgmt `.182`. Bridge names are subject to the Linux
   IFNAMSIZ limit (15 chars), so they use shorter codes than hostnames: intra-site bridges follow `BR_S<site>_<upper>_<lower>_<n>` with the higher-tier

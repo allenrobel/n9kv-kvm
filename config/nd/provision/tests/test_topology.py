@@ -14,7 +14,7 @@ MODE_NAMES = ("multicast", "ingress")
 
 @pytest.mark.parametrize("mode", MODE_NAMES)
 def test_shipped_topologies_load_and_mirror(mode):
-    t421 = load(HERE / "topology_nd421.yaml", replication_mode=mode)
+    t421 = load(HERE / "topology_nd441.yaml", replication_mode=mode)
     t431 = load(HERE / "topology_nd431.yaml", replication_mode=mode)
     assert [f.name for f in t421.fabrics] == [f.name for f in t431.fabrics] == ["SITE1", "SITE2", "ISN", "CAMPUS1"]
     assert t421.fabric_groups[0].members == t431.fabric_groups[0].members == ["SITE1", "SITE2", "ISN"]
@@ -67,7 +67,7 @@ def test_switch_hostname_declared_in_two_fabrics_is_rejected(tmp_path):
 
 
 def test_shipped_topologies_declare_the_two_site1_vpc_pairs():
-    t421 = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    t421 = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     t431 = load(HERE / "topology_nd431.yaml", replication_mode="multicast")
     assert [(p.fabric, p.switch, p.peer) for p in t421.vpc_pairs] == [("SITE1", "S1_LE1", "S1_LE2"), ("SITE1", "S1_LE3", "S1_LE4")]
     assert [(p.fabric, p.switch, p.peer) for p in t431.vpc_pairs] == [("SITE1", "S3_LE1", "S3_LE2"), ("SITE1", "S3_LE3", "S3_LE4")]
@@ -85,7 +85,7 @@ def test_vpc_pair_must_reference_switches_of_its_own_fabric(tmp_path):
 
 
 def test_shipped_topologies_declare_the_site1_tor_pair():
-    t421 = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    t421 = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     t431 = load(HERE / "topology_nd431.yaml", replication_mode="multicast")
     assert [(p.fabric, p.tor, p.leaf, p.peer) for p in t421.tor_pairs] == [("SITE1", "S1_TOR1", "S1_LE1", "S1_LE2")]
     assert [(p.fabric, p.tor, p.leaf, p.peer) for p in t431.tor_pairs] == [("SITE1", "S3_TOR1", "S3_LE1", "S3_LE2")]
@@ -168,7 +168,7 @@ def test_tor_pair_accepts_the_vpc_pair_in_either_order(tmp_path):
 
 def test_shipped_topologies_attach_lab_net1_to_the_tor_host_port_in_access_mode():
     """S1_H1 / S3_H1 hang off the ToR's Ethernet1/3; the ToR is its own attachment row (no ToR-port field on the leaf row in ND 4.x)."""
-    for fn, tor in (("topology_nd421.yaml", "S1_TOR1"), ("topology_nd431.yaml", "S3_TOR1")):
+    for fn, tor in (("topology_nd441.yaml", "S1_TOR1"), ("topology_nd431.yaml", "S3_TOR1")):
         topo = load(HERE / fn, replication_mode="multicast")
         rows = [a for a in topo.overlay.network_attachments if a["switch"] == tor]
         assert rows == [{"fabric": "SITE1", "network": "LAB_NET1", "switch": tor, "vlan": 2, "interfaces": [{"mode": "access", "interfaceRange": "Ethernet1/3"}]}]
@@ -178,7 +178,7 @@ def test_shipped_topologies_attach_lab_net1_to_the_tor_host_port_in_access_mode(
 def test_shipped_topologies_attach_the_overlay_to_both_border_gateways():
     """An MSD stretches a VRF/network across sites only when it is attached to the border gateways too (that attachment
     puts the VNIs with multisite ingress replication on the BGWs); without it the BGWs carry no VNI at all (lab, 2026-09-14)."""
-    for fn, bgs in (("topology_nd421.yaml", {"SITE1": "S1_BG1", "SITE2": "S2_BG1"}), ("topology_nd431.yaml", {"SITE1": "S3_BG1", "SITE2": "S4_BG1"})):
+    for fn, bgs in (("topology_nd441.yaml", {"SITE1": "S1_BG1", "SITE2": "S2_BG1"}), ("topology_nd431.yaml", {"SITE1": "S3_BG1", "SITE2": "S4_BG1"})):
         topo = load(HERE / fn, replication_mode="multicast")
         for fabric, bg in bgs.items():
             assert {"fabric": fabric, "vrf": "LAB", "switch": bg} in topo.overlay.vrf_attachments, f"{fn}: VRF LAB not attached to {bg}"
@@ -224,7 +224,7 @@ def test_load_reads_links_generated_links_interfaces_and_defaults(tmp_path):
 
 
 def test_shipped_files_load_with_bootstrapped_golden_sections():
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     assert len(topo.fabrics[0].links) == 5 and len(topo.fabrics[1].links) == 2
     assert topo.fabrics[0].defaults and topo.fabrics[0].generated_links
 
@@ -235,7 +235,7 @@ def test_shipped_topologies_differ_only_in_hostnames_and_mgmt_ips(mode):
     import dataclasses
     import json
 
-    t421, t431 = load(HERE / "topology_nd421.yaml", replication_mode=mode), load(HERE / "topology_nd431.yaml", replication_mode=mode)
+    t421, t431 = load(HERE / "topology_nd441.yaml", replication_mode=mode), load(HERE / "topology_nd431.yaml", replication_mode=mode)
     bgw_421 = next(link for link in t421.fabrics[1].links if link.dst == "S2_BG1")
     bgw_431 = next(link for link in t431.fabrics[1].links if link.dst == "S4_BG1")
     assert (bgw_421.src_ip, bgw_421.dst_ip) == ("10.24.0.1", "10.24.0.2")

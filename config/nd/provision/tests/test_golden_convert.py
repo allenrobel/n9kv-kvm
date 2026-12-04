@@ -16,7 +16,7 @@ from tests.test_golden_apply import Stub
 from topology import load
 
 HERE = Path(__file__).resolve().parents[1]
-TOPO_PATH = HERE / "topology_nd421.yaml"
+TOPO_PATH = HERE / "topology_nd441.yaml"
 MODE_FABRICS = ["SITE1", "SITE2"]
 
 

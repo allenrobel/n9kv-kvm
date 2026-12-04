@@ -1,4 +1,4 @@
-"""golden_adopt: comment-preserving yaml writes of adoptions and the bootstrap adoption set, against the committed nd421 snapshot."""
+"""golden_adopt: comment-preserving yaml writes of adoptions and the bootstrap adoption set, against the committed nd441 snapshot."""
 
 import re
 from dataclasses import replace
@@ -29,7 +29,7 @@ def site1(doc: dict) -> dict:
     return next(f for f in doc["fabrics"] if f["name"] == "SITE1")
 
 
-def copy_topology(tmp_path: Path, name: str = "topology_nd421.yaml") -> Path:
+def copy_topology(tmp_path: Path, name: str = "topology_nd441.yaml") -> Path:
     path = tmp_path / name
     shutil.copy(BASE / name.replace(".yaml", "_base.yaml"), path)
     return path
@@ -93,8 +93,8 @@ def test_write_adoptions_rejects_unknown_section(tmp_path):
 
 
 def test_bootstrap_adoptions_capture_generated_links_and_defaults():
-    topo = load(BASE / "topology_nd421_base.yaml")
-    live = read_live_from_snapshot(SNAPSHOTS / "nd421", topo)
+    topo = load(BASE / "topology_nd441_base.yaml")
+    live = read_live_from_snapshot(SNAPSHOTS / "nd441", topo)
     adoptions = bootstrap_adoptions(topo, live, compute(topo, live))
     generated = [a.entry | {"fabric": a.section[1]} for a in adoptions if a.section[-1] == "generated_links"]
     # The snapshot holds three ND-generated links the shipped yaml does not list: the BG underlay and overlay pair, and the campus link.
@@ -117,7 +117,7 @@ def test_bootstrap_adoptions_capture_generated_links_and_defaults():
         assert text in conflicts[0]
 
 
-@pytest.mark.parametrize("name", ["topology_nd421.yaml", "topology_nd431.yaml"])
+@pytest.mark.parametrize("name", ["topology_nd441.yaml", "topology_nd431.yaml"])
 def test_round_trip_of_shipped_files_is_byte_identical_without_adoptions(tmp_path, name):
     path = copy_topology(tmp_path, name)
     before = path.read_bytes()
@@ -130,8 +130,8 @@ def test_round_trip_of_shipped_files_is_byte_identical_without_adoptions(tmp_pat
 
 
 def test_defaults_use_the_majority_signature_not_the_first_port():
-    topo = load(BASE / "topology_nd421_base.yaml")
-    live = read_live_from_snapshot(SNAPSHOTS / "nd421", topo)
+    topo = load(BASE / "topology_nd441_base.yaml")
+    live = read_live_from_snapshot(SNAPSHOTS / "nd441", topo)
     defaults = {a.section[1]: a.entry for a in bootstrap_adoptions(topo, live, []) if a.section[-1] == "defaults"}
     assert defaults["SITE1"]["tor"]["policyType"] == "trunkHost"
     assert "description" not in defaults["SITE1"]["tor"]
@@ -170,8 +170,8 @@ def test_defaults_policy_type_comes_from_the_table_not_the_vote():
 
 
 def test_bootstrap_adopts_interface_residue_in_the_same_run():
-    topo = load(BASE / "topology_nd421_base.yaml")
-    live = read_live_from_snapshot(SNAPSHOTS / "nd421", topo)
+    topo = load(BASE / "topology_nd441_base.yaml")
+    live = read_live_from_snapshot(SNAPSHOTS / "nd441", topo)
     interfaces = [a.entry for a in bootstrap_adoptions(topo, live, compute(topo, live)) if a.section[-1] == "interfaces"]
     access = {(e["switch"], e["interface"]) for e in interfaces if e["policy"] == "accessHost"}
     assert {("S1_TOR1", "Ethernet1/3"), ("S2_LE1", "Ethernet1/2")} <= access

@@ -1,6 +1,6 @@
-# Declarative description of the ND 4.2.1 testbed. topology_nd431.yaml is the same file with only
+# Declarative description of the ND 4.4.1 testbed (ND 4.2.1 until 2026-12-03, when this file was topology_nd421.yaml). topology_nd431.yaml is the same file with only
 # hostnames and mgmt IPs changed -- `diff` the two to prove the mirror. Values that must match the
-# live ND 4.2.1 were captured with snapshot.py (fields noted per section).
+# live ND were captured on ND 4.2.1 with snapshot.py (fields noted per section).
 fabrics:
   - name: SITE1
     type: vxlanIbgp

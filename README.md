@@ -222,14 +222,14 @@ Two independent testbeds, one per Nexus Dashboard controller, sharing the KVM ho
 management/data bridges (`BR_ND_DATA_12` vs `BR_ND_DATA_14`) and separate data-plane bridges, identical fabric
 names/ASNs/pools):
 
-- **ND 4.2.1** (10.10.20.10, data on `BR_ND_DATA_12`)
+- **ND 4.4.1** (10.10.20.10, data on `BR_ND_DATA_12`)
   - MSD (Multi Site Domain) - contains SITE1, SITE2 and ISN
   - SITE1 (VxLAN) - Border Gateway (S1_BG1), Spine (S1_SP1), 4x Leaf (S1_LE1-4), TOR (S1_TOR1), Host (S1_H1)
   - SITE2 (VxLAN) - Border Gateway (S2_BG1), Spine (S2_SP1), Leaf (S2_LE1), Host (S2_H1)
   - ISN (External Connectivity) - WAN router (WAN1)
   - CAMPUS1 (Campus VXLAN EVPN) - Catalyst 9000v leaf (C1_LE1) + spine (C1_SP1), one leaf-spine link; exists for the cisco.nd IOS-XE interface
     tests and the fabric-link ownership guard
-- **ND 4.3.1** (10.10.20.20, data on `BR_ND_DATA_14`) - exact mirror of ND 4.2.1: same fabric names, ASNs and pools,
+- **ND 4.3.1** (10.10.20.20, data on `BR_ND_DATA_14`) - exact mirror of ND 4.4.1: same fabric names, ASNs and pools,
   only hostnames and the third octet of the mgmt IPs (12 -> 14) differ
   - MSD (Multi Site Domain) - contains SITE1, SITE2 and ISN
   - SITE1 (VxLAN) - Border Gateway (S3_BG1), Spine (S3_SP1), 4x Leaf (S3_LE1-4), TOR (S3_TOR1), Host (S3_H1)
@@ -239,7 +239,7 @@ names/ASNs/pools):
 
 ```mermaid
 graph TD
-    subgraph ND421["ND 4.2.1 controller (10.10.20.10)"]
+    subgraph ND441["ND 4.4.1 controller (10.10.20.10)"]
         subgraph MSD1["MSD Fabric (Multi-site Domain)"]
             subgraph SITE1a["SITE1 - VXLAN Fabric"]
                 S1_BG1[Border Gateway - S1_BG1]
@@ -291,7 +291,7 @@ graph TD
         end
     end
 
-    subgraph ND431["ND 4.3.1 controller (10.10.20.20) - mirror of ND 4.2.1"]
+    subgraph ND431["ND 4.3.1 controller (10.10.20.20) - mirror of ND 4.4.1"]
         subgraph MSD2["MSD Fabric (Multi-site Domain)"]
             subgraph SITE1b["SITE1 - VXLAN Fabric"]
                 S3_BG1[Border Gateway - S3_BG1]

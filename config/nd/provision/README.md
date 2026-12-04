@@ -34,6 +34,22 @@ uv run config/nd/provision/snapshot.py diff ~/tmp/snap_nd421 ~/tmp/snap_nd431 \
   --map S1_TOR1=S3_TOR1 --map S2_BG1=S4_BG1 --map S2_SP1=S4_SP1 --map S2_LE1=S4_LE1 --map WAN1=WAN2 --map C1_LE1=C3_LE1 --map C1_SP1=C3_SP1
 ```
 
+## ND 4.4 notes (first build on 4.4.1.93, 2026-12-03)
+
+ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from `topology_nd421.yaml` unchanged. What differed from 4.2.1 and 4.3.1:
+
+- A fresh ND refuses `POST /fabrics` (HTTP 500 after two minutes, `Create Fabric failed. Telemetry Collection service not available.`) for
+  about 25 minutes after the install reports 100%, while `acs health` on the node still says `ActivatingServices`. Wait and rerun `--phase fabrics`.
+- Adding switches is asynchronous. ND lists a switch at once, shows it as normal and reachable for some seconds, then imports it
+  (`additionalData.systemMode: migration`), which for a VXLAN fabric write-erases and reloads it (`discoveryStatus: unreachable`). Until the
+  switch is back, `configSave` answers HTTP 500 `Switch import is not yet completed` or `Switch(es) are either reloading or not reachable`.
+  `--phase switches` waits for the listing to settle and retries `configSave` on those two answers for up to 30 minutes. Switches that still
+  carried another controller's config imported cleanly this way; none needed a day-0 relaunch.
+- ND allocates the intra-fabric link /30s in its own order, which differs from the pinned ones, and `golden.py restore` cannot move a link onto
+  a /30 another link holds (`IP/Subnet allocation failed: ... is allocated to ...`). Moving every such link to a spare /30 first and then to
+  its pinned address works, because ND releases the old /30 on the `PUT`; that was done by hand for seven links (SITE1 five, SITE2 two), after
+  which `restore` applied the rest and `drift` exited 0. `restore` does not do the two-pass move itself yet.
+
 ## Golden baseline (drift, restore, adopt)
 
 The two topology files are the golden baseline of a testbed. `golden.py` compares a live ND with them, pushes the live ND back to them, or

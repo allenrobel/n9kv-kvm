@@ -1037,6 +1037,7 @@ def test_phase_vpc_live_skips_pairs_nd_already_lists_in_either_order(capsys):
     responses = {
         ("/fabrics/SITE1/switches", ()): _site1_present(topo),
         ("/fabrics/SITE1/vpcPairs", ()): {"vpcPairs": [{"switchId": "SN-S1_LE2", "peerSwitchId": "SN-S1_LE1", "domainId": 1}]},
+        ("/fabrics/SITE1/switches/SN-S1_LE1/vpcPair", ()): {"switchId": "SN-S1_LE2", "peerSwitchId": "SN-S1_LE1"},
     }
     responses.update({(f"/fabrics/SITE1/switches/SN-{s.hostname}/pendingConfig", ()): {"pendingConfigs": []} for s in topo.fabrics[0].switches})
     client = StubClient(responses)
@@ -1046,6 +1047,23 @@ def test_phase_vpc_live_skips_pairs_nd_already_lists_in_either_order(capsys):
     assert [p[1] for p in _puts(client)] == ["/fabrics/SITE1/switches/SN-S1_LE3/vpcPair"]
     assert [p[1] for p in _posts(client)] == ["/fabrics/SITE1/actions/configSave", "/fabrics/SITE1/actions/deploy"]
     assert "S1_LE1 <-> S1_LE2 already paired" in capsys.readouterr().out
+
+
+def test_phase_vpc_live_pairs_a_pair_nd_lists_but_does_not_hold():
+    """/vpcPairs also lists a pair ND only discovered on switches imported with their config; the per-switch read answers 404 for it."""
+    topo = _topo()
+    listed = [{"switchId": "SN-S1_LE1", "peerSwitchId": "SN-S1_LE2", "type": "discoveredPairs"}, {"switchId": "SN-S1_LE3", "peerSwitchId": "SN-S1_LE4"}]
+    responses = {
+        ("/fabrics/SITE1/switches", ()): _site1_present(topo),
+        ("/fabrics/SITE1/vpcPairs", ()): {"vpcPairs": listed},
+        ("/fabrics/SITE1/switches/SN-S1_LE3/vpcPair", ()): {"switchId": "SN-S1_LE3", "peerSwitchId": "SN-S1_LE4"},
+    }
+    responses.update({(f"/fabrics/SITE1/switches/SN-{s.hostname}/pendingConfig", ()): {"pendingConfigs": []} for s in topo.fabrics[0].switches})
+    client = StubClient(responses)
+
+    Provisioner(client, topo, settle_seconds=0, only={"SITE1"}).phase_vpc()
+
+    assert [p[1] for p in _puts(client)] == ["/fabrics/SITE1/switches/SN-S1_LE1/vpcPair"]
 
 
 def test_phase_vpc_live_is_a_no_op_when_every_pair_exists():
@@ -1058,6 +1076,8 @@ def test_phase_vpc_live_is_a_no_op_when_every_pair_exists():
                 {"switchId": "SN-S1_LE3", "peerSwitchId": "SN-S1_LE4", "domainId": 2},
             ]
         },
+        ("/fabrics/SITE1/switches/SN-S1_LE1/vpcPair", ()): {"switchId": "SN-S1_LE1", "peerSwitchId": "SN-S1_LE2"},
+        ("/fabrics/SITE1/switches/SN-S1_LE3/vpcPair", ()): {"switchId": "SN-S1_LE3", "peerSwitchId": "SN-S1_LE4"},
     }
     client = StubClient(responses)
 

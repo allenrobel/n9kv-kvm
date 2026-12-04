@@ -54,6 +54,7 @@ class StubND:
         self.pairs = [{"switchId": "OLD-S1_AG2", "peerSwitchId": "OLD-S1_AG1"}] if listed else []
         self.lag = lag
         self.removing = False
+        self.held = True  # False: ND lists the pair only because it discovered it on the switches
 
     def get(self, path: str, params: dict | None = None):
         self.calls.append(("GET", path))
@@ -68,6 +69,11 @@ class StubND:
             return {"vpcPairs": list(self.pairs)}
         if path.endswith("/pendingConfig"):
             return {"pendingConfigs": []}
+        if path.endswith("/vpcPair") and self.held:
+            serial = path.split("/")[-2]
+            for pair in self.pairs:
+                if serial in (pair["switchId"], pair["peerSwitchId"]):
+                    return {"switchId": pair["switchId"], "peerSwitchId": pair["peerSwitchId"], "useVirtualPeerLink": False}
         raise RuntimeError(f"GET {path} -> HTTP 404")
 
     def put(self, path: str, json=None):
@@ -194,3 +200,13 @@ def test_restore_parser_takes_reimport_more_than_once():
     parsed = golden._parser().parse_args(["restore", "--topology", "t.yaml", "--reimport", "LAN1", "--reimport", "LAN2"])  # pylint: disable=protected-access
     assert parsed.reimport == ["LAN1", "LAN2"]
     assert golden._parser().parse_args(["restore", "--topology", "t.yaml"]).reimport == []  # pylint: disable=protected-access
+
+
+def test_run_does_not_unpair_a_pair_nd_only_discovered(monkeypatch):
+    """Seen on ND 4.3.1 after an interrupted re-import: /vpcPairs lists the pair, unPair answers HTTP 400 'not a part of any vPC pair'."""
+    monkeypatch.setenv("NXOS_PASSWORD", "nxos-pw")  # ggignore: unit-test placeholder, not a credential
+    topo = _topo()
+    client = StubND(lag=0)
+    client.held = False
+    golden_reimport.run(Provisioner(client, topo, settle_seconds=0), topo, golden_reimport.check(topo, "LAN1"), lambda line: None, sleep=lambda s: None)
+    assert _writes(client)[:2] == ["POST /fabrics/LAN1/switchActions/remove", "POST /fabrics/LAN1/actions/shallowDiscovery"]

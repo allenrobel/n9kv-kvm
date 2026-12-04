@@ -59,7 +59,8 @@ def run(prov: Provisioner, topo: Topology, fabric: Fabric, out: Callable[[str], 
     serials = {s.hostname: listed[s.hostname]["serialNumber"] for s in fabric.switches if s.hostname in listed}
     if serials:
         for pair in prov._read(f"/fabrics/{name}/vpcPairs", "vpcPairs"):  # pylint: disable=protected-access
-            if {pair.get("switchId"), pair.get("peerSwitchId")} & set(serials.values()):
+            # ND also lists a pair it only discovered on the switches; unPair of one of those is refused (HTTP 400)
+            if {pair.get("switchId"), pair.get("peerSwitchId")} & set(serials.values()) and prov.vpc_paired(name, pair["switchId"], pair["peerSwitchId"]):
                 prov._put(f"/fabrics/{name}/switches/{pair['switchId']}/vpcPair", {"vpcAction": "unPair"})  # pylint: disable=protected-access
         out(f"reimport: removing {', '.join(serials)} from {name}")
         prov._post(f"/fabrics/{name}/switchActions/remove", {"switchIds": sorted(serials.values())})  # pylint: disable=protected-access

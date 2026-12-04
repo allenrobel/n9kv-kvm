@@ -535,15 +535,21 @@ class Provisioner:
             self._deploy_after_add(fabric)
 
     # -- phase: vpc ------------------------------------------------------------------------------------------
+    def vpc_paired(self, fabric_name: str, *serials: str) -> bool:
+        """True when ND holds a vPC pair for one of these switches. `/vpcPairs` cannot tell: it also lists a pair ND only discovered from
+        the running config of switches imported with their config kept (type `discoveredPairs` either way), while the per-switch
+        read answers 404 for those (ND 4.3.1, 2026-12-04)."""
+        return any(self._read_one(f"/fabrics/{fabric_name}/switches/{serial}/vpcPair").get("peerSwitchId") for serial in serials)
+
     def phase_vpc(self) -> None:
-        """Create the vPC pairs of the topology (skipping pairs ND already lists, in either switch order), then
+        """Create the vPC pairs of the topology (skipping pairs ND already holds, in either switch order), then
         recalculate + deploy every fabric that gained a pair so ND generates the vpc domain and peer-link config."""
         touched: list[str] = []
         for fabric_name in sorted({pair.fabric for pair in self.topo.vpc_pairs if self.only is None or pair.fabric in self.only}):
             existing = {frozenset((p.get("switchId"), p.get("peerSwitchId"))) for p in self._read(f"/fabrics/{fabric_name}/vpcPairs", "vpcPairs")}
             for pair in [p for p in self.topo.vpc_pairs if p.fabric == fabric_name]:
                 serial, peer_serial = self.serial(pair.switch), self.serial(pair.peer)
-                if frozenset((serial, peer_serial)) in existing:
+                if frozenset((serial, peer_serial)) in existing and self.vpc_paired(fabric_name, serial, peer_serial):
                     self._log(f"{fabric_name}: {pair.switch} <-> {pair.peer} already paired")
                     continue
                 self._put(f"/fabrics/{fabric_name}/switches/{serial}/vpcPair", vpc_pair_payload(serial, peer_serial))

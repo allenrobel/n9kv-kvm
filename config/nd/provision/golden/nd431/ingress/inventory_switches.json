@@ -2,7 +2,7 @@
   "meta": {
     "counts": {
       "remaining": 0,
-      "total": 13
+      "total": 15
     }
   },
   "switches": [
@@ -43,7 +43,7 @@
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV3701",
       "switchRole": "leaf",
-      "systemUpTime": "02:15:29",
+      "systemUpTime": "3 days, 03:06:01",
       "vpcConfigured": false
     },
     {
@@ -83,8 +83,108 @@
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV3702",
       "switchRole": "spine",
-      "systemUpTime": "02:14:29",
+      "systemUpTime": "3 days, 03:05:01",
       "vpcConfigured": false
+    },
+    {
+      "additionalData": {
+        "configSyncStatus": "inSync",
+        "discoveredSystemMode": "normal",
+        "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
+        "domainName": "",
+        "hypershieldConnectivityStatus": "notApplicable",
+        "hypershieldTenant": "",
+        "intendedSystemMode": "normal",
+        "meta": {
+          "switchDbId": 341350,
+          "switchUuid": "DCNM-UUID-341380"
+        },
+        "platformType": "nx-os",
+        "remoteCredentialStore": "local",
+        "scalableUnit": "",
+        "smartSwitch": false,
+        "sourceInterfaceName": "mgmt0",
+        "sourceVrfName": "management",
+        "systemMode": "normal",
+        "usage": "others",
+        "username": "admin",
+        "vendor": "Cisco"
+      },
+      "advisoryLevel": "none",
+      "alertSuspend": "disabled",
+      "anomalyLevel": "healthy",
+      "fabricManagementIp": "192.168.14.191",
+      "fabricName": "LAN1",
+      "fabricType": "classicLanEnhanced",
+      "hostname": "S3_AG1",
+      "model": "N9K-C9300v",
+      "serialNumber": "94148F4M70I",
+      "softwareVersion": "10.6(2)",
+      "switchId": "94148F4M70I",
+      "switchRole": "aggregation",
+      "systemUpTime": "00:12:29",
+      "vpcConfigured": true,
+      "vpcData": {
+        "consistentStatus": true,
+        "intendedPeerName": "S3_AG2",
+        "keepAliveStatus": "Peer is alive",
+        "peerLinkStatus": "Peer is OK",
+        "peerName": "S3_AG2",
+        "peerSwitchId": "93Y7VTE76OV",
+        "vpcDomain": 1,
+        "vpcRole": "primary"
+      }
+    },
+    {
+      "additionalData": {
+        "configSyncStatus": "inSync",
+        "discoveredSystemMode": "normal",
+        "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
+        "domainName": "",
+        "hypershieldConnectivityStatus": "notApplicable",
+        "hypershieldTenant": "",
+        "intendedSystemMode": "normal",
+        "meta": {
+          "switchDbId": 341300,
+          "switchUuid": "DCNM-UUID-341330"
+        },
+        "platformType": "nx-os",
+        "remoteCredentialStore": "local",
+        "scalableUnit": "",
+        "smartSwitch": false,
+        "sourceInterfaceName": "mgmt0",
+        "sourceVrfName": "management",
+        "systemMode": "normal",
+        "usage": "others",
+        "username": "admin",
+        "vendor": "Cisco"
+      },
+      "advisoryLevel": "none",
+      "alertSuspend": "disabled",
+      "anomalyLevel": "healthy",
+      "fabricManagementIp": "192.168.14.192",
+      "fabricName": "LAN1",
+      "fabricType": "classicLanEnhanced",
+      "hostname": "S3_AG2",
+      "model": "N9K-C9300v",
+      "serialNumber": "93Y7VTE76OV",
+      "softwareVersion": "10.6(2)",
+      "switchId": "93Y7VTE76OV",
+      "switchRole": "aggregation",
+      "systemUpTime": "00:12:29",
+      "vpcConfigured": true,
+      "vpcData": {
+        "consistentStatus": true,
+        "intendedPeerName": "S3_AG1",
+        "keepAliveStatus": "Peer is alive",
+        "peerLinkStatus": "Peer is OK",
+        "peerName": "S3_AG1",
+        "peerSwitchId": "94148F4M70I",
+        "vpcDomain": 1,
+        "vpcRole": "secondary"
+      }
     },
     {
       "additionalData": {
@@ -123,7 +223,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "99JQH3UGNC0",
       "switchRole": "borderGateway",
-      "systemUpTime": "02:12:46",
+      "systemUpTime": "3 days, 02:52:58",
       "vpcConfigured": false
     },
     {
@@ -163,7 +263,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "92L279NT6MM",
       "switchRole": "leaf",
-      "systemUpTime": "02:12:58",
+      "systemUpTime": "3 days, 02:53:10",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -213,7 +313,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9AGC12AFO2L",
       "switchRole": "leaf",
-      "systemUpTime": "02:12:49",
+      "systemUpTime": "3 days, 02:53:01",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -263,7 +363,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9E54N8V7ZA9",
       "switchRole": "leaf",
-      "systemUpTime": "02:12:52",
+      "systemUpTime": "3 days, 02:53:04",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -313,7 +413,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9DW2FBC2ZXD",
       "switchRole": "leaf",
-      "systemUpTime": "02:12:38",
+      "systemUpTime": "3 days, 02:52:50",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -363,7 +463,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9NURP0122GV",
       "switchRole": "spine",
-      "systemUpTime": "02:12:46",
+      "systemUpTime": "3 days, 02:52:58",
       "vpcConfigured": false
     },
     {
@@ -403,7 +503,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9CI1GK5JJ65",
       "switchRole": "tor",
-      "systemUpTime": "02:13:23",
+      "systemUpTime": "3 days, 02:53:35",
       "vpcConfigured": false
     },
     {
@@ -443,7 +543,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "91NL39Q6LYP",
       "switchRole": "borderGateway",
-      "systemUpTime": "02:12:22",
+      "systemUpTime": "3 days, 02:52:34",
       "vpcConfigured": false
     },
     {
@@ -483,7 +583,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9TNWE163CJY",
       "switchRole": "leaf",
-      "systemUpTime": "02:12:30",
+      "systemUpTime": "3 days, 02:52:42",
       "vpcConfigured": false
     },
     {
@@ -523,7 +623,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9PWZAIF2BFX",
       "switchRole": "spine",
-      "systemUpTime": "02:12:16",
+      "systemUpTime": "3 days, 02:52:29",
       "vpcConfigured": false
     },
     {
@@ -563,7 +663,7 @@
       "softwareVersion": "17.15.5",
       "switchId": "9OX4DZTCYJM",
       "switchRole": "coreRouter",
-      "systemUpTime": "02:18:29",
+      "systemUpTime": "3 days, 03:09:01",
       "vpcConfigured": false
     }
   ]

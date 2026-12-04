@@ -1,0 +1,28 @@
+{
+  "meta": {
+    "counts": {
+      "remaining": 0,
+      "total": 1
+    }
+  },
+  "vrfs": [
+    {
+      "additionalData": {
+        "bgpAuth": false,
+        "configureStaticDefaultRoute": false,
+        "maxBgpPaths": 1,
+        "netflow": false,
+        "ospfAuth": false
+      },
+      "coreData": {
+        "mtu": 9216,
+        "vpcPeering": false,
+        "vrfIpVersion": "ipv4"
+      },
+      "fabricName": "LAN1",
+      "vrfName": "default",
+      "vrfStatus": "notApplicable",
+      "vrfType": "classicLanEnhanced"
+    }
+  ]
+}

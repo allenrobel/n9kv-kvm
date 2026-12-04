@@ -34,6 +34,8 @@ renumbering from 1). For example, the leaf in SITE1 is `S1_LE1`; the
 border gateway in SITE4 is `S4_BG1`. Catalyst 9000v campus leaves use
 `C<n>_LE<idx>` (`C1_LE1` on ND 4.4.1, `C3_LE1` on ND 4.3.1); campus
 spines use `C<n>_SP<idx>` (`C1_SP1` on ND 4.4.1, `C3_SP1` on ND 4.3.1).
+The Classic LAN fabric `LAN1` holds one aggregation VPC pair per
+controller: `S1_AG1`/`S1_AG2` on ND 4.4.1, `S3_AG1`/`S3_AG2` on ND 4.3.1.
 
 """
 import json
@@ -82,6 +84,12 @@ C3_LE1_IP4 = environ.get("C3_LE1_IP4", "192.168.14.181")
 C1_SP1_IP4 = environ.get("C1_SP1_IP4", "192.168.12.182")
 C3_SP1_IP4 = environ.get("C3_SP1_IP4", "192.168.14.182")
 
+# LAN1 (Classic LAN aggregation VPC pair per controller; .191 / .192)
+S1_AG1_IP4 = environ.get("S1_AG1_IP4", "192.168.12.191")
+S1_AG2_IP4 = environ.get("S1_AG2_IP4", "192.168.12.192")
+S3_AG1_IP4 = environ.get("S3_AG1_IP4", "192.168.14.191")
+S3_AG2_IP4 = environ.get("S3_AG2_IP4", "192.168.14.192")
+
 # Fabric types
 SITE1_FABRIC = environ.get("ND_SITE1_FABRIC", "SITE1")
 SITE2_FABRIC = environ.get("ND_SITE2_FABRIC", "SITE2")
@@ -90,6 +98,7 @@ SITE4_FABRIC = environ.get("ND_SITE4_FABRIC", "SITE4")
 ISN_FABRIC = environ.get("ND_ISN_FABRIC", "ISN")
 MSD_FABRIC = environ.get("ND_MSD_FABRIC", "MSD")
 CAMPUS1_FABRIC = environ.get("ND_FABRIC_CAMPUS1", "CAMPUS1")
+LAN1_FABRIC = environ.get("ND_FABRIC_LAN1", "LAN1")
 
 # Device credentials
 ND_PASSWORD = environ.get("ND_PASSWORD", "SuperSecretPassword")
@@ -131,6 +140,12 @@ C1_LE1_HOSTNAME = environ.get("C1_LE1_HOSTNAME", "C1_LE1")
 C3_LE1_HOSTNAME = environ.get("C3_LE1_HOSTNAME", "C3_LE1")
 C1_SP1_HOSTNAME = environ.get("C1_SP1_HOSTNAME", "C1_SP1")
 C3_SP1_HOSTNAME = environ.get("C3_SP1_HOSTNAME", "C3_SP1")
+
+# LAN1
+S1_AG1_HOSTNAME = environ.get("S1_AG1_HOSTNAME", "S1_AG1")
+S1_AG2_HOSTNAME = environ.get("S1_AG2_HOSTNAME", "S1_AG2")
+S3_AG1_HOSTNAME = environ.get("S3_AG1_HOSTNAME", "S3_AG1")
+S3_AG2_HOSTNAME = environ.get("S3_AG2_HOSTNAME", "S3_AG2")
 
 # Links
 # Source                  Destination             Bridge
@@ -252,6 +267,12 @@ C1_LE1_INTERFACE_8 = environ.get("C1_LE1_INTERFACE_8", "GigabitEthernet1/0/8")
 C3_SP1_INTERFACE_1 = environ.get("C3_SP1_INTERFACE_1", "GigabitEthernet1/0/1")
 C3_LE1_INTERFACE_8 = environ.get("C3_LE1_INTERFACE_8", "GigabitEthernet1/0/8")
 
+# LAN1 VPC peer-link: S1_AG1_INTERFACE_1  S1_AG2_INTERFACE_1  BR_S1_AG1_AG2_1  (S3_* mirror on BR_S3_AG1_AG2_1)
+S1_AG1_INTERFACE_1 = environ.get("S1_AG1_INTERFACE_1", "Ethernet1/1")
+S1_AG2_INTERFACE_1 = environ.get("S1_AG2_INTERFACE_1", "Ethernet1/1")
+S3_AG1_INTERFACE_1 = environ.get("S3_AG1_INTERFACE_1", "Ethernet1/1")
+S3_AG2_INTERFACE_1 = environ.get("S3_AG2_INTERFACE_1", "Ethernet1/1")
+
 # output is printed to STDOUT, where ansible-playbook -i reads it.
 # If you change any vars above, be sure to add them below.
 # We'll clean this up as the integration test vars are standardized.
@@ -270,6 +291,7 @@ output = {
             "SITE2_FABRIC": SITE2_FABRIC,
             "ISN_FABRIC": ISN_FABRIC,
             "CAMPUS1_FABRIC": CAMPUS1_FABRIC,
+            "LAN1_FABRIC": LAN1_FABRIC,
             "ND_IP4": ND_IP4,
             "ND_IP4_2": ND_IP4_2,
             "ND_431_IP4": ND_431_IP4,
@@ -297,6 +319,10 @@ output = {
             "C3_LE1_IP4": C3_LE1_IP4,
             "C1_SP1_IP4": C1_SP1_IP4,
             "C3_SP1_IP4": C3_SP1_IP4,
+            "S1_AG1_IP4": S1_AG1_IP4,
+            "S1_AG2_IP4": S1_AG2_IP4,
+            "S3_AG1_IP4": S3_AG1_IP4,
+            "S3_AG2_IP4": S3_AG2_IP4,
             "S1_BG1_HOSTNAME": S1_BG1_HOSTNAME,
             "S2_BG1_HOSTNAME": S2_BG1_HOSTNAME,
             "S1_SP1_HOSTNAME": S1_SP1_HOSTNAME,
@@ -321,6 +347,10 @@ output = {
             "C3_LE1_HOSTNAME": C3_LE1_HOSTNAME,
             "C1_SP1_HOSTNAME": C1_SP1_HOSTNAME,
             "C3_SP1_HOSTNAME": C3_SP1_HOSTNAME,
+            "S1_AG1_HOSTNAME": S1_AG1_HOSTNAME,
+            "S1_AG2_HOSTNAME": S1_AG2_HOSTNAME,
+            "S3_AG1_HOSTNAME": S3_AG1_HOSTNAME,
+            "S3_AG2_HOSTNAME": S3_AG2_HOSTNAME,
             "S1_BG1_INTERFACE_1": S1_BG1_INTERFACE_1,
             "S1_BG1_INTERFACE_2": S1_BG1_INTERFACE_2,
             "S1_BG1_INTERFACE_3": S1_BG1_INTERFACE_3,
@@ -387,6 +417,10 @@ output = {
             "C1_LE1_INTERFACE_8": C1_LE1_INTERFACE_8,
             "C3_SP1_INTERFACE_1": C3_SP1_INTERFACE_1,
             "C3_LE1_INTERFACE_8": C3_LE1_INTERFACE_8,
+            "S1_AG1_INTERFACE_1": S1_AG1_INTERFACE_1,
+            "S1_AG2_INTERFACE_1": S1_AG2_INTERFACE_1,
+            "S3_AG1_INTERFACE_1": S3_AG1_INTERFACE_1,
+            "S3_AG2_INTERFACE_1": S3_AG2_INTERFACE_1,
             "ND_PASSWORD": ND_PASSWORD,
             "ND_USERNAME": ND_USERNAME,
             "NXOS_USERNAME": NXOS_USERNAME,
@@ -438,6 +472,10 @@ output = {
             "S3_LE3",
             "S3_LE4",
             "S3_TOR1",
+            "S1_AG1",
+            "S1_AG2",
+            "S3_AG1",
+            "S3_AG2",
         ],
         "vars": {
             "ansible_become": "true",

@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "counts": {
+      "remaining": 0,
+      "total": 2
+    }
+  },
+  "switches": [
+    {
+      "additionalData": {
+        "configSyncStatus": "inSync",
+        "discoveredSystemMode": "normal",
+        "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
+        "domainName": "",
+        "hypershieldConnectivityStatus": "notApplicable",
+        "hypershieldTenant": "",
+        "intendedSystemMode": "normal",
+        "meta": {
+          "switchDbId": 61320,
+          "switchUuid": "DCNM-UUID-61350"
+        },
+        "platformType": "nx-os",
+        "remoteCredentialStore": "local",
+        "scalableUnit": "",
+        "smartSwitch": false,
+        "sourceInterfaceName": "mgmt0",
+        "sourceVrfName": "management",
+        "systemMode": "normal",
+        "usage": "others",
+        "username": "admin",
+        "vendor": "Cisco"
+      },
+      "advisoryLevel": "none",
+      "alertSuspend": "disabled",
+      "anomalyLevel": "minor",
+      "fabricManagementIp": "192.168.12.191",
+      "fabricName": "LAN1",
+      "fabricType": "classicLanEnhanced",
+      "hostname": "S1_AG1",
+      "model": "N9K-C9300v",
+      "serialNumber": "94S6U44CBNR",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
+      "softwareVersion": "10.6(2)",
+      "switchId": "94S6U44CBNR",
+      "switchRole": "aggregation",
+      "systemUpTime": "00:12:38",
+      "vpcConfigured": true,
+      "vpcData": {
+        "consistentStatus": true,
+        "intendedPeerName": "S1_AG2",
+        "keepAliveStatus": "Peer is alive",
+        "peerLinkStatus": "Peer is OK",
+        "peerName": "S1_AG2",
+        "peerSwitchId": "9P65XQJT21B",
+        "vpcDomain": 1,
+        "vpcRole": "primary"
+      }
+    },
+    {
+      "additionalData": {
+        "configSyncStatus": "inSync",
+        "discoveredSystemMode": "normal",
+        "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
+        "domainName": "",
+        "hypershieldConnectivityStatus": "notApplicable",
+        "hypershieldTenant": "",
+        "intendedSystemMode": "normal",
+        "meta": {
+          "switchDbId": 61270,
+          "switchUuid": "DCNM-UUID-61300"
+        },
+        "platformType": "nx-os",
+        "remoteCredentialStore": "local",
+        "scalableUnit": "",
+        "smartSwitch": false,
+        "sourceInterfaceName": "mgmt0",
+        "sourceVrfName": "management",
+        "systemMode": "normal",
+        "usage": "others",
+        "username": "admin",
+        "vendor": "Cisco"
+      },
+      "advisoryLevel": "none",
+      "alertSuspend": "disabled",
+      "anomalyLevel": "minor",
+      "fabricManagementIp": "192.168.12.192",
+      "fabricName": "LAN1",
+      "fabricType": "classicLanEnhanced",
+      "hostname": "S1_AG2",
+      "model": "N9K-C9300v",
+      "serialNumber": "9P65XQJT21B",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
+      "softwareVersion": "10.6(2)",
+      "switchId": "9P65XQJT21B",
+      "switchRole": "aggregation",
+      "systemUpTime": "00:12:31",
+      "vpcConfigured": true,
+      "vpcData": {
+        "consistentStatus": true,
+        "intendedPeerName": "S1_AG1",
+        "keepAliveStatus": "Peer is alive",
+        "peerLinkStatus": "Peer is OK",
+        "peerName": "S1_AG1",
+        "peerSwitchId": "94S6U44CBNR",
+        "vpcDomain": 1,
+        "vpcRole": "secondary"
+      }
+    }
+  ]
+}

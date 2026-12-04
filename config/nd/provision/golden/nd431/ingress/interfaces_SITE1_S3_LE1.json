@@ -1232,12 +1232,27 @@
           "policy": {
             "adminState": true,
             "allowedVlans": "none",
+            "bpduFilter": "default",
             "bpduGuard": "default",
+            "cdp": true,
+            "duplexMode": "auto",
+            "errorDetectionAcl": true,
+            "fec": "auto",
+            "linkType": "auto",
+            "monitor": false,
             "mtu": "jumbo",
+            "negotiateAuto": true,
             "netflow": false,
+            "orphanPort": false,
+            "pfc": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "speed": "auto"
+            "ptp": "false",
+            "qos": false,
+            "speed": "auto",
+            "stormControl": false,
+            "stormControlAction": "default",
+            "vlanMapping": false
           }
         }
       },

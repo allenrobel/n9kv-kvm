@@ -67,7 +67,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": "false",
             "speed": "auto"
           }
         }

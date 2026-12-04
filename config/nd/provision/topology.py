@@ -76,6 +76,9 @@ class Fabric:
     generated_links: list[GeneratedLink] = field(default_factory=list)
     interfaces: list[InterfaceIntent] = field(default_factory=list)
     defaults: dict[str, dict] = field(default_factory=dict)
+    # A free port must still be as ND imported it: its policy holds no key beyond those of the role default. ND expands a port's policy
+    # (8 keys to about 30) on the first write and no API call shrinks it again, so only a re-import of the switch repairs it.
+    pristine_ports: bool = False
 
 
 @dataclass(frozen=True)
@@ -219,6 +222,10 @@ def _validate(topo: Topology) -> None:
         for intent in fabric.interfaces:
             if intent.switch not in names:
                 raise ValueError(f"fabric {fabric.name}: interface intent references unknown switch {intent.switch}")
+        if fabric.pristine_ports:
+            for role in dict.fromkeys(s.role for s in fabric.switches):
+                if role not in fabric.defaults:
+                    raise ValueError(f"fabric {fabric.name}: pristine_ports needs defaults for role {role} (the keys of an untouched port)")
     for link in topo.isn.links:
         for host in (link.src, link.dst):
             if host not in names:
@@ -318,6 +325,7 @@ def load(path: Path, replication_mode: str | None = None) -> Topology:
             generated_links=[GeneratedLink(**item) for item in f.get("generated_links", []) or []],
             interfaces=[InterfaceIntent(**item) for item in f.get("interfaces", []) or []],
             defaults=f.get("defaults", {}) or {},
+            pristine_ports=bool(f.get("pristine_ports", False)),
         )
         for f in raw.get("fabrics", [])
     ]

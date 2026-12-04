@@ -124,6 +124,20 @@ fabrics:
       spine: {policyType: iosXeRoutedHost, adminState: 'true', mtu: '1500'}
     generated_links:
       - {src: C3_SP1, src_if: GigabitEthernet1/0/1, dst: C3_LE1, dst_if: GigabitEthernet1/0/8, policy: iosXeNumbered, owner: CAMPUS1}
+  - name: LAN1
+    type: classicLanEnhanced    # Classic LAN (Enhanced): the only fabric type with the aggregation role
+    asn: "65004"
+    # Aggregation is the one role whose free-port default is a trunk host with portTypeEdgeTrunk false, which is what the cisco.nd
+    # ethernet modules are tested against here. `defaults` lists every key of a port ND has imported and nothing has written since;
+    # with pristine_ports a free port that holds more keys is drift that only `golden.py restore --reimport LAN1` repairs.
+    pristine_ports: true
+    switches:
+      # One VPC pair and nothing below it: ND refuses to Recalculate a lone aggregation switch ("vPC mandated at Aggregation layer").
+      # Peer-link on Ethernet1/1 <-> Ethernet1/1 (BR_S3_AG1_AG2_1); every other port is free. Not a member of MSD.
+      - {hostname: S3_AG1, ip: 192.168.14.191, role: aggregation}
+      - {hostname: S3_AG2, ip: 192.168.14.192, role: aggregation}
+    defaults:
+      aggregation: {policyType: trunkHost, adminState: 'true', allowedVlans: none, bpduGuard: default, mtu: jumbo, netflow: 'false', portTypeEdgeTrunk: 'false', speed: auto}
 fabric_groups:
   - name: MSD
     settings:
@@ -152,6 +166,7 @@ vpc_pairs:
   # generates the peer-link port-channel500 over the discovered Ethernet1/2 <-> Ethernet1/2 leaf link.
   - {fabric: SITE1, switch: S3_LE1, peer: S3_LE2}
   - {fabric: SITE1, switch: S3_LE3, peer: S3_LE4}
+  - {fabric: LAN1, switch: S3_AG1, peer: S3_AG2}
 
 tor_pairs:
   # ND ToR pairing (accessAssociationActions/associate): the ToR's Ethernet1/1-1/2 uplinks become a port-channel on

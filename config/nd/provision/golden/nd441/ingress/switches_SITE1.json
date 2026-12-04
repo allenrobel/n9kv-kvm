@@ -45,7 +45,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "92IAYR41NF3",
       "switchRole": "borderGateway",
-      "systemUpTime": "00:57:15",
+      "systemUpTime": "22:34:35",
       "vpcConfigured": false
     },
     {
@@ -87,7 +87,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9UDEG98YLEY",
       "switchRole": "leaf",
-      "systemUpTime": "00:57:14",
+      "systemUpTime": "22:34:32",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -139,7 +139,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9C68L63CT9E",
       "switchRole": "leaf",
-      "systemUpTime": "00:57:15",
+      "systemUpTime": "22:34:34",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -191,7 +191,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "92615XPSM8T",
       "switchRole": "leaf",
-      "systemUpTime": "00:57:24",
+      "systemUpTime": "22:34:42",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -243,7 +243,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "967H2HM3169",
       "switchRole": "leaf",
-      "systemUpTime": "00:57:14",
+      "systemUpTime": "22:34:33",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -295,7 +295,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9N3T3ATJWN8",
       "switchRole": "spine",
-      "systemUpTime": "00:57:19",
+      "systemUpTime": "22:34:39",
       "vpcConfigured": false
     },
     {
@@ -337,7 +337,7 @@
       "softwareVersion": "10.6(2)",
       "switchId": "9WO9329PPCP",
       "switchRole": "tor",
-      "systemUpTime": "00:57:15",
+      "systemUpTime": "22:34:34",
       "vpcConfigured": false
     }
   ]

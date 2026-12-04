@@ -229,6 +229,7 @@ names/ASNs/pools):
   - ISN (External Connectivity) - WAN router (WAN1)
   - CAMPUS1 (Campus VXLAN EVPN) - Catalyst 9000v leaf (C1_LE1) + spine (C1_SP1), one leaf-spine link; exists for the cisco.nd IOS-XE interface
     tests and the fabric-link ownership guard
+  - LAN1 (Classic LAN) - aggregation vPC pair (S1_AG1, S1_AG2), peer-link on Ethernet1/1; its free ports stay as ND imported them
 - **ND 4.3.1** (10.10.20.20, data on `BR_ND_DATA_14`) - exact mirror of ND 4.4.1: same fabric names, ASNs and pools,
   only hostnames and the third octet of the mgmt IPs (12 -> 14) differ
   - MSD (Multi Site Domain) - contains SITE1, SITE2 and ISN
@@ -236,6 +237,7 @@ names/ASNs/pools):
   - SITE2 (VxLAN) - Border Gateway (S4_BG1), Spine (S4_SP1), Leaf (S4_LE1), Host (S4_H1)
   - ISN (External Connectivity) - WAN router (WAN2)
   - CAMPUS1 (Campus VXLAN EVPN) - Catalyst 9000v leaf (C3_LE1) + spine (C3_SP1), one leaf-spine link; mirror of C1_LE1/C1_SP1
+  - LAN1 (Classic LAN) - aggregation vPC pair (S3_AG1, S3_AG2); mirror of S1_AG1/S1_AG2
 
 ```mermaid
 graph TD

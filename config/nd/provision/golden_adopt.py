@@ -243,6 +243,7 @@ def _generated_scan(topo: Topology, live: dict[str, LiveFabric]) -> tuple[list[A
 ROLE_DEFAULT_POLICY = {
     "vxlanIbgp": {"spine": "routedHost", "borderGateway": "routedHost", "borderSpine": "routedHost", "leaf": "trunkHost", "tor": "trunkHost"},
     "vxlanCampus": {"spine": "iosXeRoutedHost", "leaf": "iosXeTrunkHost"},
+    "classicLanEnhanced": {"aggregation": "trunkHost"},
 }
 
 

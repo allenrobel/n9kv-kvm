@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Idempotent, phased provisioning of one lab testbed into one Nexus Dashboard.
 
-    provision.py --topology topology_nd431.yaml [--nd-ip 10.10.20.20] [--phase all] [--dry-run]
+    provision.py --topology topology_nd431.yaml [--nd-ip 10.10.20.20] [--phase all] [--fabric NAME ...] [--dry-run]
 
 Phases (each safe to re-run; --phase all runs them in order):
-  fabrics   create SITE1/SITE2/ISN/CAMPUS1 if absent, then merge `settings` into each fabric object (GET/update/PUT)
+  fabrics   create SITE1/SITE2/ISN/CAMPUS1/LAN1 if absent, then merge `settings` into each fabric object (GET/update/PUT)
   msd       create the MSD fabric group if absent, add members one at a time (ND rejects batches)
   switches  shallowDiscovery per fabric (serial/model), add the manageable ones, wait until they list, set roles, recalculate + deploy
   vpc       pair the vPC leaf pairs (ND's default template generates the peer-link port-channel), then recalculate + deploy
@@ -226,11 +226,13 @@ def loopback_interface(serial: str, loopback: dict) -> dict:
 
 
 class Provisioner:
-    def __init__(self, client: NDClient, topo: Topology, dry_run: bool = False, settle_seconds: int = 30) -> None:
+    def __init__(self, client: NDClient, topo: Topology, dry_run: bool = False, settle_seconds: int = 30, only: set[str] | None = None) -> None:
+        """`only` limits the switches and vpc phases to the named fabrics (golden.py restore --reimport rebuilds one fabric's switches)."""
         self.client = client
         self.topo = topo
         self.dry_run = dry_run
         self.settle_seconds = settle_seconds
+        self.only = only
         self.import_timeout: float = 1800  # how long phase_switches waits for ND to finish importing added switches
 
     # -- helpers -------------------------------------------------------------------------------------------
@@ -302,6 +304,9 @@ class Provisioner:
         if body.get("switches", []) if isinstance(body, dict) else body:
             print(f"refused: {fabric.name} is {live_mode(current)} and has switches; changing it to {wanted} needs golden.py convert, not provision.py")
             raise SystemExit(2)
+
+    def _fabrics(self) -> list[Fabric]:
+        return [f for f in self.topo.fabrics if self.only is None or f.name in self.only]
 
     # -- phase: fabrics ------------------------------------------------------------------------------------
     def phase_fabrics(self) -> None:
@@ -405,8 +410,8 @@ class Provisioner:
                     break
         return failures
 
-    # configSave answers HTTP 500 with one of these while ND 4.4 is still importing a switch of the fabric.
-    IMPORT_IN_PROGRESS = ("Switch import is not yet completed", "are either reloading or not reachable")
+    # configSave answers HTTP 500 with one of these while ND is still importing a switch of the fabric (the last one is ND 4.3.1's wording).
+    IMPORT_IN_PROGRESS = ("Switch import is not yet completed", "are either reloading or not reachable", "Switch(es) are reloading")
 
     def _config_save_after_import(self, fabric_name: str) -> None:
         """configSave, retried every 30 s for up to `import_timeout` while ND reports an import in progress. The switch
@@ -485,8 +490,23 @@ class Provisioner:
                 self._log(f"discovery: {switch.hostname} ({switch.ip}) missing from the shallowDiscovery response -- not added")
         return found
 
+    # configSave answers HTTP 500 with this for a Classic LAN fabric whose aggregation switches are not a vPC pair yet.
+    VPC_MANDATED = "vPC mandated at Aggregation layer"
+
+    def _deploy_after_add(self, fabric: Fabric) -> None:
+        """Recalculate and deploy a fabric whose switches were just added. ND refuses to Recalculate a Classic LAN fabric until its
+        aggregation switches are paired, so for a fabric with a pair under `vpc_pairs` that refusal defers the deploy to the vpc phase.
+        The refusal comes only once the import is over (configSave answers "import is not yet completed" until then), so the pairing
+        that follows finds the switches reachable."""
+        try:
+            self.config_deploy(fabric.name, wait_for_import=True)
+        except RuntimeError as exc:
+            if self.VPC_MANDATED not in str(exc) or not any(pair.fabric == fabric.name for pair in self.topo.vpc_pairs):
+                raise
+            self._log(f"{fabric.name}: ND will not Recalculate before its aggregation switches are paired; the vpc phase pairs and deploys it")
+
     def phase_switches(self) -> None:
-        for fabric in self.topo.fabrics:
+        for fabric in self._fabrics():
             present = self.fabric_switches(fabric.name)
             missing = [s for s in fabric.switches if s.hostname not in present]
             if missing:
@@ -495,7 +515,9 @@ class Provisioner:
                 discovered = self.discover(to_discover, password)
                 to_add = [s for s in missing if s.ip in discovered]
                 if to_add:
-                    self._post(f"/fabrics/{fabric.name}/switches", switch_add_payload(Fabric(fabric.name, fabric.type, fabric.asn, {}, to_add), discovered, password))
+                    # ND 4.3.1 answers the add only when it has logged in to every switch: over 60 s for two aggregation switches (2026-12-04)
+                    body = switch_add_payload(Fabric(fabric.name, fabric.type, fabric.asn, {}, to_add), discovered, password)
+                    self._post(f"/fabrics/{fabric.name}/switches", body, timeout=FABRIC_ACTION_TIMEOUT)
                     if not self.dry_run:
                         self.wait_for_switches(fabric.name, [s.hostname for s in to_add])
                         present = self.fabric_switches(fabric.name)
@@ -510,25 +532,32 @@ class Provisioner:
                 for s in fabric.switches:
                     if s.platform == "ios-xe" and s.hostname in present:
                         self._ensure_mgmt_cdp_off(fabric.name, present[s.hostname]["serialNumber"], s.ip)
-            self.config_deploy(fabric.name, wait_for_import=True)
+            self._deploy_after_add(fabric)
 
     # -- phase: vpc ------------------------------------------------------------------------------------------
+    def vpc_paired(self, fabric_name: str, *serials: str) -> bool:
+        """True when ND holds a vPC pair for one of these switches. `/vpcPairs` cannot tell: it also lists a pair ND only discovered from
+        the running config of switches imported with their config kept (type `discoveredPairs` either way), while the per-switch
+        read answers 404 for those (ND 4.3.1, 2026-12-04)."""
+        return any(self._read_one(f"/fabrics/{fabric_name}/switches/{serial}/vpcPair").get("peerSwitchId") for serial in serials)
+
     def phase_vpc(self) -> None:
-        """Create the vPC pairs of the topology (skipping pairs ND already lists, in either switch order), then
+        """Create the vPC pairs of the topology (skipping pairs ND already holds, in either switch order), then
         recalculate + deploy every fabric that gained a pair so ND generates the vpc domain and peer-link config."""
         touched: list[str] = []
-        for fabric_name in sorted({pair.fabric for pair in self.topo.vpc_pairs}):
+        for fabric_name in sorted({pair.fabric for pair in self.topo.vpc_pairs if self.only is None or pair.fabric in self.only}):
             existing = {frozenset((p.get("switchId"), p.get("peerSwitchId"))) for p in self._read(f"/fabrics/{fabric_name}/vpcPairs", "vpcPairs")}
             for pair in [p for p in self.topo.vpc_pairs if p.fabric == fabric_name]:
                 serial, peer_serial = self.serial(pair.switch), self.serial(pair.peer)
-                if frozenset((serial, peer_serial)) in existing:
+                if frozenset((serial, peer_serial)) in existing and self.vpc_paired(fabric_name, serial, peer_serial):
                     self._log(f"{fabric_name}: {pair.switch} <-> {pair.peer} already paired")
                     continue
                 self._put(f"/fabrics/{fabric_name}/switches/{serial}/vpcPair", vpc_pair_payload(serial, peer_serial))
                 if fabric_name not in touched:
                     touched.append(fabric_name)
         for fabric_name in touched:
-            self.config_deploy(fabric_name)
+            # A Classic LAN fabric gets here straight from the add, and its switches may still be reloading from the import.
+            self.config_deploy(fabric_name, wait_for_import=True)
 
     # -- phase: tor ------------------------------------------------------------------------------------------
     TOR_RESOURCE_PLACEHOLDER = "<nd-recommended>"
@@ -768,15 +797,19 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--phase", default="all", choices=PHASES + ["all"])
     parser.add_argument("--dry-run", action="store_true", help="print every write instead of sending it")
     parser.add_argument("--replication-mode", choices=REPLICATION_MODES, help="replication mode for a topology that declares replication_modes")
+    parser.add_argument("--fabric", action="append", metavar="NAME", help="limit the switches and vpc phases to this fabric; repeatable")
     args = parser.parse_args(argv)
     try:
         topo = load(args.topology, args.replication_mode)
+        unknown = sorted(set(args.fabric or []) - {f.name for f in topo.fabrics})
+        if unknown:
+            raise ValueError(f"--fabric {', '.join(unknown)}: not in {args.topology.name}")
     except ValueError as exc:
         print(f"error: {exc}")
         raise SystemExit(2) from exc
     client = NDClient(NDCredentials.from_env(args.nd_ip))
     client.login()
-    Provisioner(client, topo, dry_run=args.dry_run).run(PHASES if args.phase == "all" else [args.phase])
+    Provisioner(client, topo, dry_run=args.dry_run, only=set(args.fabric) if args.fabric else None).run(PHASES if args.phase == "all" else [args.phase])
     return 0
 
 

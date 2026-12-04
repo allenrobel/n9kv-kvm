@@ -13,6 +13,10 @@ filename and the `name:` field; role indices are renumbered per-site starting at
 `BR_ND_DATA_14`). `site3.sh`/`site4.sh` launch them the same way `site1.sh`/`site2.sh` launch their SITE1/SITE2
 counterparts.
 
+`S1_AG1`/`S1_AG2` and `S3_AG1`/`S3_AG2` are the `LAN1` Classic LAN aggregation vPC pairs (sid role digit `8`, mgmt `.191`/`.192`, one
+peer-link bridge `BR_S<site>_AG1_AG2_1`). `lan_s1.sh`/`lan_s3.sh` launch them. A new switch needs its day-0 ISO before the first launch:
+`uv run python startup_config.py S1_AG1.yaml` (with the environment sourced for `$NXOS_PASSWORD`).
+
 ## Override capability
 
 Switch-specific settings override global defaults

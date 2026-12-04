@@ -1,0 +1,36 @@
+{
+  "attachments": [
+    {
+      "attach": false,
+      "errorMessage": null,
+      "instanceValues": {},
+      "peerSwitchId": "94S6U44CBNR",
+      "showVlan": false,
+      "status": "notApplicable",
+      "switchFabricName": "LAN1",
+      "switchId": "9P65XQJT21B",
+      "switchName": "S1_AG2",
+      "switchRole": "aggregation",
+      "vrfName": "default"
+    },
+    {
+      "attach": false,
+      "errorMessage": null,
+      "instanceValues": {},
+      "peerSwitchId": "9P65XQJT21B",
+      "showVlan": false,
+      "status": "notApplicable",
+      "switchFabricName": "LAN1",
+      "switchId": "94S6U44CBNR",
+      "switchName": "S1_AG1",
+      "switchRole": "aggregation",
+      "vrfName": "default"
+    }
+  ],
+  "meta": {
+    "counts": {
+      "remaining": 0,
+      "total": 2
+    }
+  }
+}

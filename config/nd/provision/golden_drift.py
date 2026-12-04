@@ -551,6 +551,25 @@ def _extra_interface_drift(fabric: Fabric, live: LiveFabric, hostname: str, intf
     return Drift(INTERFACES, fabric.name, "extra", f"{hostname} {name}", _if_text(golden) if golden else "none", _if_text(_if_values(intf)), None, delete, adopt)
 
 
+WRITTEN = "written"  # first word of the live text of a pristine-port drift
+
+
+def _written_port_drift(fabric: Fabric, hostname: str, intf: dict, default: dict) -> Drift | None:
+    """In a `pristine_ports` fabric, a free port whose policy holds a key the role default does not: something has written the port since
+    ND imported the switch. No call shrinks the policy again, so there is no fix here; `golden.py restore --reimport` re-imports the switch."""
+    untouched = {"policyType", *default}
+    policy = _if_policy(intf)
+    if not set(policy) - untouched:
+        return None
+    golden, live = f"untouched ({len(untouched)} policy keys)", f"{WRITTEN} ({len(policy)} policy keys)"
+    return Drift(INTERFACES, fabric.name, "different", f"{hostname} {intf['interfaceName']}", golden, live, None, None, None)
+
+
+def written_fabrics(drifts: list[Drift]) -> list[str]:
+    """Fabrics with a pristine-port drift, in report order."""
+    return list(dict.fromkeys(d.fabric for d in drifts if d.cls == INTERFACES and d.fix is None and d.live.startswith(WRITTEN)))
+
+
 def _overlay_vlans(topo: Topology) -> set[int]:
     vlans = {1}
     for item in [*topo.overlay.vrfs, *topo.overlay.networks]:
@@ -578,7 +597,8 @@ def drift_interfaces(topo: Topology, fabric: Fabric, live: dict[str, LiveFabric]
     as the role default says (extra, delete = reset_interface) and logical interfaces golden does not list (extra, delete = delete_interface).
 
     Free ports come from `free_ports`, so a link endpoint or a member of a live port-channel is never an extra. A role without an entry in
-    `fabric.defaults` has its free ports left unchecked. Core routers and externalConnectivity fabrics are skipped. Only the golden-defined
+    `fabric.defaults` has its free ports left unchecked. In a `pristine_ports` fabric a free port that matches the default but has been
+    written is `different` without a fix (`_written_port_drift`). Core routers and externalConnectivity fabrics are skipped. Only the golden-defined
     keys and the description are compared (`COMPARED_INPUTS`, values as strings)."""
     if fabric.type == "externalConnectivity" or fabric.name not in live:
         return []
@@ -605,6 +625,10 @@ def drift_interfaces(topo: Topology, fabric: Fabric, live: dict[str, LiveFabric]
                     continue
                 if _if_differs(golden, _if_values(intf)):
                     drifts.append(_extra_interface_drift(fabric, fab_live, switch.hostname, intf, default))
+                elif fabric.pristine_ports:
+                    written = _written_port_drift(fabric, switch.hostname, intf, default)
+                    if written:
+                        drifts.append(written)
         for intf in fab_live.interfaces.get(switch.hostname, []):
             if intf.get("interfaceType") not in LOGICAL_TYPES or (switch.hostname, intf["interfaceName"].lower()) in listed or pending_delete(intf):
                 continue

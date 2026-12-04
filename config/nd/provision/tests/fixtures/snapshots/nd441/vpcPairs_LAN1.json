@@ -1,0 +1,21 @@
+{
+  "meta": {
+    "counts": {
+      "remaining": 0,
+      "total": 1
+    }
+  },
+  "vpcPairs": [
+    {
+      "description": "",
+      "domainId": 1,
+      "peerSwitchId": "9P65XQJT21B",
+      "peerSwitchName": "S1_AG2",
+      "peerSwitchVpcRole": "secondary",
+      "switchId": "94S6U44CBNR",
+      "switchName": "S1_AG1",
+      "switchVpcRole": "primary",
+      "type": "discoveredPairs"
+    }
+  ]
+}

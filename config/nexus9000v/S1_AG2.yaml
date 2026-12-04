@@ -1,0 +1,13 @@
+---
+# LAN1 (Classic LAN fabric on the ND 4.4.1 controller)
+# S1_AG2.yaml - Aggregation Switch 2 in LAN1 (VPC pair member with S1_AG1; no access layer below it)
+name: S1_AG2
+role: Aggregation Switch
+sid: 1802
+mgmt_bridge: BR_ND_DATA_12
+mgmt_ip: 192.168.12.192/24
+mgmt_gw: 192.168.12.1
+neighbors:
+  - S1_AG1
+isl_bridges:
+  - BR_S1_AG1_AG2_1

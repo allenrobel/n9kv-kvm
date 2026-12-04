@@ -16,10 +16,16 @@ MODE_NAMES = ("multicast", "ingress")
 def test_shipped_topologies_load_and_mirror(mode):
     t421 = load(HERE / "topology_nd441.yaml", replication_mode=mode)
     t431 = load(HERE / "topology_nd431.yaml", replication_mode=mode)
-    assert [f.name for f in t421.fabrics] == [f.name for f in t431.fabrics] == ["SITE1", "SITE2", "ISN", "CAMPUS1"]
+    assert [f.name for f in t421.fabrics] == [f.name for f in t431.fabrics] == ["SITE1", "SITE2", "ISN", "CAMPUS1", "LAN1"]
     assert t421.fabric_groups[0].members == t431.fabric_groups[0].members == ["SITE1", "SITE2", "ISN"]
     assert t421.switch_fabric("S1_BG1") == "SITE1" and t431.switch_fabric("S3_BG1") == "SITE1"
     assert t421.switch_fabric("C1_LE1") == "CAMPUS1" and t431.switch_fabric("C3_LE1") == "CAMPUS1"
+    lan421, lan431 = t421.fabrics[4], t431.fabrics[4]
+    assert lan421.type == lan431.type == "classicLanEnhanced" and lan421.asn == lan431.asn == "65004"
+    assert lan421.pristine_ports and lan431.pristine_ports and lan421.defaults == lan431.defaults
+    assert [(s.hostname, s.ip, s.role) for s in lan421.switches] == [("S1_AG1", "192.168.12.191", "aggregation"), ("S1_AG2", "192.168.12.192", "aggregation")]
+    assert [(s.hostname, s.ip, s.role) for s in lan431.switches] == [("S3_AG1", "192.168.14.191", "aggregation"), ("S3_AG2", "192.168.14.192", "aggregation")]
+    assert not any("LAN1" in group.members for group in (*t421.fabric_groups, *t431.fabric_groups))
     campus421, campus431 = t421.fabrics[3], t431.fabrics[3]
     assert campus421.type == campus431.type == "vxlanCampus" and campus421.asn == campus431.asn == "65003"
     assert campus421.settings == campus431.settings
@@ -66,11 +72,11 @@ def test_switch_hostname_declared_in_two_fabrics_is_rejected(tmp_path):
         load(bad)
 
 
-def test_shipped_topologies_declare_the_two_site1_vpc_pairs():
+def test_shipped_topologies_declare_the_site1_and_lan1_vpc_pairs():
     t421 = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     t431 = load(HERE / "topology_nd431.yaml", replication_mode="multicast")
-    assert [(p.fabric, p.switch, p.peer) for p in t421.vpc_pairs] == [("SITE1", "S1_LE1", "S1_LE2"), ("SITE1", "S1_LE3", "S1_LE4")]
-    assert [(p.fabric, p.switch, p.peer) for p in t431.vpc_pairs] == [("SITE1", "S3_LE1", "S3_LE2"), ("SITE1", "S3_LE3", "S3_LE4")]
+    assert [(p.fabric, p.switch, p.peer) for p in t421.vpc_pairs] == [("SITE1", "S1_LE1", "S1_LE2"), ("SITE1", "S1_LE3", "S1_LE4"), ("LAN1", "S1_AG1", "S1_AG2")]
+    assert [(p.fabric, p.switch, p.peer) for p in t431.vpc_pairs] == [("SITE1", "S3_LE1", "S3_LE2"), ("SITE1", "S3_LE3", "S3_LE4"), ("LAN1", "S3_AG1", "S3_AG2")]
 
 
 def test_vpc_pair_must_reference_switches_of_its_own_fabric(tmp_path):
@@ -340,3 +346,24 @@ def test_mode_section_validation(tmp_path, modes, message):
 def test_declared_mode_fabrics_reads_names_only(tmp_path):
     assert declared_mode_fabrics(_file(tmp_path, MODES)) == ["SITE1"]
     assert declared_mode_fabrics(_file(tmp_path, "")) == []
+
+
+def test_pristine_ports_needs_a_default_for_every_role_of_the_fabric(tmp_path):
+    body = """
+fabrics:
+  - name: LAN1
+    type: classicLanEnhanced
+    asn: "65004"
+    pristine_ports: true
+    switches:
+      - {hostname: AG1, ip: 192.0.2.1, role: aggregation}
+      - {hostname: AC1, ip: 192.0.2.2, role: access}
+    defaults:
+      aggregation: {policyType: trunkHost, mtu: jumbo}
+"""
+    path = tmp_path / "t.yaml"
+    path.write_text(body, encoding="utf-8")
+    with pytest.raises(ValueError, match="LAN1: pristine_ports needs defaults for role access"):
+        load(path)
+    path.write_text(body + "      access: {policyType: trunkHost, mtu: jumbo}\n", encoding="utf-8")
+    assert load(path).fabrics[0].pristine_ports is True

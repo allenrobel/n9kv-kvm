@@ -23,8 +23,9 @@ from golden_drift import (
     format_report,
     interface_body,
     numbered_link_body,
+    written_fabrics,
 )
-from golden_live import read_live_from_snapshot
+from golden_live import LiveFabric, read_live_from_snapshot
 from provision import vpc_pair_payload
 from replication import MULTICAST_ONLY_KEYS
 from topology import FabricLink, GeneratedLink, InterfaceIntent, Topology, load
@@ -1119,3 +1120,57 @@ def test_attachment_fix_leaves_out_a_vpc_peer_golden_does_not_attach(full421):
     live["SITE1"].vrf_attachments[:] = [r for r in live["SITE1"].vrf_attachments if r["switchName"] not in ("S1_LE1", "S1_LE2")]
     fixes = [d.fix for d in drift_overlay(replace(topo, overlay=overlay), live) if d.cls == "attachments" and d.kind == "missing"]
     assert [[i["switchId"] for i in f.body["attachments"]] for f in fixes] == [[live["SITE1"].switches["S1_LE2"]["serialNumber"]]]
+
+
+# -- pristine ports (LAN1): a written port is drift that no PUT repairs -------------------------------------------------------
+
+UNTOUCHED = {"policyType": "trunkHost", "adminState": True, "allowedVlans": "none", "bpduGuard": "default", "mtu": "jumbo", "netflow": False}
+UNTOUCHED.update({"portTypeEdgeTrunk": False, "speed": "auto"})
+EXPANDED = {**UNTOUCHED, "cdp": True, "nativeVlan": 1, "orphanPort": False, "pfc": False, "qos": False, "stormControl": False, "vlanMapping": False}
+
+
+def _port(name: str, policy: dict, channel: int = -1) -> dict:
+    config = {"mode": "trunk", "networkOS": {"networkOSType": "nx-os", "policy": dict(policy)}}
+    return {"interfaceName": name, "interfaceType": "ethernet", "switchId": "SN-AG1", "configData": config, "operData": {"portChannelId": channel}}
+
+
+def _lan1(policies: dict[str, dict]):
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="ingress")
+    lan = _fabric(topo, "LAN1")
+    live = {"LAN1": LiveFabric("LAN1", "fabric", switches={"S1_AG1": {"serialNumber": "SN-AG1"}}, interfaces={"S1_AG1": [_port(n, p) for n, p in policies.items()]})}
+    return topo, lan, live
+
+
+def test_an_untouched_aggregation_port_is_not_drift():
+    topo, lan, live = _lan1({"Ethernet1/2": UNTOUCHED, "Ethernet1/3": UNTOUCHED})
+    assert drift_interfaces(topo, lan, live, []) == []
+
+
+def test_a_written_port_with_the_default_values_is_different_without_a_fix():
+    topo, lan, live = _lan1({"Ethernet1/2": UNTOUCHED, "Ethernet1/20": EXPANDED})
+    drifts = drift_interfaces(topo, lan, live, [])
+    assert [(d.kind, d.subject, d.golden, d.live) for d in drifts] == [("different", "S1_AG1 Ethernet1/20", "untouched (8 policy keys)", "written (15 policy keys)")]
+    assert drifts[0].fix is None and drifts[0].delete is None and drifts[0].adopt is None
+    assert written_fabrics(drifts) == ["LAN1"]
+    assert "LAN1 interfaces DIFFERENT policy  S1_AG1 Ethernet1/20   golden=untouched (8 policy keys)  live=written (15 policy keys)" == format_report(drifts)
+
+
+def test_a_port_whose_values_differ_is_still_an_extra_that_restore_resets_with_every_default_key():
+    topo, lan, live = _lan1({"Ethernet1/20": {**EXPANDED, "policyType": "accessHost", "accessVlan": 10}})
+    drifts = drift_interfaces(topo, lan, live, [])
+    assert [(d.kind, d.subject) for d in drifts] == [("extra", "S1_AG1 Ethernet1/20")]
+    assert drifts[0].delete.action == "reset_interface"
+    assert drifts[0].delete.body["configData"]["networkOS"]["policy"] == UNTOUCHED  # 'false' in the yaml goes out as ND's boolean
+    assert written_fabrics(drifts) == []  # the reset comes first; the port reads written on the next run
+
+
+def test_written_ports_are_only_checked_where_the_fabric_asks_for_it():
+    topo, lan, live = _lan1({"Ethernet1/20": EXPANDED})
+    assert drift_interfaces(topo, replace(lan, pristine_ports=False), live, []) == []
+
+
+def test_a_listed_port_and_a_link_endpoint_are_never_reported_as_written():
+    topo, lan, live = _lan1({"Ethernet1/1": EXPANDED, "Ethernet1/20": EXPANDED})
+    listed = replace(lan, interfaces=[InterfaceIntent("S1_AG1", "Ethernet1/20", "trunkHost")])
+    peer_link = [{"srcSwitchName": "S1_AG1", "srcInterfaceName": "Ethernet1/1", "dstSwitchName": "S1_AG2", "dstInterfaceName": "Ethernet1/1"}]
+    assert drift_interfaces(topo, listed, live, peer_link) == []

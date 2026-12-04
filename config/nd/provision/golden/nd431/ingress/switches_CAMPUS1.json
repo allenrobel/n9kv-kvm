@@ -43,7 +43,7 @@
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV3701",
       "switchRole": "leaf",
-      "systemUpTime": "02:15:31",
+      "systemUpTime": "3 days, 03:06:03",
       "vpcConfigured": false
     },
     {
@@ -83,7 +83,7 @@
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV3702",
       "switchRole": "spine",
-      "systemUpTime": "02:14:31",
+      "systemUpTime": "3 days, 03:05:03",
       "vpcConfigured": false
     }
   ]

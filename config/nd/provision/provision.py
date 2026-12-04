@@ -515,7 +515,9 @@ class Provisioner:
                 discovered = self.discover(to_discover, password)
                 to_add = [s for s in missing if s.ip in discovered]
                 if to_add:
-                    self._post(f"/fabrics/{fabric.name}/switches", switch_add_payload(Fabric(fabric.name, fabric.type, fabric.asn, {}, to_add), discovered, password))
+                    # ND 4.3.1 answers the add only when it has logged in to every switch: over 60 s for two aggregation switches (2026-12-04)
+                    body = switch_add_payload(Fabric(fabric.name, fabric.type, fabric.asn, {}, to_add), discovered, password)
+                    self._post(f"/fabrics/{fabric.name}/switches", body, timeout=FABRIC_ACTION_TIMEOUT)
                     if not self.dry_run:
                         self.wait_for_switches(fabric.name, [s.hostname for s in to_add])
                         present = self.fabric_switches(fabric.name)
@@ -548,7 +550,8 @@ class Provisioner:
                 if fabric_name not in touched:
                     touched.append(fabric_name)
         for fabric_name in touched:
-            self.config_deploy(fabric_name)
+            # A Classic LAN fabric gets here straight from the add, and its switches may still be reloading from the import.
+            self.config_deploy(fabric_name, wait_for_import=True)
 
     # -- phase: tor ------------------------------------------------------------------------------------------
     TOR_RESOURCE_PLACEHOLDER = "<nd-recommended>"

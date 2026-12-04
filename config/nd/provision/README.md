@@ -51,7 +51,12 @@ ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from this testbed'
 - ND allocates the intra-fabric link /30s in its own order, which differs from the pinned ones, and `golden.py restore` cannot move a link onto
   a /30 another link holds (`IP/Subnet allocation failed: ... is allocated to ...`). Moving every such link to a spare /30 first and then to
   its pinned address works, because ND releases the old /30 on the `PUT`; that was done by hand for seven links (SITE1 five, SITE2 two), after
-  which `restore` applied the rest and `drift` exited 0. `restore` does not do the two-pass move itself yet.
+  which `restore` applied the rest and `drift` exited 0. `restore` now does this itself: on that refusal it parks the fabric's numbered links
+  still to be sent on spare /30s (top of the same /24, not used by any baseline link) and then pins them. Unit-tested only so far; the next
+  4.4 build is its first lab run.
+- 4.4 development builds cannot be upgraded in place. Each is a new qcow2 installed from scratch, so the testbed is rebuilt per build:
+  `uv run config/nd/rebuild_nd44.py <build>` (see its docstring) retires the previous build, installs and bootstraps the new one, waits for
+  its services, runs every phase here, then `golden.py restore` and `drift`. `--from <step>` resumes after a failure.
 
 ## Golden baseline (drift, restore, adopt)
 
@@ -109,7 +114,8 @@ Rules:
   delete the port. A logical interface (port-channel, vPC, SVI, subinterface) that ND did not generate is a real DELETE.
 - Link /30s are pinned in the yaml. Pin them the way ND already allocated them (`adopt` does): ND refuses a `PUT` that swaps the two ends'
   addresses on an existing numbered link (`IP/Subnet allocation failed: ... is allocated to ...`), so the only way to re-address a link
-  is to re-provision it. The two topology files therefore differ in one SITE2 /30 besides hostnames and IPs.
+  was to re-provision it. The two topology files therefore differ in one SITE2 /30 besides hostnames and IPs. (Since 2026-12-04 `restore` answers
+  that refusal by parking the link on a spare /30 first, see the ND 4.4 notes; whether that also lets one link swap its own two ends is untested.)
 - Policy inputs in the yaml are the lowercase strings the comparison uses (`adminState: 'true'`, `mtu: '9216'`); the PUT bodies carry
   ND's own types (boolean, integer for `mtu`/`accessVlan`/`nativeVlan` when numeric). Both OpenAPI specs type them that way; ND 4.3.1
   validates request bodies against the schema and rejects the strings, ND 4.2.1 does not validate.

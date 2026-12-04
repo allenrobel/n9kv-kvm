@@ -14,12 +14,14 @@
     "webhooks": []
   },
   "licenseTier": "premier",
+  "liveProtectMode": "enableAdHoc",
   "location": {
     "latitude": 37.33939,
     "longitude": -121.89496
   },
   "management": {
     "advancedSshOption": false,
+    "aiMonitoring": false,
     "allowSameLoopbackIpOnSwitches": false,
     "allowSmartSwitchOnboarding": false,
     "bgpAsn": "65535",
@@ -28,7 +30,11 @@
     "coppPolicy": "manual",
     "createBgpConfig": true,
     "day0Bootstrap": false,
+    "enableDpuPinning": false,
+    "enableRemoteSwitchBackup": false,
+    "fabricFunction": "backend",
     "inbandManagement": false,
+    "iosXeTorBootstrapVlan": 1,
     "localDhcpServer": false,
     "monitoredMode": false,
     "mplsHandoff": false,
@@ -45,6 +51,7 @@
     "ptp": false,
     "realTimeInterfaceStatisticsCollection": false,
     "snmpTrap": true,
+    "strictConfigComplianceMode": false,
     "subInterfaceDot1qRange": "2-511",
     "type": "externalConnectivity"
   },

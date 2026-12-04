@@ -8,7 +8,7 @@
   "vpcPairs": [
     {
       "description": "",
-      "domainId": 1,
+      "domainId": 2,
       "peerSwitchId": "9C68L63CT9E",
       "peerSwitchName": "S1_LE2",
       "peerSwitchVpcRole": "secondary",
@@ -19,7 +19,7 @@
     },
     {
       "description": "",
-      "domainId": 2,
+      "domainId": 1,
       "peerSwitchId": "967H2HM3169",
       "peerSwitchName": "S1_LE4",
       "peerSwitchVpcRole": "secondary",

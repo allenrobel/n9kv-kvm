@@ -11,13 +11,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 139040,
-          "switchUuid": "DCNM-UUID-2050"
+          "switchDbId": 2170,
+          "switchUuid": "DCNM-UUID-2200"
         },
         "platformType": "nx-os",
         "remoteCredentialStore": "local",
@@ -39,10 +40,12 @@
       "hostname": "S1_BG1",
       "model": "N9K-C9300v",
       "serialNumber": "92IAYR41NF3",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
       "softwareVersion": "10.6(2)",
       "switchId": "92IAYR41NF3",
       "switchRole": "borderGateway",
-      "systemUpTime": "02:11:54",
+      "systemUpTime": "00:57:15",
       "vpcConfigured": false
     },
     {
@@ -50,13 +53,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 137920,
-          "switchUuid": "DCNM-UUID-2150"
+          "switchDbId": 2270,
+          "switchUuid": "DCNM-UUID-2300"
         },
         "platformType": "nx-os",
         "remoteCredentialStore": "local",
@@ -78,10 +82,12 @@
       "hostname": "S1_LE1",
       "model": "N9K-C9300v",
       "serialNumber": "9UDEG98YLEY",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
       "softwareVersion": "10.6(2)",
       "switchId": "9UDEG98YLEY",
       "switchRole": "leaf",
-      "systemUpTime": "02:13:31",
+      "systemUpTime": "00:57:14",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -90,7 +96,7 @@
         "peerLinkStatus": "Peer is OK",
         "peerName": "S1_LE2",
         "peerSwitchId": "9C68L63CT9E",
-        "vpcDomain": 1,
+        "vpcDomain": 2,
         "vpcRole": "primary"
       }
     },
@@ -99,13 +105,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 137960,
-          "switchUuid": "DCNM-UUID-6080"
+          "switchDbId": 2320,
+          "switchUuid": "DCNM-UUID-2350"
         },
         "platformType": "nx-os",
         "remoteCredentialStore": "local",
@@ -127,10 +134,12 @@
       "hostname": "S1_LE2",
       "model": "N9K-C9300v",
       "serialNumber": "9C68L63CT9E",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
       "softwareVersion": "10.6(2)",
       "switchId": "9C68L63CT9E",
       "switchRole": "leaf",
-      "systemUpTime": "02:12:37",
+      "systemUpTime": "00:57:15",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -139,7 +148,7 @@
         "peerLinkStatus": "Peer is OK",
         "peerName": "S1_LE1",
         "peerSwitchId": "9UDEG98YLEY",
-        "vpcDomain": 1,
+        "vpcDomain": 2,
         "vpcRole": "secondary"
       }
     },
@@ -148,13 +157,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 139000,
-          "switchUuid": "DCNM-UUID-78850"
+          "switchDbId": 2070,
+          "switchUuid": "DCNM-UUID-2100"
         },
         "platformType": "nx-os",
         "remoteCredentialStore": "local",
@@ -176,10 +186,12 @@
       "hostname": "S1_LE3",
       "model": "N9K-C9300v",
       "serialNumber": "92615XPSM8T",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
       "softwareVersion": "10.6(2)",
       "switchId": "92615XPSM8T",
       "switchRole": "leaf",
-      "systemUpTime": "02:13:25",
+      "systemUpTime": "00:57:24",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -188,7 +200,7 @@
         "peerLinkStatus": "Peer is OK",
         "peerName": "S1_LE4",
         "peerSwitchId": "967H2HM3169",
-        "vpcDomain": 2,
+        "vpcDomain": 1,
         "vpcRole": "primary"
       }
     },
@@ -197,13 +209,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 139080,
-          "switchUuid": "DCNM-UUID-78880"
+          "switchDbId": 2020,
+          "switchUuid": "DCNM-UUID-2050"
         },
         "platformType": "nx-os",
         "remoteCredentialStore": "local",
@@ -225,10 +238,12 @@
       "hostname": "S1_LE4",
       "model": "N9K-C9300v",
       "serialNumber": "967H2HM3169",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
       "softwareVersion": "10.6(2)",
       "switchId": "967H2HM3169",
       "switchRole": "leaf",
-      "systemUpTime": "02:13:22",
+      "systemUpTime": "00:57:14",
       "vpcConfigured": true,
       "vpcData": {
         "consistentStatus": true,
@@ -237,7 +252,7 @@
         "peerLinkStatus": "Peer is OK",
         "peerName": "S1_LE3",
         "peerSwitchId": "92615XPSM8T",
-        "vpcDomain": 2,
+        "vpcDomain": 1,
         "vpcRole": "secondary"
       }
     },
@@ -246,13 +261,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 137880,
-          "switchUuid": "DCNM-UUID-2100"
+          "switchDbId": 2220,
+          "switchUuid": "DCNM-UUID-2250"
         },
         "platformType": "nx-os",
         "remoteCredentialStore": "local",
@@ -267,17 +283,19 @@
       },
       "advisoryLevel": "none",
       "alertSuspend": "disabled",
-      "anomalyLevel": "healthy",
+      "anomalyLevel": "minor",
       "fabricManagementIp": "192.168.12.141",
       "fabricName": "SITE1",
       "fabricType": "vxlanIbgp",
       "hostname": "S1_SP1",
       "model": "N9K-C9300v",
       "serialNumber": "9N3T3ATJWN8",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
       "softwareVersion": "10.6(2)",
       "switchId": "9N3T3ATJWN8",
       "switchRole": "spine",
-      "systemUpTime": "02:12:32",
+      "systemUpTime": "00:57:19",
       "vpcConfigured": false
     },
     {
@@ -285,13 +303,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 137840,
-          "switchUuid": "DCNM-UUID-2200"
+          "switchDbId": 2120,
+          "switchUuid": "DCNM-UUID-2150"
         },
         "platformType": "nx-os",
         "remoteCredentialStore": "local",
@@ -306,17 +325,19 @@
       },
       "advisoryLevel": "none",
       "alertSuspend": "disabled",
-      "anomalyLevel": "healthy",
+      "anomalyLevel": "minor",
       "fabricManagementIp": "192.168.12.161",
       "fabricName": "SITE1",
       "fabricType": "vxlanIbgp",
       "hostname": "S1_TOR1",
       "model": "N9K-C9300v",
       "serialNumber": "9WO9329PPCP",
+      "smartLicenseCapability": "slp",
+      "smartLicenseConfiguration": "cslu",
       "softwareVersion": "10.6(2)",
       "switchId": "9WO9329PPCP",
       "switchRole": "tor",
-      "systemUpTime": "02:13:16",
+      "systemUpTime": "00:57:15",
       "vpcConfigured": false
     }
   ]

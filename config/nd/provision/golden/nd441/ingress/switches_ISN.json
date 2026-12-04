@@ -11,13 +11,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 158020,
-          "switchUuid": "DCNM-UUID-78470"
+          "switchDbId": 42130,
+          "switchUuid": "DCNM-UUID-8950"
         },
         "platformType": "ios-xe",
         "remoteCredentialStore": "local",
@@ -39,10 +40,12 @@
       "hostname": "WAN1",
       "model": "C8000V",
       "serialNumber": "9S3F1H79UZU",
+      "smartLicenseCapability": "none",
+      "smartLicenseConfiguration": "none",
       "softwareVersion": "17.15.5",
       "switchId": "9S3F1H79UZU",
       "switchRole": "coreRouter",
-      "systemUpTime": "02:18:01",
+      "systemUpTime": "2 days, 05:27:35",
       "vpcConfigured": false
     }
   ]

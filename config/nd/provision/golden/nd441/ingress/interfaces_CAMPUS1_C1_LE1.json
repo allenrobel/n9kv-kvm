@@ -45,7 +45,97 @@
           }
         }
       },
+      "interfaceName": "GigabitEthernet1/0/22",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1701"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": 1500,
+            "policyType": "iosXeTrunkHost",
+            "speed": "auto"
+          }
+        }
+      },
       "interfaceName": "GigabitEthernet1/0/23",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1701"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": 1500,
+            "policyType": "iosXeTrunkHost",
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/24",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1701"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": 1500,
+            "policyType": "iosXeTrunkHost",
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/20",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -195,6 +285,36 @@
           }
         }
       },
+      "interfaceName": "GigabitEthernet1/0/2",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1701"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": 1500,
+            "policyType": "iosXeTrunkHost",
+            "speed": "auto"
+          }
+        }
+      },
       "interfaceName": "GigabitEthernet1/0/18",
       "interfaceType": "ethernet",
       "operData": {
@@ -256,6 +376,66 @@
         }
       },
       "interfaceName": "GigabitEthernet1/0/19",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1701"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": 1500,
+            "policyType": "iosXeTrunkHost",
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/4",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1701"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": 1500,
+            "policyType": "iosXeTrunkHost",
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/3",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -435,37 +615,7 @@
           }
         }
       },
-      "interfaceName": "GigabitEthernet1/0/20",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1701"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": 1500,
-            "policyType": "iosXeTrunkHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/24",
+      "interfaceName": "GigabitEthernet1/0/6",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -525,157 +675,7 @@
           }
         }
       },
-      "interfaceName": "GigabitEthernet1/0/6",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1701"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": 1500,
-            "policyType": "iosXeTrunkHost",
-            "speed": "auto"
-          }
-        }
-      },
       "interfaceName": "GigabitEthernet1/0/7",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1701"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": 1500,
-            "policyType": "iosXeTrunkHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/22",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1701"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": 1500,
-            "policyType": "iosXeTrunkHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/4",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1701"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": 1500,
-            "policyType": "iosXeTrunkHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/2",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1701"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": 1500,
-            "policyType": "iosXeTrunkHost",
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/3",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -697,20 +697,11 @@
           "networkOSType": "ios-xe",
           "policy": {
             "adminState": true,
-            "bfd": false,
-            "bfdAuthKeyId": 100,
-            "bfdEchoDisable": false,
             "description": "connected-to-C1_SP1-GigabitEthernet1/0/1",
-            "ip": "10.44.0.5",
-            "isType": "level1",
-            "linkStateRoutingTag": "UNDERLAY",
+            "ip": "10.44.0.1",
             "mtu": 8978,
-            "ospfAreaId": "0.0.0.0",
-            "ospfAuthKeyId": 127,
             "policyType": "iosXeNumbered",
             "prefix": "255.255.255.252",
-            "ptp": false,
-            "replicationMode": "multicast",
             "speed": "auto"
           }
         }
@@ -719,7 +710,7 @@
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.44.0.5/30",
+        "ipAddress": "10.44.0.1/30",
         "mode": "routed",
         "mtu": 8978,
         "neighbors": [
@@ -746,10 +737,7 @@
           "policy": {
             "adminState": true,
             "ip": "10.41.0.1",
-            "linkStateRoutingTag": 1,
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "iosXeUnderlayLoopback",
-            "replicationMode": "multicast"
+            "policyType": "iosXeUnderlayLoopback"
           }
         }
       },
@@ -777,10 +765,7 @@
           "policy": {
             "adminState": true,
             "ip": "10.42.0.1",
-            "linkStateRoutingTag": 1,
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "iosXeUnderlayLoopback",
-            "replicationMode": "multicast"
+            "policyType": "iosXeUnderlayLoopback"
           }
         }
       },
@@ -867,17 +852,14 @@
       "interfaceName": "Vlan1",
       "interfaceType": "svi",
       "operData": {
-        "adminStatus": "up",
-        "ipAddress": "192.168.12.181/24",
+        "adminStatus": "down",
         "mode": "access",
-        "mtu": 1500,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
+        "mtu": 8978,
+        "operationalStatus": "down",
         "portChannelId": -1,
         "speed": "1Gb",
         "switchName": "C1_LE1",
-        "vlanRange": "-1",
-        "vrfName": "Mgmt-vrf"
+        "vlanRange": "-1"
       },
       "switchId": "CAT9KV1701"
     }

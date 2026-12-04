@@ -11,13 +11,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 207630,
-          "switchUuid": "DCNM-UUID-207660"
+          "switchDbId": 42280,
+          "switchUuid": "DCNM-UUID-42310"
         },
         "platformType": "ios-xe",
         "remoteCredentialStore": "local",
@@ -39,10 +40,12 @@
       "hostname": "C1_LE1",
       "model": "C9KV-UADP-8P",
       "serialNumber": "CAT9KV1701",
+      "smartLicenseCapability": "none",
+      "smartLicenseConfiguration": "none",
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV1701",
       "switchRole": "leaf",
-      "systemUpTime": "02:14:58",
+      "systemUpTime": "2 days, 05:24:31",
       "vpcConfigured": false
     },
     {
@@ -50,13 +53,14 @@
         "configSyncStatus": "inSync",
         "discoveredSystemMode": "normal",
         "discoveryStatus": "ok",
+        "discoveryStatusDetail": "Ok",
         "domainName": "",
         "hypershieldConnectivityStatus": "notApplicable",
         "hypershieldTenant": "",
         "intendedSystemMode": "normal",
         "meta": {
-          "switchDbId": 226120,
-          "switchUuid": "DCNM-UUID-226080"
+          "switchDbId": 42230,
+          "switchUuid": "DCNM-UUID-42260"
         },
         "platformType": "ios-xe",
         "remoteCredentialStore": "local",
@@ -71,17 +75,19 @@
       },
       "advisoryLevel": "notApplicable",
       "alertSuspend": "disabled",
-      "anomalyLevel": "healthy",
+      "anomalyLevel": "major",
       "fabricManagementIp": "192.168.12.182",
       "fabricName": "CAMPUS1",
       "fabricType": "vxlanCampus",
       "hostname": "C1_SP1",
       "model": "C9KV-UADP-8P",
       "serialNumber": "CAT9KV1702",
+      "smartLicenseCapability": "none",
+      "smartLicenseConfiguration": "none",
       "softwareVersion": "17.15.3",
       "switchId": "CAT9KV1702",
       "switchRole": "spine",
-      "systemUpTime": "02:14:58",
+      "systemUpTime": "2 days, 05:24:31",
       "vpcConfigured": false
     }
   ]

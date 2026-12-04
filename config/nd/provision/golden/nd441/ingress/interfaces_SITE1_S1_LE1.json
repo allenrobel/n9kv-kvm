@@ -8,11 +8,9 @@
           "policy": {
             "adminState": true,
             "policyType": "vpcPeerlinkPo",
-            "portChannelId": "port-channel500",
             "ports": [
               "Ethernet1/2"
-            ],
-            "ptp": false
+            ]
           }
         }
       },
@@ -49,7 +47,7 @@
             "fec": "auto",
             "policyType": "vpcPeerLinkMember",
             "portChannelId": "port-channel500",
-            "ptp": false
+            "spanningTreePortType": "default"
           }
         }
       },
@@ -88,7 +86,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -121,7 +118,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -154,7 +150,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -187,7 +182,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -220,7 +214,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -253,7 +246,198 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/23",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/24",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/21",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/22",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/9",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/8",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -286,7 +470,38 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/7",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -319,7 +534,70 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/20",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/6",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -352,7 +630,38 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/5",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -385,7 +694,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -418,7 +726,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -451,7 +758,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -484,7 +790,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -517,7 +822,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -550,7 +854,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -583,7 +886,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -616,7 +918,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -649,7 +950,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -682,7 +982,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -715,7 +1014,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -748,7 +1046,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -781,7 +1078,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -814,7 +1110,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -842,28 +1137,12 @@
           "policy": {
             "adminState": true,
             "allowedVlans": "none",
-            "bpduFilter": "default",
             "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
             "mtu": "jumbo",
-            "negotiateAuto": true,
             "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
+            "speed": "auto"
           }
         }
       },
@@ -895,7 +1174,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -923,28 +1201,12 @@
           "policy": {
             "adminState": true,
             "allowedVlans": "none",
-            "bpduFilter": "default",
             "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
             "mtu": "jumbo",
-            "negotiateAuto": true,
             "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
+            "speed": "auto"
           }
         }
       },
@@ -976,7 +1238,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1004,28 +1265,12 @@
           "policy": {
             "adminState": true,
             "allowedVlans": "none",
-            "bpduFilter": "default",
             "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
             "mtu": "jumbo",
-            "negotiateAuto": true,
             "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
+            "speed": "auto"
           }
         }
       },
@@ -1052,28 +1297,12 @@
           "policy": {
             "adminState": true,
             "allowedVlans": "none",
-            "bpduFilter": "default",
             "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
             "mtu": "jumbo",
-            "negotiateAuto": true,
             "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
+            "speed": "auto"
           }
         }
       },
@@ -1105,337 +1334,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/40",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/18",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/19",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/16",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/17",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/58",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/59",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/15",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/56",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/57",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1468,7 +1366,486 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/40",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/18",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/19",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/16",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/17",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/14",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/58",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/15",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/59",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/12",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/56",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/13",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/57",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/10",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/11",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -1501,7 +1878,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1534,7 +1910,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1567,7 +1942,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1600,7 +1974,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1628,752 +2001,16 @@
           "policy": {
             "adminState": true,
             "allowedVlans": "none",
-            "bpduFilter": "default",
             "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
             "mtu": "jumbo",
-            "negotiateAuto": true,
             "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
+            "speed": "auto"
           }
         }
       },
       "interfaceName": "Ethernet1/4",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/13",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/21",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/22",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/11",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/12",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/14",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/23",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/24",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/20",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/5",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/6",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/7",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/8",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/10",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/9",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -2435,8 +2072,7 @@
             "policyType": "vpcUplinkMember",
             "portChannelId": "port-channel1",
             "portChannelMode": "active",
-            "primaryInterface": "vPC1",
-            "ptp": false
+            "primaryInterface": "vPC1"
           }
         }
       },
@@ -2473,7 +2109,7 @@
             "bfdAuthKeyId": 100,
             "bfdEchoDisable": true,
             "description": "VPC-Peer-Link SVI",
-            "ip": "10.14.0.21",
+            "ip": "10.14.0.25",
             "isType": "level2",
             "linkStateRouting": "ospf",
             "linkStateRoutingTag": "UNDERLAY",
@@ -2489,7 +2125,7 @@
       "interfaceType": "svi",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.14.0.21/30",
+        "ipAddress": "10.14.0.25/30",
         "mtu": 9216,
         "neighbors": [
           {
@@ -2563,10 +2199,7 @@
             "adminState": true,
             "description": "Routing loopback interface",
             "ip": "10.11.0.5",
-            "linkStateRoutingTag": "UNDERLAY",
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "underlayLoopback",
-            "replicationMode": "ingress"
+            "policyType": "underlayLoopback"
           }
         }
       },
@@ -2600,12 +2233,9 @@
           "policy": {
             "adminState": true,
             "description": "VTEP loopback interface",
-            "ip": "10.12.0.4",
-            "linkStateRoutingTag": "UNDERLAY",
-            "ospfAreaId": "0.0.0.0",
+            "ip": "10.12.0.5",
             "policyType": "underlayLoopback",
-            "replicationMode": "ingress",
-            "secondaryIp": "10.12.0.6"
+            "secondaryIp": "10.12.0.7"
           }
         }
       },
@@ -2613,59 +2243,12 @@
       "interfaceType": "loopback",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.12.0.4/32  10.12.0.6/32",
+        "ipAddress": "10.12.0.5/32  10.12.0.7/32",
         "mtu": 1500,
         "operationalDescription": "ok",
         "operationalStatus": "up",
         "portChannelId": -1,
         "speed": "8Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "bfd": false,
-            "bfdEchoDisable": false,
-            "description": "connected-to-S1_SP1-Ethernet1/2",
-            "fec": "auto",
-            "ip": "10.14.0.6",
-            "isType": "level2",
-            "mtu": 9216,
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "numbered",
-            "prefix": 30,
-            "ptp": false,
-            "replicationMode": "ingress",
-            "speed": "auto",
-            "v6prefix": 126
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/1",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "ipAddress": "10.14.0.6/30",
-        "mode": "routed",
-        "mtu": 9216,
-        "neighbors": [
-          {
-            "fabricName": "SITE1",
-            "interfaceName": "Ethernet1/2",
-            "switchName": "S1_SP1"
-          }
-        ],
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
         "switchName": "S1_LE1",
         "vlanRange": "-1"
       },
@@ -2683,9 +2266,13 @@
             "description": "vPC-leaf-connected-to-tor:S1_TOR1-port-channel1",
             "mtu": "jumbo",
             "policyType": "vpcUplinkPo",
-            "portChannelId": "port-channel1",
             "primaryInterface": "vPC1",
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "spanningTreePortType": "default",
             "speed": "auto",
+            "stormControl": false,
+            "stormControlAction": "default",
             "switchRole": "leaf"
           }
         }
@@ -2701,6 +2288,60 @@
             "fabricName": "SITE1",
             "interfaceName": "Port-channel1",
             "switchName": "S1_TOR1"
+          }
+        ],
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "S1_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9UDEG98YLEY"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "dampening": false,
+            "dampeningRestart": false,
+            "description": "connected-to-S1_SP1-Ethernet1/2",
+            "fec": "auto",
+            "ip": "10.14.0.6",
+            "mtu": 9216,
+            "noIpRedirects": false,
+            "noIpv4Redirects": false,
+            "noIpv6Redirects": false,
+            "ospfAuthMessageDigest": false,
+            "ospfBfdMode": "noChange",
+            "ospfPassiveMode": "noChange",
+            "pimBfdInstance": false,
+            "pimDrPriority": 1,
+            "pimSparse": false,
+            "policyType": "numbered",
+            "prefix": 30,
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "speed": "auto",
+            "v6prefix": 126
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/1",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "ipAddress": "10.14.0.6/30",
+        "mode": "routed",
+        "mtu": 9216,
+        "neighbors": [
+          {
+            "fabricName": "SITE1",
+            "interfaceName": "Ethernet1/2",
+            "switchName": "S1_SP1"
           }
         ],
         "operationalDescription": "ok",
@@ -2748,23 +2389,14 @@
       "interfaceName": "Vlan1",
       "interfaceType": "svi",
       "operData": {
-        "adminStatus": "up",
-        "ipAddress": "192.168.12.151/24",
+        "adminStatus": "down",
         "mtu": 1500,
-        "neighbors": [
-          {
-            "fabricName": "SITE1",
-            "interfaceName": "mgmt0",
-            "switchName": "S1_LE2"
-          }
-        ],
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
+        "operationalDescription": "Administratively down",
+        "operationalStatus": "down",
         "portChannelId": -1,
         "speed": "1Gb",
         "switchName": "S1_LE1",
-        "vlanRange": "-1",
-        "vrfName": "management"
+        "vlanRange": "-1"
       },
       "switchId": "9UDEG98YLEY"
     },
@@ -2779,52 +2411,15 @@
       "interfaceType": "svi",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "192.168.12.151/24",
+        "ipAddress": "192.0.1.1/24",
         "mtu": 1500,
-        "neighbors": [
-          {
-            "fabricName": "SITE1",
-            "interfaceName": "mgmt0",
-            "switchName": "S1_LE2"
-          }
-        ],
         "operationalDescription": "ok",
         "operationalStatus": "up",
         "portChannelId": -1,
         "speed": "1Gb",
         "switchName": "S1_LE1",
         "vlanRange": "-1",
-        "vrfName": "management"
-      },
-      "switchId": "9UDEG98YLEY"
-    },
-    {
-      "configData": {
-        "mode": "unknown",
-        "networkOS": {
-          "networkOSType": "nx-os"
-        }
-      },
-      "interfaceName": "Vlan2001",
-      "interfaceType": "svi",
-      "operData": {
-        "adminStatus": "up",
-        "ipAddress": "192.168.12.151/24",
-        "mtu": 1500,
-        "neighbors": [
-          {
-            "fabricName": "SITE1",
-            "interfaceName": "mgmt0",
-            "switchName": "S1_LE2"
-          }
-        ],
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "S1_LE1",
-        "vlanRange": "-1",
-        "vrfName": "management"
+        "vrfName": "lab"
       },
       "switchId": "9UDEG98YLEY"
     }
@@ -2832,7 +2427,7 @@
   "meta": {
     "counts": {
       "remaining": 0,
-      "total": 75
+      "total": 74
     }
   }
 }

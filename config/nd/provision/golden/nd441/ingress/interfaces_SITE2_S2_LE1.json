@@ -13,7 +13,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -46,7 +45,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -79,7 +77,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -112,7 +109,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -145,7 +141,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -178,7 +173,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -211,7 +205,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -244,7 +237,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -277,7 +269,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -310,7 +301,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -343,7 +333,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -376,7 +365,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -409,7 +397,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -442,7 +429,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -475,7 +461,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -508,7 +493,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -541,7 +525,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -574,7 +557,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -607,7 +589,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -640,7 +621,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -673,7 +653,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -706,7 +685,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -739,7 +717,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -772,7 +749,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -805,7 +781,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -838,7 +813,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -871,7 +845,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -904,7 +877,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -937,7 +909,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -970,7 +941,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1003,7 +973,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1036,7 +1005,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1069,7 +1037,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1102,7 +1069,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1135,7 +1101,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1168,7 +1133,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1201,7 +1165,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1234,7 +1197,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1267,7 +1229,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1300,7 +1261,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1333,7 +1293,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1366,7 +1325,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1399,7 +1357,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1432,7 +1389,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1465,7 +1421,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1498,7 +1453,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1531,7 +1485,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1564,7 +1517,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1597,7 +1549,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1630,7 +1581,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1663,7 +1613,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1696,7 +1645,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1729,7 +1677,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1762,7 +1709,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1795,7 +1741,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1828,7 +1773,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1861,7 +1805,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1894,7 +1837,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1927,7 +1869,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1960,7 +1901,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1993,7 +1933,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -2026,7 +1965,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -2085,12 +2023,16 @@
             "bpduFilter": "default",
             "bpduGuard": "default",
             "cdp": true,
-            "debounceTimer": 100,
             "description": "S2_H1 host port",
             "duplexMode": "auto",
             "errorDetectionAcl": true,
             "fec": "auto",
+            "flowcontrolReceive": "off",
+            "flowcontrolSend": "off",
             "linkType": "auto",
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "loggingEventPortLinkStatus": false,
             "monitor": false,
             "mtu": "jumbo",
             "negotiateAuto": true,
@@ -2099,8 +2041,10 @@
             "pfc": false,
             "policyType": "accessHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "spanningTreePortType": "default",
             "speed": "auto",
             "stormControl": false,
             "stormControlAction": "default"
@@ -2130,11 +2074,8 @@
           "policy": {
             "adminState": true,
             "description": "Routing loopback interface",
-            "ip": "10.21.0.3",
-            "linkStateRoutingTag": "UNDERLAY",
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "underlayLoopback",
-            "replicationMode": "ingress"
+            "ip": "10.21.0.1",
+            "policyType": "underlayLoopback"
           }
         }
       },
@@ -2142,7 +2083,7 @@
       "interfaceType": "loopback",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.21.0.3/32",
+        "ipAddress": "10.21.0.1/32",
         "mtu": 1500,
         "neighbors": [
           {
@@ -2169,10 +2110,7 @@
             "adminState": true,
             "description": "VTEP loopback interface",
             "ip": "10.22.0.2",
-            "linkStateRoutingTag": "UNDERLAY",
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "underlayLoopback",
-            "replicationMode": "ingress"
+            "policyType": "underlayLoopback"
           }
         }
       },
@@ -2186,53 +2124,6 @@
         "operationalStatus": "up",
         "portChannelId": -1,
         "speed": "8Gb",
-        "switchName": "S2_LE1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9MFE5PGFUJC"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "bfd": false,
-            "bfdEchoDisable": false,
-            "description": "connected-to-S2_SP1-Ethernet1/2",
-            "fec": "auto",
-            "ip": "10.24.0.6",
-            "isType": "level2",
-            "mtu": 9216,
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "numbered",
-            "prefix": 30,
-            "ptp": false,
-            "replicationMode": "ingress",
-            "speed": "auto",
-            "v6prefix": 126
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/1",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "ipAddress": "10.24.0.6/30",
-        "mode": "routed",
-        "mtu": 9216,
-        "neighbors": [
-          {
-            "fabricName": "SITE2",
-            "interfaceName": "Ethernet1/2",
-            "switchName": "S2_SP1"
-          }
-        ],
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
         "switchName": "S2_LE1",
         "vlanRange": "-1"
       },
@@ -2266,6 +2157,60 @@
     },
     {
       "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "dampening": false,
+            "dampeningRestart": false,
+            "description": "connected-to-S2_SP1-Ethernet1/2",
+            "fec": "auto",
+            "ip": "10.24.0.6",
+            "mtu": 9216,
+            "noIpRedirects": false,
+            "noIpv4Redirects": false,
+            "noIpv6Redirects": false,
+            "ospfAuthMessageDigest": false,
+            "ospfBfdMode": "noChange",
+            "ospfPassiveMode": "noChange",
+            "pimBfdInstance": false,
+            "pimDrPriority": 1,
+            "pimSparse": false,
+            "policyType": "numbered",
+            "prefix": 30,
+            "qos": false,
+            "qosStatsSuppressed": false,
+            "speed": "auto",
+            "v6prefix": 126
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/1",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "ipAddress": "10.24.0.6/30",
+        "mode": "routed",
+        "mtu": 9216,
+        "neighbors": [
+          {
+            "fabricName": "SITE2",
+            "interfaceName": "Ethernet1/2",
+            "switchName": "S2_SP1"
+          }
+        ],
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "S2_LE1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9MFE5PGFUJC"
+    },
+    {
+      "configData": {
         "mode": "unknown",
         "networkOS": {
           "networkOSType": "nx-os"
@@ -2274,16 +2219,14 @@
       "interfaceName": "Vlan1",
       "interfaceType": "svi",
       "operData": {
-        "adminStatus": "up",
-        "ipAddress": "192.168.12.153/24",
+        "adminStatus": "down",
         "mtu": 1500,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
+        "operationalDescription": "Administratively down",
+        "operationalStatus": "down",
         "portChannelId": -1,
         "speed": "1Gb",
         "switchName": "S2_LE1",
-        "vlanRange": "-1",
-        "vrfName": "management"
+        "vlanRange": "-1"
       },
       "switchId": "9MFE5PGFUJC"
     },
@@ -2298,7 +2241,7 @@
       "interfaceType": "svi",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "192.168.12.153/24",
+        "ipAddress": "192.0.1.1/24",
         "mtu": 1500,
         "operationalDescription": "ok",
         "operationalStatus": "up",
@@ -2306,30 +2249,7 @@
         "speed": "1Gb",
         "switchName": "S2_LE1",
         "vlanRange": "-1",
-        "vrfName": "management"
-      },
-      "switchId": "9MFE5PGFUJC"
-    },
-    {
-      "configData": {
-        "mode": "unknown",
-        "networkOS": {
-          "networkOSType": "nx-os"
-        }
-      },
-      "interfaceName": "Vlan2001",
-      "interfaceType": "svi",
-      "operData": {
-        "adminStatus": "up",
-        "ipAddress": "192.168.12.153/24",
-        "mtu": 1500,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "S2_LE1",
-        "vlanRange": "-1",
-        "vrfName": "management"
+        "vrfName": "lab"
       },
       "switchId": "9MFE5PGFUJC"
     }
@@ -2337,7 +2257,7 @@
   "meta": {
     "counts": {
       "remaining": 0,
-      "total": 71
+      "total": 70
     }
   }
 }

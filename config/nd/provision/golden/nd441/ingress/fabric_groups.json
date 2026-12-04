@@ -26,6 +26,8 @@
         "networkTemplate": "Default_Network_Universal",
         "privateVlan": false,
         "routeServerCollection": [],
+        "securityGroupIseIntegration": false,
+        "securityGroupRouteInjectionAndNextHop": false,
         "securityGroupTag": "off",
         "tenantRoutedMulticastV4V6": false,
         "type": "vxlan",

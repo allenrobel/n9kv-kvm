@@ -1,9 +1,22 @@
 {
-  "attachments": [],
+  "attachments": [
+    {
+      "attach": false,
+      "errorMessage": null,
+      "instanceValues": {},
+      "showVlan": false,
+      "status": "notApplicable",
+      "switchFabricName": "ISN",
+      "switchId": "9S3F1H79UZU",
+      "switchName": "WAN1",
+      "switchRole": "coreRouter",
+      "vrfName": "default"
+    }
+  ],
   "meta": {
     "counts": {
       "remaining": 0,
-      "total": 0
+      "total": 1
     }
   }
 }

@@ -42,9 +42,9 @@
               "DESC": "connected-to-S1_BG1-Ethernet1/3",
               "INTF_NAME": "GigabitEthernet2",
               "MTU": "9000",
-              "POLICY_ID": "POLICY-423010",
+              "POLICY_ID": "POLICY-49040",
               "PRIORITY": "500",
-              "SOURCE": "LINK-UUID-78520",
+              "SOURCE": "LINK-UUID-8970",
               "SPEED": "Auto",
               "inheritTtagFabricSetting": "true",
               "ttag": "false"
@@ -88,9 +88,9 @@
               "DESC": "connected-to-S2_BG1-Ethernet1/3",
               "INTF_NAME": "GigabitEthernet3",
               "MTU": "9000",
-              "POLICY_ID": "POLICY-423080",
+              "POLICY_ID": "POLICY-49120",
               "PRIORITY": "500",
-              "SOURCE": "LINK-UUID-122220",
+              "SOURCE": "LINK-UUID-32680",
               "SPEED": "Auto",
               "inheritTtagFabricSetting": "true",
               "ttag": "false"
@@ -132,16 +132,15 @@
       "interfaceType": "loopback",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "192.168.12.112/24",
+        "ipAddress": "10.35.0.1/32",
         "mode": "access",
-        "mtu": 1500,
+        "mtu": 1514,
         "operationalDescription": "ok",
         "operationalStatus": "up",
         "portChannelId": -1,
-        "speed": "1Gb",
+        "speed": "8Gb",
         "switchName": "WAN1",
-        "vlanRange": "-1",
-        "vrfName": "MGMT"
+        "vlanRange": "-1"
       },
       "switchId": "9S3F1H79UZU"
     }

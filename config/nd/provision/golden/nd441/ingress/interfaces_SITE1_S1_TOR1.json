@@ -7,18 +7,46 @@
           "networkOSType": "nx-os",
           "policy": {
             "adminState": true,
+            "bfdEcho": false,
+            "cdp": true,
             "copyDescription": false,
+            "ctsMode": "notApplicable",
+            "dampening": false,
+            "dampeningRestart": false,
             "description": "Routed subinterface parent for integration tests",
+            "eigrpBfd": false,
+            "eigrpBfdDisable": false,
+            "eigrpIpv4DistributeListDirection": "out",
+            "eigrpIpv4Passive": false,
+            "eigrpIpv6DistributeListDirection": "out",
+            "eigrpIpv6Routing": false,
+            "eigrpNoIpv4Passive": false,
+            "eigrpNoIpv6Passive": false,
+            "eigrpRouting": false,
+            "eigrpShutdown": false,
             "ipRedirects": false,
+            "ipv6NdSuppressRa": false,
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "macsecInterfacePolicy": false,
             "mtu": 9216,
             "netflow": false,
+            "ospf": false,
+            "ospfAuthentication": false,
+            "ospfAuthenticationKeyType": "3",
+            "ospfBfdMode": "noChange",
+            "ospfMtuIgnore": false,
+            "ospfNetworkType": "noChange",
+            "ospfPassiveMode": "noChange",
+            "ospfShutdown": false,
             "pfc": false,
-            "pimDrPriority": 1,
+            "pimBfdInstance": false,
             "pimSparse": false,
             "policyType": "l3Po",
-            "portChannelId": "port-channel10",
             "portChannelMode": "active",
             "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
             "speed": "auto"
           }
         }
@@ -45,16 +73,46 @@
           "networkOSType": "nx-os",
           "policy": {
             "adminState": true,
+            "bfdEcho": false,
+            "bfdInterval": false,
+            "cdp": true,
+            "ctsMode": "notApplicable",
+            "dampening": false,
+            "dampeningRestart": false,
+            "eigrpBfd": false,
+            "eigrpBfdDisable": false,
+            "eigrpIpv4DistributeListDirection": "out",
+            "eigrpIpv4Passive": false,
+            "eigrpIpv6DistributeListDirection": "out",
+            "eigrpIpv6Routing": false,
+            "eigrpNoIpv4Passive": false,
+            "eigrpNoIpv6Passive": false,
+            "eigrpRouting": false,
+            "eigrpShutdown": false,
+            "evpnMultisiteDciTracking": false,
             "fec": "auto",
             "ipRedirects": false,
+            "ipv6NdSuppressRa": false,
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "macsecInterfacePolicy": false,
             "mtu": 9216,
             "netflow": false,
+            "ospf": false,
+            "ospfAuthentication": false,
+            "ospfAuthenticationKeyType": "3",
+            "ospfBfdMode": "noChange",
+            "ospfMtuIgnore": false,
+            "ospfNetworkType": "noChange",
+            "ospfPassiveMode": "noChange",
+            "ospfShutdown": false,
             "pfc": false,
-            "pimDrPriority": 1,
+            "pimBfdInstance": false,
             "pimSparse": false,
             "policyType": "routedHost",
-            "ptp": false,
             "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
             "speed": "auto"
           }
         }
@@ -88,7 +146,6 @@
             "nbrInterfaceName": "vPC1",
             "nbrSwitchId": "9UDEG98YLEY~9C68L63CT9E",
             "policyType": "uplinkPo",
-            "portChannelId": "port-channel1",
             "portChannelMode": "active",
             "ports": [
               "Ethernet1/2",
@@ -139,7 +196,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -172,7 +228,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -205,7 +260,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -238,7 +292,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -271,7 +324,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -304,7 +356,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -337,7 +388,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -370,7 +420,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -403,40 +452,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/22",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_TOR1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9WO9329PPCP"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -469,7 +484,38 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/22",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_TOR1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9WO9329PPCP"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -502,7 +548,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -535,7 +580,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -568,7 +612,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -601,7 +644,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -634,7 +676,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -667,7 +708,38 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/62",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_TOR1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9WO9329PPCP"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -700,7 +772,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -733,7 +804,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -766,7 +836,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -799,7 +868,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -832,7 +900,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -865,7 +932,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -898,7 +964,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -931,7 +996,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -964,7 +1028,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -997,7 +1060,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1030,7 +1092,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1063,7 +1124,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1096,7 +1156,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1129,7 +1188,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1162,7 +1220,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1195,7 +1252,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1228,7 +1284,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1261,7 +1316,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1294,7 +1348,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1327,7 +1380,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1360,7 +1412,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1393,7 +1444,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1426,7 +1476,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1459,7 +1508,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1492,7 +1540,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1525,7 +1572,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1558,7 +1604,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1591,7 +1636,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1624,7 +1668,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1657,40 +1700,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/12",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_TOR1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9WO9329PPCP"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1723,7 +1732,38 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/12",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_TOR1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9WO9329PPCP"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -1756,7 +1796,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1789,40 +1828,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/10",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_TOR1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9WO9329PPCP"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduGuard": "default",
-            "mtu": "jumbo",
-            "netflow": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1855,12 +1860,11 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
       },
-      "interfaceName": "Ethernet1/11",
+      "interfaceName": "Ethernet1/10",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -1888,7 +1892,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1921,7 +1924,38 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/11",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "trunk",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S1_TOR1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9WO9329PPCP"
+    },
+    {
+      "configData": {
+        "mode": "trunk",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "allowedVlans": "none",
+            "bpduGuard": "default",
+            "mtu": "jumbo",
+            "netflow": false,
+            "policyType": "trunkHost",
+            "portTypeEdgeTrunk": true,
             "speed": "auto"
           }
         }
@@ -1954,7 +1988,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1987,7 +2020,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -2020,7 +2052,6 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -2053,60 +2084,11 @@
             "netflow": false,
             "policyType": "trunkHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "speed": "auto"
           }
         }
       },
       "interfaceName": "Ethernet1/4",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "trunk",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S1_TOR1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9WO9329PPCP"
-    },
-    {
-      "configData": {
-        "mode": "trunk",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "allowedVlans": "none",
-            "bpduFilter": "default",
-            "bpduGuard": "default",
-            "cdp": true,
-            "debounceTimer": 100,
-            "duplexMode": "auto",
-            "errorDetectionAcl": true,
-            "fec": "auto",
-            "linkType": "auto",
-            "monitor": false,
-            "mtu": "jumbo",
-            "negotiateAuto": true,
-            "netflow": false,
-            "orphanPort": false,
-            "pfc": false,
-            "policyType": "trunkHost",
-            "portTypeEdgeTrunk": true,
-            "ptp": false,
-            "qos": false,
-            "speed": "auto",
-            "stormControl": false,
-            "stormControlAction": "default",
-            "vlanMapping": false
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/62",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -2156,17 +2138,20 @@
         "networkOS": {
           "networkOSType": "nx-os",
           "policy": {
-            "accessVlan": 2,
             "adminState": true,
             "bpduFilter": "default",
             "bpduGuard": "default",
             "cdp": true,
-            "debounceTimer": 100,
             "description": "S1_H1 host port",
             "duplexMode": "auto",
             "errorDetectionAcl": true,
             "fec": "auto",
+            "flowcontrolReceive": "off",
+            "flowcontrolSend": "off",
             "linkType": "auto",
+            "lldpReceive": false,
+            "lldpTransmit": false,
+            "loggingEventPortLinkStatus": false,
             "monitor": false,
             "mtu": "jumbo",
             "negotiateAuto": true,
@@ -2175,8 +2160,10 @@
             "pfc": false,
             "policyType": "accessHost",
             "portTypeEdgeTrunk": true,
-            "ptp": false,
             "qos": false,
+            "qosStatsSuppressed": false,
+            "queuingStats": false,
+            "spanningTreePortType": "default",
             "speed": "auto",
             "stormControl": false,
             "stormControlAction": "default"
@@ -2208,8 +2195,7 @@
             "allowedVlans": "none",
             "policyType": "uplinkPoMember",
             "portChannelId": "port-channel1",
-            "portChannelMode": "active",
-            "ptp": false
+            "portChannelMode": "active"
           }
         }
       },
@@ -2245,8 +2231,7 @@
             "allowedVlans": "none",
             "policyType": "uplinkPoMember",
             "portChannelId": "port-channel1",
-            "portChannelMode": "active",
-            "ptp": false
+            "portChannelMode": "active"
           }
         }
       },
@@ -2271,35 +2256,12 @@
         "vlanRange": "-1"
       },
       "switchId": "9WO9329PPCP"
-    },
-    {
-      "configData": {
-        "mode": "unknown",
-        "networkOS": {
-          "networkOSType": "nx-os"
-        }
-      },
-      "interfaceName": "Vlan1",
-      "interfaceType": "svi",
-      "operData": {
-        "adminStatus": "up",
-        "ipAddress": "192.168.12.161/24",
-        "mtu": 1500,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "S1_TOR1",
-        "vlanRange": "-1",
-        "vrfName": "management"
-      },
-      "switchId": "9WO9329PPCP"
     }
   ],
   "meta": {
     "counts": {
       "remaining": 0,
-      "total": 68
+      "total": 67
     }
   }
 }

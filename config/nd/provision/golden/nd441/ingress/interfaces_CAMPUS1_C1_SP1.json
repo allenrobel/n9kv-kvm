@@ -9,7 +9,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -38,36 +37,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/10",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_SP1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1702"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "mtu": 1500,
-            "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -96,36 +65,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/11",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_SP1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1702"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "mtu": 1500,
-            "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -136,8 +75,7 @@
         "adminStatus": "up",
         "mode": "routed",
         "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
+        "operationalStatus": "down",
         "portChannelId": -1,
         "speed": "1Gb",
         "switchName": "C1_SP1",
@@ -154,36 +92,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/12",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_SP1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1702"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "mtu": 1500,
-            "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -212,7 +120,117 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/20",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 8978,
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_SP1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1702"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "mtu": 1500,
+            "policyType": "iosXeRoutedHost",
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/10",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_SP1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1702"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "mtu": 1500,
+            "policyType": "iosXeRoutedHost",
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/11",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_SP1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1702"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "mtu": 1500,
+            "policyType": "iosXeRoutedHost",
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "GigabitEthernet1/0/12",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 8978,
+        "operationalDescription": "ok",
+        "operationalStatus": "up",
+        "portChannelId": -1,
+        "speed": "1Gb",
+        "switchName": "C1_SP1",
+        "vlanRange": "-1"
+      },
+      "switchId": "CAT9KV1702"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "ios-xe",
+          "policy": {
+            "adminState": true,
+            "mtu": 1500,
+            "policyType": "iosXeRoutedHost",
             "speed": "auto"
           }
         }
@@ -241,36 +259,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "GigabitEthernet1/0/20",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 8978,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
-        "portChannelId": -1,
-        "speed": "1Gb",
-        "switchName": "C1_SP1",
-        "vlanRange": "-1"
-      },
-      "switchId": "CAT9KV1702"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "ios-xe",
-          "policy": {
-            "adminState": true,
-            "mtu": 1500,
-            "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -299,7 +287,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -328,7 +315,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -357,7 +343,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -386,7 +371,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -415,7 +399,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -444,7 +427,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -473,7 +455,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -502,7 +483,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -531,7 +511,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -560,7 +539,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -589,7 +567,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -618,7 +595,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -647,7 +623,6 @@
             "adminState": true,
             "mtu": 1500,
             "policyType": "iosXeRoutedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -674,19 +649,11 @@
           "networkOSType": "ios-xe",
           "policy": {
             "adminState": true,
-            "bfd": false,
-            "bfdAuthKeyId": 100,
-            "bfdEchoDisable": false,
             "description": "connected-to-C1_LE1-GigabitEthernet1/0/8",
-            "ip": "10.44.0.6",
-            "isType": "level1",
+            "ip": "10.44.0.2",
             "mtu": 8978,
-            "ospfAreaId": "0.0.0.0",
-            "ospfAuthKeyId": 127,
             "policyType": "iosXeNumbered",
             "prefix": "255.255.255.252",
-            "ptp": false,
-            "replicationMode": "multicast",
             "speed": "auto"
           }
         }
@@ -695,7 +662,7 @@
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.44.0.6/30",
+        "ipAddress": "10.44.0.2/30",
         "mode": "routed",
         "mtu": 8978,
         "neighbors": [
@@ -721,19 +688,16 @@
           "networkOSType": "ios-xe",
           "policy": {
             "adminState": true,
-            "ip": "10.41.0.2",
-            "linkStateRoutingTag": 1,
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "iosXeUnderlayLoopback",
-            "replicationMode": "multicast"
+            "ip": "10.43.0.1",
+            "policyType": "iosXeUnderlayLoopback"
           }
         }
       },
-      "interfaceName": "Loopback0",
+      "interfaceName": "Loopback254",
       "interfaceType": "loopback",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.41.0.2/32",
+        "ipAddress": "10.43.0.1/32",
         "mode": "access",
         "mtu": 1514,
         "operationalDescription": "ok",
@@ -752,19 +716,16 @@
           "networkOSType": "ios-xe",
           "policy": {
             "adminState": true,
-            "ip": "10.43.0.1",
-            "linkStateRoutingTag": 1,
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "iosXeUnderlayLoopback",
-            "replicationMode": "multicast"
+            "ip": "10.41.0.2",
+            "policyType": "iosXeUnderlayLoopback"
           }
         }
       },
-      "interfaceName": "Loopback254",
+      "interfaceName": "Loopback0",
       "interfaceType": "loopback",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.43.0.1/32",
+        "ipAddress": "10.41.0.2/32",
         "mode": "access",
         "mtu": 1514,
         "operationalDescription": "ok",
@@ -816,17 +777,14 @@
       "interfaceName": "Vlan1",
       "interfaceType": "svi",
       "operData": {
-        "adminStatus": "up",
-        "ipAddress": "192.168.12.182/24",
+        "adminStatus": "down",
         "mode": "access",
-        "mtu": 1500,
-        "operationalDescription": "ok",
-        "operationalStatus": "up",
+        "mtu": 8978,
+        "operationalStatus": "down",
         "portChannelId": -1,
         "speed": "1Gb",
         "switchName": "C1_SP1",
-        "vlanRange": "-1",
-        "vrfName": "Mgmt-vrf"
+        "vlanRange": "-1"
       },
       "switchId": "CAT9KV1702"
     }

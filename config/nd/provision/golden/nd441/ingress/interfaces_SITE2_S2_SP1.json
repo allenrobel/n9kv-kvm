@@ -10,7 +10,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -40,7 +39,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -70,7 +68,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -100,7 +97,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -130,7 +126,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -160,7 +155,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -190,7 +184,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -220,7 +213,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -250,7 +242,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -280,7 +271,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -310,7 +300,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -340,7 +329,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -370,7 +358,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -400,7 +387,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -430,7 +416,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -460,37 +445,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/6",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S2_SP1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9X7M368D5G2"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -520,12 +474,11 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
       },
-      "interfaceName": "Ethernet1/5",
+      "interfaceName": "Ethernet1/6",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -550,7 +503,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -580,7 +532,35 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/5",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S2_SP1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9X7M368D5G2"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "mtu": 9216,
+            "netflow": false,
+            "policyType": "routedHost",
             "speed": "auto"
           }
         }
@@ -610,7 +590,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -640,7 +619,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -670,7 +648,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -700,7 +677,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -730,7 +706,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -760,7 +735,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -790,7 +764,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -820,7 +793,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -850,7 +822,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -880,7 +851,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -910,7 +880,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -940,7 +909,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -970,7 +938,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1000,7 +967,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1030,7 +996,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1060,7 +1025,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1090,7 +1054,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1120,7 +1083,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1150,7 +1112,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1180,7 +1141,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1210,7 +1170,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1240,7 +1199,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1270,7 +1228,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1300,7 +1257,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1330,37 +1286,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/14",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S2_SP1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9X7M368D5G2"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1390,12 +1315,11 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
       },
-      "interfaceName": "Ethernet1/15",
+      "interfaceName": "Ethernet1/14",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
@@ -1420,7 +1344,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1450,7 +1373,35 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/15",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S2_SP1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9X7M368D5G2"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "mtu": 9216,
+            "netflow": false,
+            "policyType": "routedHost",
             "speed": "auto"
           }
         }
@@ -1480,7 +1431,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1510,37 +1460,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
-            "speed": "auto"
-          }
-        }
-      },
-      "interfaceName": "Ethernet1/13",
-      "interfaceType": "ethernet",
-      "operData": {
-        "adminStatus": "up",
-        "mode": "routed",
-        "mtu": 9216,
-        "operationalDescription": "Link not connected",
-        "operationalStatus": "down",
-        "portChannelId": -1,
-        "speed": "10Gb",
-        "switchName": "S2_SP1",
-        "vlanRange": "-1"
-      },
-      "switchId": "9X7M368D5G2"
-    },
-    {
-      "configData": {
-        "mode": "routed",
-        "networkOS": {
-          "networkOSType": "nx-os",
-          "policy": {
-            "adminState": true,
-            "mtu": 9216,
-            "netflow": false,
-            "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1570,7 +1489,35 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
+            "speed": "auto"
+          }
+        }
+      },
+      "interfaceName": "Ethernet1/13",
+      "interfaceType": "ethernet",
+      "operData": {
+        "adminStatus": "up",
+        "mode": "routed",
+        "mtu": 9216,
+        "operationalDescription": "Link not connected",
+        "operationalStatus": "down",
+        "portChannelId": -1,
+        "speed": "10Gb",
+        "switchName": "S2_SP1",
+        "vlanRange": "-1"
+      },
+      "switchId": "9X7M368D5G2"
+    },
+    {
+      "configData": {
+        "mode": "routed",
+        "networkOS": {
+          "networkOSType": "nx-os",
+          "policy": {
+            "adminState": true,
+            "mtu": 9216,
+            "netflow": false,
+            "policyType": "routedHost",
             "speed": "auto"
           }
         }
@@ -1600,7 +1547,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1630,7 +1576,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1660,7 +1605,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1690,7 +1634,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1720,7 +1663,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1750,7 +1692,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1780,7 +1721,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1810,7 +1750,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1840,7 +1779,6 @@
             "mtu": 9216,
             "netflow": false,
             "policyType": "routedHost",
-            "ptp": false,
             "speed": "auto"
           }
         }
@@ -1897,11 +1835,8 @@
           "policy": {
             "adminState": true,
             "description": "Routing loopback interface",
-            "ip": "10.21.0.1",
-            "linkStateRoutingTag": "UNDERLAY",
-            "ospfAreaId": "0.0.0.0",
-            "policyType": "underlayLoopback",
-            "replicationMode": "ingress"
+            "ip": "10.21.0.2",
+            "policyType": "underlayLoopback"
           }
         }
       },
@@ -1909,7 +1844,7 @@
       "interfaceType": "loopback",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.21.0.1/32",
+        "ipAddress": "10.21.0.2/32",
         "mtu": 1500,
         "neighbors": [
           {
@@ -1939,35 +1874,42 @@
           "networkOSType": "nx-os",
           "policy": {
             "adminState": true,
-            "bfd": false,
-            "bfdEchoDisable": false,
-            "description": "connected-to-S2_LE1-Ethernet1/1",
+            "dampening": false,
+            "dampeningRestart": false,
+            "description": "connected-to-S2_BG1-Ethernet1/2",
             "fec": "auto",
-            "ip": "10.24.0.5",
-            "isType": "level2",
+            "ip": "10.24.0.1",
             "mtu": 9216,
-            "ospfAreaId": "0.0.0.0",
+            "noIpRedirects": false,
+            "noIpv4Redirects": false,
+            "noIpv6Redirects": false,
+            "ospfAuthMessageDigest": false,
+            "ospfBfdMode": "noChange",
+            "ospfPassiveMode": "noChange",
+            "pimBfdInstance": false,
+            "pimDrPriority": 1,
+            "pimSparse": false,
             "policyType": "numbered",
             "prefix": 30,
-            "ptp": false,
-            "replicationMode": "ingress",
+            "qos": false,
+            "qosStatsSuppressed": false,
             "speed": "auto",
             "v6prefix": 126
           }
         }
       },
-      "interfaceName": "Ethernet1/2",
+      "interfaceName": "Ethernet1/1",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.24.0.5/30",
+        "ipAddress": "10.24.0.1/30",
         "mode": "routed",
         "mtu": 9216,
         "neighbors": [
           {
             "fabricName": "SITE2",
-            "interfaceName": "Ethernet1/1",
-            "switchName": "S2_LE1"
+            "interfaceName": "Ethernet1/2",
+            "switchName": "S2_BG1"
           }
         ],
         "operationalDescription": "ok",
@@ -1986,35 +1928,42 @@
           "networkOSType": "nx-os",
           "policy": {
             "adminState": true,
-            "bfd": false,
-            "bfdEchoDisable": false,
-            "description": "connected-to-S2_BG1-Ethernet1/2",
+            "dampening": false,
+            "dampeningRestart": false,
+            "description": "connected-to-S2_LE1-Ethernet1/1",
             "fec": "auto",
-            "ip": "10.24.0.1",
-            "isType": "level2",
+            "ip": "10.24.0.5",
             "mtu": 9216,
-            "ospfAreaId": "0.0.0.0",
+            "noIpRedirects": false,
+            "noIpv4Redirects": false,
+            "noIpv6Redirects": false,
+            "ospfAuthMessageDigest": false,
+            "ospfBfdMode": "noChange",
+            "ospfPassiveMode": "noChange",
+            "pimBfdInstance": false,
+            "pimDrPriority": 1,
+            "pimSparse": false,
             "policyType": "numbered",
             "prefix": 30,
-            "ptp": false,
-            "replicationMode": "ingress",
+            "qos": false,
+            "qosStatsSuppressed": false,
             "speed": "auto",
             "v6prefix": 126
           }
         }
       },
-      "interfaceName": "Ethernet1/1",
+      "interfaceName": "Ethernet1/2",
       "interfaceType": "ethernet",
       "operData": {
         "adminStatus": "up",
-        "ipAddress": "10.24.0.1/30",
+        "ipAddress": "10.24.0.5/30",
         "mode": "routed",
         "mtu": 9216,
         "neighbors": [
           {
             "fabricName": "SITE2",
-            "interfaceName": "Ethernet1/2",
-            "switchName": "S2_BG1"
+            "interfaceName": "Ethernet1/1",
+            "switchName": "S2_LE1"
           }
         ],
         "operationalDescription": "ok",

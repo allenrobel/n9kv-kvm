@@ -18,7 +18,8 @@
         "bgpLogNeighborChange": false,
         "bgpSoftReconfigAlways": false,
         "configureStaticDefaultRoute": true,
-        "l3VniWithoutVlan": false,
+        "enableVrfVpnRouteLeaking": false,
+        "l3VniWithoutVlan": true,
         "netflow": false,
         "trmData": {
           "ipv4Trm": false,

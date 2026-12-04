@@ -1,16 +1,18 @@
 [
   {
+    "aggregatedAdminStatus": "up",
+    "aggregatedOperStatus": "up",
     "configData": {
       "policyType": "iosXeNumbered",
       "templateInputs": {
-        "dstInterfaceConfig": "",
+        "dhcpRelayOnDstInterface": false,
+        "dhcpRelayOnSrcInterface": false,
         "dstInterfaceDescription": "connected-to-C1_LE1-GigabitEthernet1/0/8",
-        "dstIp": "10.44.0.6",
+        "dstIp": "10.44.0.2",
         "interfaceAdminState": true,
         "mtu": 8978,
-        "srcInterfaceConfig": "",
         "srcInterfaceDescription": "connected-to-C1_SP1-GigabitEthernet1/0/1",
-        "srcIp": "10.44.0.5"
+        "srcIp": "10.44.0.1"
       }
     },
     "displayName": "IOS-XE numbered",
@@ -29,9 +31,10 @@
     "dstSwitchName": "C1_SP1",
     "ipMtu": 9198,
     "linkDiscovered": false,
-    "linkId": "LINK-UUID-226450",
+    "linkId": "LINK-UUID-42970",
     "linkPlanned": false,
     "linkPresent": true,
+    "linkState": "linkPresent",
     "linkType": "ethisl",
     "memberLink": false,
     "portChannel": false,

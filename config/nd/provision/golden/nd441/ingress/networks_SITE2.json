@@ -11,16 +11,17 @@
       "displayName": "LAB_NET1",
       "fabricName": "SITE2",
       "l2Data": {
-        "disableRtAuto": false,
         "fabricData": {
           "enableIr": true
         },
+        "rtAuto": false,
         "xConnect": false
       },
       "l3Data": {
         "arpSuppression": false,
         "fabricData": {
           "gatewayOnBorder": false,
+          "igmpVersion": 2,
           "ipv4Trm": false,
           "ipv6Trm": false,
           "netflow": false

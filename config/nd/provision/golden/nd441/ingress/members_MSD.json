@@ -1,6 +1,7 @@
 {
   "fabrics": [
     {
+      "aiMonitoring": false,
       "name": "ISN",
       "type": "externalConnectivity"
     },

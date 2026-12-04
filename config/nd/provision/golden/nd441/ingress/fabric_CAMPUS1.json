@@ -14,6 +14,7 @@
     "webhooks": []
   },
   "licenseTier": "premier",
+  "liveProtectMode": "enableAdHoc",
   "location": {
     "latitude": 37.33939,
     "longitude": -121.89496
@@ -27,6 +28,7 @@
     "autoGenerateMulticastGroupAddress": false,
     "autoUniqueVrfLiteIpPrefix": false,
     "bgpAsn": "65003",
+    "bgpFastConvergence": false,
     "bgpIpv4UnicastPeering": false,
     "bgpLoopbackId": 0,
     "bgpLoopbackIpRange": "10.41.0.0/22",
@@ -56,6 +58,7 @@
     "overlayConversion": false,
     "perVrfLoopbackAutoProvision": false,
     "performanceMonitoring": false,
+    "preserveInterfaceTelemetryConfig": false,
     "realTimeInterfaceStatisticsCollection": false,
     "rendezvousPointCount": 2,
     "rendezvousPointLoopbackId": 254,

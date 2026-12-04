@@ -16,9 +16,18 @@ echo "ND_SOURCE_DIR: $ND_SOURCE_DIR"
 echo "ND_IMAGE: $ND_IMAGE"
 echo "ND_INSTALL_DIR: $ND_INSTALL_DIR"
 # This instance takes over the addresses of the retired nd.4.2.1.10.node1 (10.10.20.10 and the persistent IPs): the two must never run together.
+# Anything but "shut off" refuses, including a virsh that cannot answer.
 ND_RETIRED=nd.4.2.1.10.node1
-if [ "$(virsh -c qemu:///system domstate $ND_RETIRED 2>/dev/null)" = "running" ]; then
-    echo "$ND_RETIRED is running and shares 10.10.20.10 with $ND_NAME. Shut it down first: virsh -c qemu:///system shutdown $ND_RETIRED"
+ND_RETIRED_STATE=$(virsh -c qemu:///system domstate $ND_RETIRED 2>&1)
+if [ "$ND_RETIRED_STATE" != "shut off" ]; then
+    echo "$ND_RETIRED shares 10.10.20.10 with $ND_NAME and is not shut off (state: $ND_RETIRED_STATE)."
+    echo "Shut it down first: virsh -c qemu:///system shutdown $ND_RETIRED"
+    exit 1
+fi
+# This script creates the instance from scratch. Never run it over an existing one: qemu-img create would replace its disks with empty images.
+if virsh -c qemu:///system dominfo $ND_NAME >/dev/null 2>&1 || [ -e $ND_INSTALL_DIR/$ND_DISK1_IMAGE ] || [ -e $ND_INSTALL_DIR/$ND_DISK2_IMAGE ]; then
+    echo "$ND_NAME or its disks in $ND_INSTALL_DIR already exist. To start it: config/nd/start-nd-4-4-1-93-node1"
+    echo "To rebuild it from scratch, first: virsh -c qemu:///system undefine $ND_NAME && rm -r $ND_INSTALL_DIR"
     exit 1
 fi
 mkdir $ND_INSTALL_DIR

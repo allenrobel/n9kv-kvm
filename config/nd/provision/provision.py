@@ -364,7 +364,9 @@ class Provisioner:
         ND 4.4 lists a switch as soon as it is added. For a VXLAN fabric the import write-erases and reloads the switch:
         `additionalData.systemMode` reads "migration" for under a minute, then "normal" with `discoveryStatus`
         "unreachable" until the switch is back (several minutes on a Nexus 9000v). Until then configSave answers
-        HTTP 500 "Switch import is not yet completed". A record without these fields counts as imported."""
+        HTTP 500 "Switch import is not yet completed". A record without these fields counts as imported, and so does
+        any other discoveryStatus (ND showed an in-sync switch as "timeout" long after its import). Only switches added
+        by this run are waited on: a rerun goes straight to configSave, whose retry covers an import still running."""
         deadline = time.time() + timeout
         while True:
             present = self.fabric_switches(fabric_name)
@@ -373,7 +375,7 @@ class Provisioner:
             for hostname in hostnames:
                 data = present.get(hostname, {}).get("additionalData") or {}
                 mode, discovery = data.get("systemMode", "normal"), data.get("discoveryStatus", "ok")
-                if mode == "migration" or discovery != "ok":
+                if mode == "migration" or discovery == "unreachable":
                     importing[hostname] = f"systemMode {mode}, discoveryStatus {discovery}"
             if not unlisted and not importing:
                 return
@@ -497,9 +499,6 @@ class Provisioner:
                     if not self.dry_run:
                         self.wait_for_switches(fabric.name, [s.hostname for s in to_add])
                         present = self.fabric_switches(fabric.name)
-            if not self.dry_run:
-                # A rerun after an interrupted import finds the switches listed but possibly still reloading.
-                self.wait_for_switches(fabric.name, [s.hostname for s in fabric.switches if s.hostname in present])
             wrong = [
                 {"switchId": present[s.hostname]["serialNumber"], "role": s.role}
                 for s in fabric.switches

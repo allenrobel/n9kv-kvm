@@ -1,4 +1,4 @@
-# Declarative description of the ND 4.3.1 testbed. topology_nd421.yaml is the same file with only
+# Declarative description of the ND 4.3.1 testbed. topology_nd441.yaml is the same file with only
 # hostnames and mgmt IPs changed -- `diff` the two to prove the mirror. Values that must match the
 # live ND 4.3.1 were captured with snapshot.py (fields noted per section).
 fabrics:

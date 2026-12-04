@@ -14,8 +14,8 @@ from golden_live import LiveFabric, LiveReadError, read_live_from_snapshot
 from topology import load
 
 HERE = Path(__file__).resolve().parents[1]
-TOPO_PATH = HERE / "topology_nd421.yaml"
-SNAP = HERE / "tests" / "fixtures" / "snapshots" / "nd421"
+TOPO_PATH = HERE / "topology_nd441.yaml"
+SNAP = HERE / "tests" / "fixtures" / "snapshots" / "nd441"
 
 
 def op(action: str, fabric: str = "SITE1", method: str = "PUT", path: str = "/x") -> Op:
@@ -305,7 +305,7 @@ def test_restore_summary_counts_role_default_resets_separately(monkeypatch, rec)
 
 # --- replication mode selection ---
 
-FIXTURE_TOPO = HERE / "tests" / "fixtures" / "topology_nd421_base.yaml"  # declares no replication_modes
+FIXTURE_TOPO = HERE / "tests" / "fixtures" / "topology_nd441_base.yaml"  # declares no replication_modes
 
 
 def fabric_obj(mode: str) -> dict:

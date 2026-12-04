@@ -1,0 +1,39 @@
+{
+  "attachments": [
+    {
+      "attach": true,
+      "errorMessage": null,
+      "extraConfig": "",
+      "instanceValues": {},
+      "showVlan": false,
+      "status": "deployed",
+      "switchFabricName": "SITE2",
+      "switchId": "9MFE5PGFUJC",
+      "switchName": "S2_LE1",
+      "switchRole": "leaf",
+      "vrfId": 50001,
+      "vrfName": "LAB"
+    },
+    {
+      "attach": true,
+      "errorMessage": null,
+      "extensionValues": [],
+      "extraConfig": "",
+      "instanceValues": {},
+      "showVlan": false,
+      "status": "deployed",
+      "switchFabricName": "SITE2",
+      "switchId": "9FHI8FTNWEW",
+      "switchName": "S2_BG1",
+      "switchRole": "borderGateway",
+      "vrfId": 50001,
+      "vrfName": "LAB"
+    }
+  ],
+  "meta": {
+    "counts": {
+      "remaining": 0,
+      "total": 2
+    }
+  }
+}

@@ -1,5 +1,5 @@
 ---
-# C1_SP1.yaml - Catalyst 9000v campus spine managed by ND 4.2.1 (fabric CAMPUS1). Exists so CAMPUS1 has one
+# C1_SP1.yaml - Catalyst 9000v campus spine managed by ND 4.4.1 (fabric CAMPUS1). Exists so CAMPUS1 has one
 # intra-fabric link (to C1_LE1 GigabitEthernet1/0/8) that the cisco.nd fabric-link ownership guard can be tested against.
 name: C1_SP1
 role: Campus Spine

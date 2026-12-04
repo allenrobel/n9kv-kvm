@@ -6,17 +6,19 @@ used to live only in the `provision-isn` skill and `docs/nd4_fabrics_bringup.md`
 
 ## Files
 
-- `topology_nd421.yaml` / `topology_nd431.yaml` - the two testbeds (SITE1/SITE2/ISN/MSD + the CAMPUS1 Cat9kv leaf per controller); differ only in hostnames and mgmt IPs
+- `topology_nd441.yaml` / `topology_nd431.yaml` - the two testbeds (SITE1/SITE2/ISN/MSD + the CAMPUS1 Cat9kv leaf per controller); differ only in hostnames and mgmt IPs
 - `provision.py` - phased, idempotent, `--dry-run` (phases: fabrics, msd, switches, vpc, tor, isn, overlay, deploy); `--replication-mode multicast|ingress`
 - `snapshot.py` - `dump` (read-only) and `diff` (normalized)
 - `golden.py` - `drift` / `restore` / `adopt` / `convert` of the live ND against the topology files (see "Golden baseline" and "Replication modes" below)
 - `golden_drift.py` (pure compare), `golden_live.py` (live read), `golden_apply.py` (push),
   `golden_adopt.py` (bootstrap/adoption writer), `golden_convert.py` (mode conversion) - the modules behind `golden.py`
 - `replication.py` - replication-mode knowledge shared by `provision.py` and the golden tools (multicast-only keys, per-mode policy names, mode state)
-- `golden/nd421/<mode>/`, `golden/nd431/<mode>/` - reference snapshots (`snapshot.py dump`, credential hashes scrubbed), one directory per replication
-  mode; the tool does not read them. Both `multicast/` and `ingress/` exist for each testbed.
+- `golden/nd441/<mode>/`, `golden/nd431/<mode>/` - reference snapshots (`snapshot.py dump`, credential hashes scrubbed), one directory per replication
+  mode; the tool does not read them. Both `multicast/` and `ingress/` exist for each testbed. `golden/nd441/ingress/` was re-taken on ND 4.4.1.93
+  (2026-12-04); `golden/nd441/multicast/` is still the dump taken on ND 4.2.1.10 and has not been re-taken on 4.4.
 - `nd_client.py`, `topology.py` - library code; `tests/` - pytest for the pure parts; `tests/fixtures/` - the two base topology files the golden tests
-  use, and `tests/fixtures/snapshots/` - the older dumps frozen with them (the tests do not read `golden/`)
+  use, and `tests/fixtures/snapshots/` - the older dumps frozen with them (the tests do not read `golden/`); the `nd441` fixtures are
+  the ND 4.2.1 captures under the testbed's new name
 
 ## Usage (on the lab host, prod env sourced)
 
@@ -27,16 +29,17 @@ uv run config/nd/provision/provision.py --topology config/nd/provision/topology_
 uv run config/nd/provision/provision.py --topology config/nd/provision/topology_nd431.yaml --nd-ip 10.10.20.20 --replication-mode ingress --phase fabrics
 # --replication-mode is required because the shipped files declare replication_modes (there is no default)
 # ... msd, switches (waits for discovery; also pins the Catalyst mgmt-port intent to iosXeMgmt/cdp:false in campus fabrics), vpc, tor, isn, overlay, deploy
-uv run config/nd/provision/snapshot.py dump ~/tmp/snap_nd421 --nd-ip 10.10.20.10
+uv run config/nd/provision/snapshot.py dump ~/tmp/snap_nd441 --nd-ip 10.10.20.10
 uv run config/nd/provision/snapshot.py dump ~/tmp/snap_nd431 --nd-ip 10.10.20.20
-uv run config/nd/provision/snapshot.py diff ~/tmp/snap_nd421 ~/tmp/snap_nd431 \
+uv run config/nd/provision/snapshot.py diff ~/tmp/snap_nd441 ~/tmp/snap_nd431 \
   --map S1_BG1=S3_BG1 --map S1_SP1=S3_SP1 --map S1_LE1=S3_LE1 --map S1_LE2=S3_LE2 --map S1_LE3=S3_LE3 --map S1_LE4=S3_LE4 \
   --map S1_TOR1=S3_TOR1 --map S2_BG1=S4_BG1 --map S2_SP1=S4_SP1 --map S2_LE1=S4_LE1 --map WAN1=WAN2 --map C1_LE1=C3_LE1 --map C1_SP1=C3_SP1
 ```
 
 ## ND 4.4 notes (first build on 4.4.1.93, 2026-12-03)
 
-ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from `topology_nd421.yaml` unchanged. What differed from 4.2.1 and 4.3.1:
+ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from this testbed's topology file unchanged (it was `topology_nd421.yaml` then,
+`topology_nd441.yaml` since the rename). What differed from 4.2.1 and 4.3.1:
 
 - A fresh ND refuses `POST /fabrics` (HTTP 500 after two minutes, `Create Fabric failed. Telemetry Collection service not available.`) for
   about 25 minutes after the install reports 100%, while `acs health` on the node still says `ActivatingServices`. Wait and rerun `--phase fabrics`.
@@ -58,7 +61,7 @@ writes the live state into them. One invocation targets one controller (`--nd-ip
 ```bash
 source ~/repos/n9kv-kvm/env_prod/env.sh
 cd ~/repos/n9kv-kvm
-uv run config/nd/provision/golden.py drift --topology config/nd/provision/topology_nd421.yaml --nd-ip 10.10.20.10 \
+uv run config/nd/provision/golden.py drift --topology config/nd/provision/topology_nd441.yaml --nd-ip 10.10.20.10 \
   [--replication-mode multicast|ingress]     # read-only, exit 1 on drift or pending config
 uv run config/nd/provision/golden.py drift --topology config/nd/provision/topology_nd431.yaml --snapshot ~/tmp/snap_nd431 \
   [--replication-mode multicast|ingress]     # offline
@@ -66,7 +69,7 @@ uv run config/nd/provision/golden.py restore --topology config/nd/provision/topo
   [--replication-mode multicast|ingress] [--yes] [--extras adopt|delete|skip] [--no-deploy]
 uv run config/nd/provision/golden.py adopt --topology config/nd/provision/topology_nd431.yaml --nd-ip 10.10.20.20 \
   [--replication-mode multicast|ingress] [--snapshot DIR] [--classes links,interfaces,defaults]
-uv run config/nd/provision/golden.py convert --topology config/nd/provision/topology_nd421.yaml --nd-ip 10.10.20.10 \
+uv run config/nd/provision/golden.py convert --topology config/nd/provision/topology_nd441.yaml --nd-ip 10.10.20.10 \
   --replication-mode ingress [--yes] [--extras adopt|delete|skip] [--dry-run]
 ```
 
@@ -123,7 +126,7 @@ Rules:
   to 2026-12-01; the `golden/` reference snapshots were re-taken on 2026-12-01 with the routed default. `Ethernet1/63` (`routedHost`,
   MTU 9216) and `port-channel10` (`l3Po`, MTU 9216, "Routed subinterface parent for integration tests") are pinned on the SITE1 ToR and border gateway as
   subinterface parents for the `cisco.nd` integration tests.
-- `golden/{nd421,nd431}/<mode>/` are reference snapshots only; the topology yaml is the golden.
+- `golden/{nd441,nd431}/<mode>/` are reference snapshots only; the topology yaml is the golden.
 - Run it only when no tests are running: `restore` is disruptive by design (resets ports, deletes interfaces, deploys fabrics).
 
 The 2026-10-30 bootstrap found test residue (`trunkHost` on BGW and spine ports, an `l3Po` port-channel on the ToRs, a campus `Gi1/0/1`) and one ISN
@@ -131,7 +134,7 @@ link converted to `multisiteUnderlay`; `restore --extras delete` handled all of 
 
 ## Replication modes
 
-SITE1 and SITE2 can run either multicast or ingress underlay replication. Each of those fabrics in `topology_nd421.yaml` / `topology_nd431.yaml`
+SITE1 and SITE2 can run either multicast or ingress underlay replication. Each of those fabrics in `topology_nd441.yaml` / `topology_nd431.yaml`
 declares both, next to its common `settings`:
 
 ```yaml

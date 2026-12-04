@@ -1,0 +1,394 @@
+[
+  {
+    "createTimestamp": "2026-12-04T00:27:59.002Z",
+    "description": null,
+    "entityName": "SWITCH",
+    "entityType": "switch",
+    "generatedConfig": "router bgp 65535\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49030",
+    "priority": 100,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "BGP_AS": "65535"
+    },
+    "templateName": "base_bgp_external",
+    "updateTimestamp": "2026-12-04T00:27:59.002Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:20:19.943Z",
+    "description": null,
+    "entityName": "GigabitEthernet1",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet1\n vrf forwarding MGMT\n ip address 192.168.12.112 255.255.255.0\n negotiation auto\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-41420",
+    "priority": 350,
+    "source": "GigabitEthernet1",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "CONF": " vrf forwarding MGMT\n ip address 192.168.12.112 255.255.255.0\n negotiation auto",
+      "INTF_NAME": "GigabitEthernet1"
+    },
+    "templateName": "int_eth",
+    "updateTimestamp": "2026-12-04T00:20:19.943Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:20:19.935Z",
+    "description": null,
+    "entityName": "GigabitEthernet1",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet1\n no shutdown\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-41410",
+    "priority": 352,
+    "source": "GigabitEthernet1",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet1"
+    },
+    "templateName": "ios_xe_noshut_interface",
+    "updateTimestamp": "2026-12-04T00:20:19.935Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:59.347Z",
+    "description": null,
+    "entityName": "GigabitEthernet2",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet2\n negotiation auto\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49060",
+    "priority": 352,
+    "source": "LINK-UUID-8970",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet2"
+    },
+    "templateName": "ios_xe_interface_nego_auto",
+    "updateTimestamp": "2026-12-04T00:27:59.347Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:28:04.17Z",
+    "description": null,
+    "entityName": "GigabitEthernet3",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet3\n mtu 9000\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49130",
+    "priority": 352,
+    "source": "LINK-UUID-32680",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet3",
+      "MTU": "9000"
+    },
+    "templateName": "ios_xe_interface_mtu",
+    "updateTimestamp": "2026-12-04T00:28:04.17Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:59.36Z",
+    "description": null,
+    "entityName": "GigabitEthernet2",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet2\n description connected-to-S1_BG1-Ethernet1/3\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49070",
+    "priority": 352,
+    "source": "LINK-UUID-8970",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "DESC": "connected-to-S1_BG1-Ethernet1/3",
+      "INTF_NAME": "GigabitEthernet2"
+    },
+    "templateName": "ios_xe_interface_desc",
+    "updateTimestamp": "2026-12-04T00:27:59.36Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:28:04.182Z",
+    "description": null,
+    "entityName": "GigabitEthernet3",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet3\n negotiation auto\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49140",
+    "priority": 352,
+    "source": "LINK-UUID-32680",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet3"
+    },
+    "templateName": "ios_xe_interface_nego_auto",
+    "updateTimestamp": "2026-12-04T00:28:04.182Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:59.337Z",
+    "description": null,
+    "entityName": "GigabitEthernet2",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet2\n mtu 9000\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49050",
+    "priority": 352,
+    "source": "LINK-UUID-8970",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet2",
+      "MTU": "9000"
+    },
+    "templateName": "ios_xe_interface_mtu",
+    "updateTimestamp": "2026-12-04T00:27:59.337Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:28:04.188Z",
+    "description": null,
+    "entityName": "GigabitEthernet3",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet3\n description connected-to-S2_BG1-Ethernet1/3\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49150",
+    "priority": 352,
+    "source": "LINK-UUID-32680",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "DESC": "connected-to-S2_BG1-Ethernet1/3",
+      "INTF_NAME": "GigabitEthernet3"
+    },
+    "templateName": "ios_xe_interface_desc",
+    "updateTimestamp": "2026-12-04T00:28:04.188Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:28:04.134Z",
+    "description": null,
+    "entityName": "GigabitEthernet3",
+    "entityType": "interface",
+    "generatedConfig": "",
+    "markDeleted": false,
+    "policyId": "POLICY-49120",
+    "priority": 500,
+    "source": "LINK-UUID-32680",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "ADMIN_STATE": "true",
+      "AUTO_VRF_LITE_FLAG": "true",
+      "CONF": "",
+      "DESC": "connected-to-S2_BG1-Ethernet1/3",
+      "INTF_NAME": "GigabitEthernet3",
+      "INTF_VRF": "",
+      "IP": "",
+      "MTU": "9000",
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-49120",
+      "PREFIX": "",
+      "PRIORITY": "500",
+      "ROUTING_TAG": "",
+      "SOURCE": "LINK-UUID-32680",
+      "SPEED": "Auto",
+      "inheritTtagFabricSetting": "true",
+      "ttag": "false"
+    },
+    "templateName": "ios_xe_ext_int_routed_host",
+    "updateTimestamp": "2026-12-04T00:28:04.134Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:51.266Z",
+    "description": null,
+    "entityName": "SWITCH",
+    "entityType": "switch",
+    "generatedConfig": "router bgp 65535\n bgp router-id 10.35.0.1\n bgp log-neighbor-changes\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-46980",
+    "priority": 500,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "BGP_AS": "65535",
+      "FABRIC_NAME": "ISN",
+      "LOOPBACK_IP": "10.35.0.1"
+    },
+    "templateName": "ios_xe_bgp_router_id",
+    "updateTimestamp": "2026-12-04T00:27:51.266Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:52.385Z",
+    "description": null,
+    "entityName": "GigabitEthernet2",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet2\n cdp enable\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49000",
+    "priority": 500,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "FABRIC_NAME": "ISN",
+      "INTF_NAME": "GigabitEthernet2"
+    },
+    "templateName": "ios_xe_cdp_enable_interface",
+    "updateTimestamp": "2026-12-04T00:27:52.385Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:28:04.195Z",
+    "description": null,
+    "entityName": "GigabitEthernet3",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet3\n no shutdown\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49160",
+    "priority": 500,
+    "source": "LINK-UUID-32680",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet3"
+    },
+    "templateName": "ios_xe_noshut_interface",
+    "updateTimestamp": "2026-12-04T00:28:04.195Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:51.885Z",
+    "description": null,
+    "entityName": "SWITCH",
+    "entityType": "switch",
+    "generatedConfig": "cdp run\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-46990",
+    "priority": 500,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "DUMMY": "",
+      "FABRIC_NAME": "ISN"
+    },
+    "templateName": "ios_xe_cdp_run",
+    "updateTimestamp": "2026-12-04T00:27:51.885Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:59.301Z",
+    "description": null,
+    "entityName": "GigabitEthernet2",
+    "entityType": "interface",
+    "generatedConfig": "",
+    "markDeleted": false,
+    "policyId": "POLICY-49040",
+    "priority": 500,
+    "source": "LINK-UUID-8970",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "ADMIN_STATE": "true",
+      "AUTO_VRF_LITE_FLAG": "true",
+      "CONF": "",
+      "DESC": "connected-to-S1_BG1-Ethernet1/3",
+      "INTF_NAME": "GigabitEthernet2",
+      "INTF_VRF": "",
+      "IP": "",
+      "MTU": "9000",
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-49040",
+      "PREFIX": "",
+      "PRIORITY": "500",
+      "ROUTING_TAG": "",
+      "SOURCE": "LINK-UUID-8970",
+      "SPEED": "Auto",
+      "inheritTtagFabricSetting": "true",
+      "ttag": "false"
+    },
+    "templateName": "ios_xe_ext_int_routed_host",
+    "updateTimestamp": "2026-12-04T00:27:59.301Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:52.828Z",
+    "description": null,
+    "entityName": "GigabitEthernet3",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet3\n cdp enable\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49010",
+    "priority": 500,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "FABRIC_NAME": "ISN",
+      "INTF_NAME": "GigabitEthernet3"
+    },
+    "templateName": "ios_xe_cdp_enable_interface",
+    "updateTimestamp": "2026-12-04T00:27:52.828Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:20:19.959Z",
+    "description": null,
+    "entityName": "SWITCH",
+    "entityType": "switch",
+    "generatedConfig": "",
+    "markDeleted": false,
+    "policyId": "POLICY-41430",
+    "priority": 500,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-41430",
+      "PRIORITY": "500"
+    },
+    "templateName": "csr_import_completion",
+    "updateTimestamp": "2026-12-04T00:20:19.959Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:27:59.371Z",
+    "description": null,
+    "entityName": "GigabitEthernet2",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet2\n no shutdown\n\n\n",
+    "markDeleted": false,
+    "policyId": "POLICY-49080",
+    "priority": 500,
+    "source": "LINK-UUID-8970",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "INTF_NAME": "GigabitEthernet2"
+    },
+    "templateName": "ios_xe_noshut_interface",
+    "updateTimestamp": "2026-12-04T00:27:59.371Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:20:19.908Z",
+    "description": null,
+    "entityName": "GigabitEthernet1",
+    "entityType": "interface",
+    "generatedConfig": "interface GigabitEthernet1\n vrf forwarding MGMT\n ip address 192.168.12.112 255.255.255.0\n negotiation auto\n no shutdown",
+    "markDeleted": false,
+    "policyId": "POLICY-41400",
+    "priority": 900,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "ADMIN_STATE": "true",
+      "CONF": " vrf forwarding MGMT\n ip address 192.168.12.112 255.255.255.0\n negotiation auto",
+      "INTF_NAME": "GigabitEthernet1",
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-41400",
+      "PRIORITY": "900"
+    },
+    "templateName": "GigabitEthernet_mgmt",
+    "updateTimestamp": "2026-12-04T00:20:19.908Z"
+  },
+  {
+    "createTimestamp": "2026-12-04T00:20:19.628Z",
+    "description": null,
+    "entityName": "SWITCH",
+    "entityType": "switch",
+    "generatedConfig": "",
+    "markDeleted": false,
+    "policyId": "POLICY-41330",
+    "priority": 2000,
+    "source": "",
+    "switchId": "9S3F1H79UZU",
+    "templateInputs": {
+      "DEVICE_TYPE": "iosxe",
+      "POLICY_DESC": "",
+      "POLICY_ID": "POLICY-41330",
+      "PRIORITY": "2000"
+    },
+    "templateName": "device_type",
+    "updateTimestamp": "2026-12-04T00:20:19.628Z"
+  }
+]

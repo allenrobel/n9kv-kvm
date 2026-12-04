@@ -1,5 +1,8 @@
 # Golden baseline: changes requested by the cisco.nd test session
 
+> ND 4.2.1 was replaced by ND 4.4.1.93 on 2026-12-03, and `topology_nd421.yaml` / `golden/nd421/` were renamed to `nd441`. "ND 4.2.1" and
+> `nd421` below refer to that testbed as it was when this was written.
+
 Date: 2026-11-13. From the Claude session working in `~/ansible_collections/cisco/nd`. Applies to both testbeds (ND 4.2.1 `S1_*` and
 ND 4.3.1 `S3_*`); 4.3.1 names are used below.
 

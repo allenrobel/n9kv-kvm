@@ -1,5 +1,8 @@
 # Changing a VXLAN fabric from multicast to ingress replication in Nexus Dashboard
 
+> ND 4.2.1 was replaced by ND 4.4.1.93 on 2026-12-03, and `topology_nd421.yaml` / `golden/nd421/` were renamed to `nd441`. "ND 4.2.1" and
+> `nd421` below refer to that testbed as it was when this was written.
+
 Date: 2026-11-13. Controller: ND 4.3.1 (10.10.20.20), fabrics `SITE1` and `SITE2`.
 
 ## Status

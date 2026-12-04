@@ -79,20 +79,20 @@ def test_fabric_state_from_a_snapshot_uses_the_setting_alone():
 
 
 def test_testbed_state_is_the_common_fabric_state():
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     live = {n: _fabric("ingress", None, None, name=n) for n in topo.mode_fabrics}
     assert replication.testbed_state(topo, live) == "ingress"
 
 
 def test_testbed_state_is_mid_when_fabrics_disagree():
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     assert topo.mode_fabrics == ("SITE1", "SITE2")
     live = {"SITE1": _fabric("ingress", None, None, name="SITE1"), "SITE2": _fabric("multicast", None, None, name="SITE2")}
     assert replication.testbed_state(topo, live) == "mid"
 
 
 def test_testbed_state_is_mid_when_one_fabric_is_mid():
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
     live = {"SITE1": _fabric("ingress", {"S1_SP1": {"base_multicast_11_1"}}, {"S1_SP1": 0}), "SITE2": _fabric("ingress", None, None, name="SITE2")}
     assert replication.testbed_state(topo, live) == "mid"
 

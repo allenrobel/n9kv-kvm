@@ -1,4 +1,4 @@
-"""golden_drift link classes, run against the committed nd421/nd431 snapshots as the live state (and mutated copies of them)."""
+"""golden_drift link classes, run against the committed nd441/nd431 snapshots as the live state (and mutated copies of them)."""
 
 import copy
 from dataclasses import replace
@@ -59,7 +59,7 @@ def _with(topo: Topology, site1_links=(), site2_links=(), generated=(), isn=None
     return replace(topo, fabrics=fabrics, isn=replace(topo.isn, links=topo.isn.links if isn is None else isn))
 
 
-@pytest.fixture(params=["nd421", "nd431"])
+@pytest.fixture(params=["nd441", "nd431"])
 def lab(request):
     version = request.param
     topo = load(BASE / f"topology_{version}_base.yaml")
@@ -67,9 +67,9 @@ def lab(request):
 
 
 @pytest.fixture
-def nd421():
-    topo = load(BASE / "topology_nd421_base.yaml")
-    return topo, read_live_from_snapshot(SNAPSHOTS / "nd421", topo)
+def nd441():
+    topo = load(BASE / "topology_nd441_base.yaml")
+    return topo, read_live_from_snapshot(SNAPSHOTS / "nd441", topo)
 
 
 def _fabric(topo: Topology, name: str):
@@ -91,13 +91,13 @@ def _site_topo(topo: Topology) -> Topology:
     return _with(topo, SITE1_LINKS, SITE2_LINKS, [BG_UNDERLAY, BG_OVERLAY], isn)
 
 
-def test_no_link_drift_on_the_golden_lab(nd421):
-    topo, live = nd421
+def test_no_link_drift_on_the_golden_lab(nd441):
+    topo, live = nd441
     assert _run(_site_topo(topo), live) == []
 
 
-def test_isn_link_policy_mismatch_reports_different(nd421):
-    topo, live = nd421
+def test_isn_link_policy_mismatch_reports_different(nd441):
+    topo, live = nd441
     drifts = _run(_with(topo, SITE1_LINKS, SITE2_LINKS, [BG_UNDERLAY, BG_OVERLAY]), live)  # the shipped isn.links, as golden has them
     assert [d.kind for d in drifts] == ["different"]
     drift = drifts[0]
@@ -108,8 +108,8 @@ def test_isn_link_policy_mismatch_reports_different(nd421):
     assert drift.fix.body["srcSwitchId"] == "9S3F1H79UZU"
 
 
-def test_missing_policy_yields_put_link_with_numbered_body(nd421):
-    topo, live = nd421
+def test_missing_policy_yields_put_link_with_numbered_body(nd441):
+    topo, live = nd441
     _link(live, "SITE1", "LINK-UUID-6000")["configData"] = None
     drifts = _run(_site_topo(topo), live)
     assert [d.kind for d in drifts] == ["missing"]
@@ -123,16 +123,16 @@ def test_missing_policy_yields_put_link_with_numbered_body(nd421):
     assert drifts[0].live == "none" and drifts[0].golden == "numbered 10.14.0.5/.6"
 
 
-def test_different_ip_yields_different(nd421):
-    topo, live = nd421
+def test_different_ip_yields_different(nd441):
+    topo, live = nd441
     _link(live, "SITE1", "LINK-UUID-6000")["configData"]["templateInputs"]["srcIp"] = "10.14.0.9"
     drifts = _run(_site_topo(topo), live)
     assert [d.kind for d in drifts] == ["different"]
     assert "10.14.0.5" in drifts[0].golden and "10.14.0.9" in drifts[0].live
 
 
-def test_numbered_body_follows_live_orientation_and_inputs_override(nd421):
-    topo, live = nd421
+def test_numbered_body_follows_live_orientation_and_inputs_override(nd441):
+    topo, live = nd441
     obj = _link(live, "SITE1", "LINK-UUID-78870")  # live src is S1_LE3, golden lists the spine first
     golden = replace(SITE1_LINKS[3], inputs={"mtu": 1500})
     body = numbered_link_body(obj, golden)
@@ -154,15 +154,15 @@ def test_numbered_body_follows_live_orientation_and_inputs_override(nd421):
     }
 
 
-def test_inputs_in_golden_are_compared(nd421):
-    topo, live = nd421
+def test_inputs_in_golden_are_compared(nd441):
+    topo, live = nd441
     golden = [replace(SITE1_LINKS[1], inputs={"mtu": 1500})] + SITE1_LINKS[:1] + SITE1_LINKS[2:]
     drifts = _run(_with(topo, golden, SITE2_LINKS, [BG_UNDERLAY, BG_OVERLAY], _site_topo(topo).isn.links), live)
     assert [d.kind for d in drifts] == ["different"]
 
 
-def test_extra_tool_link_offers_adopt_and_clear(nd421):
-    topo, live = nd421
+def test_extra_tool_link_offers_adopt_and_clear(nd441):
+    topo, live = nd441
     obj = _link(live, "SITE1", "LINK-UUID-78870")
     obj["configData"] = {"policyType": "ebgpVrfLite", "templateInputs": {"srcIpAddressMask": "10.1.1.1/30", "dstIpAddress": "10.1.1.2"}}
     site = _site_topo(topo)
@@ -179,8 +179,8 @@ def test_extra_tool_link_offers_adopt_and_clear(nd421):
     assert drift.fix is None
 
 
-def test_cross_fabric_link_is_reported_once(nd421):
-    topo, live = nd421
+def test_cross_fabric_link_is_reported_once(nd441):
+    topo, live = nd441
     obj = copy.deepcopy(_link(live, "SITE1", "LINK-UUID-13140"))  # a discovered S1_LE2 <-> S1_LE1 link, now carrying a policy
     obj["configData"] = {"policyType": "ebgpVrfLite", "templateInputs": {}}
     live["SITE1"].links = [o for o in live["SITE1"].links if o["linkId"] != "LINK-UUID-13140"] + [obj]
@@ -190,8 +190,8 @@ def test_cross_fabric_link_is_reported_once(nd421):
     assert drifts[0].fabric == "SITE1"
 
 
-def test_generated_link_missing_policy_fixes_via_owner_deploy(nd421):
-    topo, live = nd421
+def test_generated_link_missing_policy_fixes_via_owner_deploy(nd441):
+    topo, live = nd441
     for fabric in ("SITE1", "SITE2"):
         _link(live, fabric, "LINK-UUID-99850")["configData"] = None
     site = _site_topo(topo)
@@ -201,8 +201,8 @@ def test_generated_link_missing_policy_fixes_via_owner_deploy(nd421):
     assert drifts[0].delete is None and drifts[0].adopt is None
 
 
-def test_generated_link_wrong_policy_and_absent(nd421):
-    topo, live = nd421
+def test_generated_link_wrong_policy_and_absent(nd441):
+    topo, live = nd441
     site = _site_topo(topo)
     assert drift_generated_links(site, _fabric(site, "SITE1"), live) == []
     for fabric in ("SITE1", "SITE2"):
@@ -229,30 +229,30 @@ def _subject(o: dict) -> str:
     return f"{o['srcSwitchName']} {o['srcInterfaceName']} <-> {o['dstSwitchName']} {o['dstInterfaceName']}"
 
 
-def test_missing_link_object_is_reported_without_fix(nd421):
-    topo, live = nd421
+def test_missing_link_object_is_reported_without_fix(nd441):
+    topo, live = nd441
     live["SITE1"].links = [o for o in live["SITE1"].links if o["linkId"] != "LINK-UUID-6000"]
     drifts = _run(_site_topo(topo), live)
     assert [(d.kind, d.fix) for d in drifts] == [("missing", None)]
 
 
-def test_format_report_lines_are_stable_and_hostname_based(nd421):
-    topo, live = nd421
+def test_format_report_lines_are_stable_and_hostname_based(nd441):
+    topo, live = nd441
     _link(live, "SITE1", "LINK-UUID-6000")["configData"] = None
     drifts = _run(_site_topo(topo), live)
     assert format_report(drifts) == ("SITE1 links      MISSING policy  S1_SP1 Ethernet1/2 <-> S1_LE1 Ethernet1/1   golden=numbered 10.14.0.5/.6  live=none")
     assert format_report([]) == ""
 
 
-def test_generated_link_satisfied_if_any_list_has_the_policy(nd421):
-    topo, live = nd421
+def test_generated_link_satisfied_if_any_list_has_the_policy(nd441):
+    topo, live = nd441
     _link(live, "SITE2", "LINK-UUID-99850")["configData"] = None
     site = _site_topo(topo)
     assert drift_generated_links(site, _fabric(site, "SITE1"), live) == []
 
 
-def test_missing_isn_link_is_reported_once(nd421):
-    topo, live = nd421
+def test_missing_isn_link_is_reported_once(nd441):
+    topo, live = nd441
     for fabric in ("SITE1", "ISN"):
         live[fabric].links = [o for o in live[fabric].links if o["linkId"] != "LINK-UUID-78520"]
     seen: set = set()
@@ -261,8 +261,8 @@ def test_missing_isn_link_is_reported_once(nd421):
     assert [(d.kind, d.fix) for d in missing] == [("missing", None)]
 
 
-def test_isn_fix_keeps_live_orientation(nd421):
-    topo, live = nd421
+def test_isn_fix_keeps_live_orientation(nd441):
+    topo, live = nd441
     obj = _link(live, "SITE2", "LINK-UUID-122220")
     for key in ("FabricName", "SwitchId", "InterfaceName", "SwitchName"):
         obj["src" + key], obj["dst" + key] = obj["dst" + key], obj["src" + key]
@@ -320,8 +320,8 @@ def _adopted(topo: Topology, drifts: list[Drift]) -> Topology:
     return _with_interfaces(topo, extra)
 
 
-def test_the_golden_lab_residue_is_what_the_dumps_hold(nd421):
-    topo, live = nd421
+def test_the_golden_lab_residue_is_what_the_dumps_hold(nd441):
+    topo, live = nd441
     extras = [d for d in _run_interfaces(_with_interfaces(topo), live) if d.kind == "extra"]
     bg1 = [d for d in extras if d.subject.startswith("S1_BG1 ") and d.delete.action == "reset_interface"]
     assert len([d for d in bg1 if d.live.startswith("trunkHost")]) == 19
@@ -343,8 +343,8 @@ def test_no_interface_drift_on_the_golden_lab(lab):
     assert _run_interfaces(_adopted(topo, drifts), live) == []  # once the residue is adopted into golden, nothing is left
 
 
-def test_explicit_port_different_reports_compared_inputs_only(nd421):
-    topo, live = nd421
+def test_explicit_port_different_reports_compared_inputs_only(nd441):
+    topo, live = nd441
     golden = _with_interfaces(topo)
     policy = _iface(live, "SITE1", "S1_TOR1", "Ethernet1/3")["configData"]["networkOS"]["policy"]
     policy["ptp"] = True
@@ -361,23 +361,23 @@ def test_explicit_port_different_reports_compared_inputs_only(nd421):
     assert drift.fix.body["configData"]["mode"] == "access"
 
 
-def test_explicit_port_missing_live_offers_put(nd421):
-    topo, live = nd421
+def test_explicit_port_missing_live_offers_put(nd441):
+    topo, live = nd441
     live["SITE1"].interfaces["S1_TOR1"] = [i for i in live["SITE1"].interfaces["S1_TOR1"] if i["interfaceName"] != "Ethernet1/3"]
     drift = next(d for d in _run_interfaces(_with_interfaces(topo), live) if d.subject == "S1_TOR1 Ethernet1/3")
     assert drift.kind == "missing" and drift.live == "none" and drift.fix is not None and drift.fix.action == "put_interface"
 
 
-def test_accessvlan_compares_as_a_string(nd421):
-    topo, live = nd421
+def test_accessvlan_compares_as_a_string(nd441):
+    topo, live = nd441
     golden = _with_interfaces(topo, [("SITE1", InterfaceIntent("S1_TOR1", "Ethernet1/9", "trunkHost", inputs={"accessVlan": 1, "allowedVlans": "none"}))])
     for value in (1, "1"):
         _iface(live, "SITE1", "S1_TOR1", "Ethernet1/9")["configData"]["networkOS"]["policy"]["accessVlan"] = value
         assert [d for d in _run_interfaces(golden, live) if d.subject == "S1_TOR1 Ethernet1/9"] == []
 
 
-def test_free_port_with_description_residue_is_extra_with_reset(nd421):
-    topo, live = nd421
+def test_free_port_with_description_residue_is_extra_with_reset(nd441):
+    topo, live = nd441
     _iface(live, "SITE1", "S1_BG1", "Ethernet1/5")["configData"]["networkOS"]["policy"]["description"] = "test"
     drift = next(d for d in _run_interfaces(_with_interfaces(topo), live) if d.subject == "S1_BG1 Ethernet1/5")
     assert drift.kind == "extra"
@@ -387,16 +387,16 @@ def test_free_port_with_description_residue_is_extra_with_reset(nd421):
     assert drift.adopt == Adoption(("fabrics", "SITE1", "interfaces"), {"switch": "S1_BG1", "interface": "Ethernet1/5", "policy": "routedHost", "description": "test"})
 
 
-def test_role_without_defaults_is_not_checked(nd421):
-    topo, live = nd421
+def test_role_without_defaults_is_not_checked(nd441):
+    topo, live = nd441
     _iface(live, "SITE1", "S1_BG1", "Ethernet1/5")["configData"]["networkOS"]["policy"]["description"] = "test"
     fabrics = [replace(f, defaults={k: v for k, v in f.defaults.items() if k != "borderGateway"}) for f in _with_interfaces(topo).fabrics]
     drifts = _run_interfaces(replace(topo, fabrics=fabrics), live)
     assert not [d for d in drifts if d.subject.startswith("S1_BG1")]
 
 
-def test_link_endpoints_and_port_channel_members_are_never_extra(nd421):
-    topo, live = nd421
+def test_link_endpoints_and_port_channel_members_are_never_extra(nd441):
+    topo, live = nd441
     golden = _with_interfaces(topo)
     baseline = _run_interfaces(golden, live)
     for host, name in (("S1_SP1", "Ethernet1/2"), ("S1_LE1", "Ethernet1/2"), ("S1_LE1", "Ethernet1/1")):
@@ -406,8 +406,8 @@ def test_link_endpoints_and_port_channel_members_are_never_extra(nd421):
     assert _run_interfaces(golden, live) == baseline
 
 
-def test_extra_vpc_offers_real_delete(nd421):
-    topo, live = nd421
+def test_extra_vpc_offers_real_delete(nd441):
+    topo, live = nd441
     live["SITE1"].interfaces["S1_LE1"].append({"interfaceName": "vpc200", "interfaceType": "vpc", "switchId": "9UDEG98YLEY", "configData": None})
     drift = next(d for d in _run_interfaces(_with_interfaces(topo), live) if d.subject == "S1_LE1 vpc200")
     assert drift.kind == "extra" and drift.delete is not None and drift.delete.action == "delete_interface"
@@ -415,8 +415,8 @@ def test_extra_vpc_offers_real_delete(nd421):
     assert drift.adopt is not None and drift.adopt.entry["type"] == "vpc"
 
 
-def test_generated_logical_interfaces_are_ignored(nd421):
-    topo, live = nd421
+def test_generated_logical_interfaces_are_ignored(nd441):
+    topo, live = nd441
     golden = _with_interfaces(topo)
     baseline = _run_interfaces(golden, live)
     live["SITE1"].interfaces["S1_LE1"].append({"interfaceName": "Ethernet1/1.2", "interfaceType": "subInterface", "switchId": "9UDEG98YLEY", "configData": None})
@@ -426,8 +426,8 @@ def test_generated_logical_interfaces_are_ignored(nd421):
     assert not subjects & {"S1_LE1 port-channel500", "S1_LE1 port-channel1", "S1_LE1 vPC1", "S1_LE1 Vlan3600", "S1_LE1 Vlan1", "S1_LE1 Vlan2001"}
 
 
-def test_unrelated_svi_and_orphan_subinterface_are_extra(nd421):
-    topo, live = nd421
+def test_unrelated_svi_and_orphan_subinterface_are_extra(nd441):
+    topo, live = nd441
     live["SITE1"].interfaces["S1_LE1"] += [
         {"interfaceName": "Vlan777", "interfaceType": "svi", "switchId": "9UDEG98YLEY", "configData": None},
         {"interfaceName": "Ethernet1/20.5", "interfaceType": "subInterface", "switchId": "9UDEG98YLEY", "configData": None},
@@ -436,8 +436,8 @@ def test_unrelated_svi_and_orphan_subinterface_are_extra(nd421):
     assert {"S1_LE1 Vlan777", "S1_LE1 Ethernet1/20.5"} <= subjects
 
 
-def test_core_router_switches_are_skipped(nd421):
-    topo, live = nd421
+def test_core_router_switches_are_skipped(nd441):
+    topo, live = nd441
     live["ISN"].interfaces["WAN1"].append({"interfaceName": "vpc9", "interfaceType": "vpc", "switchId": "X", "configData": None})
     fabrics = [replace(f, defaults={"coreRouter": {"policyType": "routedHost"}}) if f.name == "ISN" else f for f in topo.fabrics]
     assert _run_interfaces(replace(topo, fabrics=fabrics), live, names=("ISN",)) == []
@@ -511,8 +511,8 @@ def test_no_overlay_pair_switch_or_settings_drift_on_the_golden_lab(full_lab):
     assert _non_link(topo, live) == []
 
 
-def test_missing_tor_attachment_fixes_with_attach_payload_including_interfaces(nd421):
-    topo, live = nd421
+def test_missing_tor_attachment_fixes_with_attach_payload_including_interfaces(nd441):
+    topo, live = nd441
     live["SITE1"].network_attachments = [a for a in live["SITE1"].network_attachments if a["switchName"] != "S1_TOR1"]
     drifts = [d for d in drift_overlay(topo, live) if d.cls == "attachments"]
     assert [(d.kind, d.subject) for d in drifts] == [("missing", "LAB_NET1 S1_TOR1")]
@@ -525,8 +525,8 @@ def test_missing_tor_attachment_fixes_with_attach_payload_including_interfaces(n
     assert drifts[0].fix == Op("attach", "SITE1", "POST", "/fabrics/SITE1/networkAttachments", body)
 
 
-def test_attachment_interfaces_compare_order_insensitively_and_difference_is_reported(nd421):
-    topo, live = nd421
+def test_attachment_interfaces_compare_order_insensitively_and_difference_is_reported(nd441):
+    topo, live = nd441
     row = next(a for a in live["SITE2"].network_attachments if a["switchName"] == "S2_LE1")
     row["interfaces"] = [{"mode": "access", "interfaceRange": "Ethernet1/2"}]
     assert drift_overlay(topo, live) == []  # same range and mode in another key order is no drift
@@ -536,8 +536,8 @@ def test_attachment_interfaces_compare_order_insensitively_and_difference_is_rep
     assert drifts[0].fix is not None and drifts[0].fix.action == "attach"
 
 
-def test_extra_attachment_offers_adopt_or_detach(nd421):
-    topo, live = nd421
+def test_extra_attachment_offers_adopt_or_detach(nd441):
+    topo, live = nd441
     row = next(a for a in live["SITE1"].network_attachments if a["switchName"] == "S1_LE1")
     live["SITE1"].network_attachments.append({**row, "switchName": "S1_LE3", "switchId": live["SITE1"].switches["S1_LE3"]["serialNumber"]})
     drifts = drift_overlay(topo, live)
@@ -548,9 +548,9 @@ def test_extra_attachment_offers_adopt_or_detach(nd421):
     assert delete.body["attachments"][0]["attach"] is False and delete.body["attachments"][0]["networkName"] == "LAB_NET1"
 
 
-def test_extra_attachment_detach_lists_no_ports(nd421):
+def test_extra_attachment_detach_lists_no_ports(nd441):
     """ND 4.2.1: a network detach that lists the row's ports only removes the ports and keeps the switch attached."""
-    topo, live = nd421
+    topo, live = nd441
     port = [{"interfaceRange": "Ethernet1/9", "mode": "access"}]
     row = next(a for a in live["SITE1"].network_attachments if a["switchName"] == "S1_LE1")
     live["SITE1"].network_attachments.append({**row, "switchName": "S1_LE3", "switchId": live["SITE1"].switches["S1_LE3"]["serialNumber"], "interfaces": port})
@@ -561,8 +561,8 @@ def test_extra_attachment_detach_lists_no_ports(nd421):
     ]
 
 
-def test_extra_network_delete_detaches_with_no_ports(nd421):
-    topo, live = nd421
+def test_extra_network_delete_detaches_with_no_ports(nd441):
+    topo, live = nd441
     live["SITE2"].networks.append({"networkName": "STRAY", "networkId": 30009, "vlanId": 9, "vrfName": "LAB"})
     switch = live["SITE2"].switches["S2_LE1"]
     port = [{"interfaceRange": "Ethernet1/2", "mode": "access"}]
@@ -575,8 +575,8 @@ def test_extra_network_delete_detaches_with_no_ports(nd421):
     }
 
 
-def test_extra_network_offers_adopt_or_delete_after_detach(nd421):
-    topo, live = nd421
+def test_extra_network_offers_adopt_or_delete_after_detach(nd441):
+    topo, live = nd441
     live["SITE2"].networks.append({"networkName": "STRAY", "networkId": 30009, "vlanId": 9, "vrfName": "LAB", "l3Data": {"gatewayIpv4Address": "10.9.9.1/24"}})
     switch = live["SITE2"].switches["S2_LE1"]
     live["SITE2"].network_attachments.append(
@@ -595,8 +595,8 @@ def test_extra_network_offers_adopt_or_delete_after_detach(nd421):
     assert ops[2] == Op("delete_network", "SITE2", "DELETE", "/fabrics/SITE2/networks/STRAY", None)
 
 
-def test_extra_vrf_without_attachments_deletes_directly(nd421):
-    topo, live = nd421
+def test_extra_vrf_without_attachments_deletes_directly(nd441):
+    topo, live = nd441
     live["SITE1"].vrfs.append({"vrfName": "STRAY", "vrfId": 50009, "vlanId": 2009, "vrfType": "vxlanIbgp"})
     drifts = drift_overlay(topo, live)
     assert [(d.cls, d.kind, d.subject) for d in drifts] == [("vrfs", "extra", "STRAY")]
@@ -604,14 +604,14 @@ def test_extra_vrf_without_attachments_deletes_directly(nd421):
     assert drifts[0].adopt is not None and drifts[0].adopt.section == ("overlay", "vrfs")
 
 
-def test_msd_propagated_network_in_site1_is_not_extra(nd421):
-    topo, live = nd421
+def test_msd_propagated_network_in_site1_is_not_extra(nd441):
+    topo, live = nd441
     assert any(n["networkName"] == "LAB_NET1" for n in live["SITE1"].networks)  # the propagated copy
     assert [d for d in drift_overlay(topo, live) if d.cls in ("vrfs", "networks")] == []
 
 
-def test_msd_object_missing_everywhere_is_missing_with_the_overlay_post(nd421):
-    topo, live = nd421
+def test_msd_object_missing_everywhere_is_missing_with_the_overlay_post(nd441):
+    topo, live = nd441
     for name in ("SITE1", "SITE2"):
         live[name].networks = []
     drifts = drift_overlay(topo, live)
@@ -621,15 +621,15 @@ def test_msd_object_missing_everywhere_is_missing_with_the_overlay_post(nd421):
     assert fix.body["networks"][0]["networkName"] == "LAB_NET1" and fix.body["networks"][0]["fabricName"] == "MSD"
 
 
-def test_overlay_object_key_difference_ignores_type_fields(nd421):
-    topo, live = nd421
+def test_overlay_object_key_difference_ignores_type_fields(nd441):
+    topo, live = nd441
     live["SITE1"].networks[0]["l3Data"]["gatewayIpv4Address"] = "192.0.1.254/24"
     drifts = drift_overlay(topo, live)
     assert [d.kind for d in drifts] == ["different"] and "192.0.1.1/24" in drifts[0].golden and "192.0.1.254/24" in drifts[0].live
 
 
-def test_vpc_pair_missing_and_extra(nd421):
-    topo, live = nd421
+def test_vpc_pair_missing_and_extra(nd441):
+    topo, live = nd441
     live["SITE1"].vpc_pairs = [p for p in live["SITE1"].vpc_pairs if p["switchName"] != "S1_LE3" and p["peerSwitchName"] != "S1_LE3"]
     drifts = [d for d in drift_pairs(topo, live) if d.subject.startswith("S1_LE")]
     assert [(d.kind, d.subject) for d in drifts] == [("missing", "S1_LE3 <-> S1_LE4")]
@@ -660,8 +660,8 @@ def test_tor_pair_missing_and_extra(full_lab):
     assert all("resources" not in item for item in extra.delete.body)
 
 
-def test_wrong_switch_role_fixes_with_set_role(nd421):
-    topo, live = nd421
+def test_wrong_switch_role_fixes_with_set_role(nd441):
+    topo, live = nd441
     live["SITE1"].switches["S1_LE1"]["switchRole"] = "spine"
     drifts = drift_switches(topo, live)
     assert [(d.kind, d.subject) for d in drifts] == [("different", "S1_LE1")]
@@ -670,8 +670,8 @@ def test_wrong_switch_role_fixes_with_set_role(nd421):
     assert drifts[0].golden == "leaf" and drifts[0].live == "spine"
 
 
-def test_missing_switch_and_switch_in_another_fabric(nd421):
-    topo, live = nd421
+def test_missing_switch_and_switch_in_another_fabric(nd441):
+    topo, live = nd441
     del live["SITE1"].switches["S1_LE4"]
     drifts = {d.subject: d for d in drift_switches(topo, live)}
     assert drifts["S1_LE4"].kind == "missing" and drifts["S1_LE4"].fix == Op("add_switch", "SITE1", "POST", "/fabrics/SITE1/switches", None)
@@ -681,8 +681,8 @@ def test_missing_switch_and_switch_in_another_fabric(nd421):
     assert not [d for d in drift_switches(topo, live) if d.subject == "S2_BG1" and d.kind == "extra"]
 
 
-def test_extra_switch_is_reported_with_no_delete(nd421):
-    topo, live = nd421
+def test_extra_switch_is_reported_with_no_delete(nd441):
+    topo, live = nd441
     live["SITE1"].switches["S1_NEW"] = {"hostname": "S1_NEW", "serialNumber": "SN9", "switchRole": "leaf", "fabricManagementIp": "192.168.12.99"}
     drifts = drift_switches(topo, live)
     assert [(d.kind, d.subject) for d in drifts] == [("extra", "S1_NEW")]
@@ -690,8 +690,8 @@ def test_extra_switch_is_reported_with_no_delete(nd421):
     assert drifts[0].adopt == Adoption(("fabrics", "SITE1", "switches"), {"hostname": "S1_NEW", "ip": "192.168.12.99", "role": "leaf"})
 
 
-def test_settings_difference_fixes_with_one_merged_put(nd421):
-    topo, live = nd421
+def test_settings_difference_fixes_with_one_merged_put(nd441):
+    topo, live = nd441
     live["SITE1"].settings["management"]["bgpLoopbackIpRange"] = "10.99.0.0/22"
     live["SITE1"].settings["management"]["nveLoopbackIpRange"] = "10.98.0.0/22"
     drifts = drift_settings(topo, live)
@@ -706,15 +706,15 @@ def test_settings_difference_fixes_with_one_merged_put(nd421):
     assert drifts[0].golden == "10.11.0.0/22" and drifts[0].live == "10.99.0.0/22"
 
 
-def test_settings_key_outside_golden_is_not_drift(nd421):
-    topo, live = nd421
+def test_settings_key_outside_golden_is_not_drift(nd441):
+    topo, live = nd441
     live["SITE1"].settings["management"]["someLiveOnlyKey"] = "x"
     live["SITE1"].settings["management"]["cdp"] = not live["SITE1"].settings["management"].get("cdp", False)
     assert drift_settings(topo, live) == []
 
 
-def test_compute_orders_classes_stably(nd421):
-    topo, live = nd421
+def test_compute_orders_classes_stably(nd441):
+    topo, live = nd441
     live["SITE1"].settings["management"]["bgpLoopbackIpRange"] = "10.99.0.0/22"
     live["SITE1"].switches["S1_NEW"] = {"hostname": "S1_NEW", "serialNumber": "SN9", "switchRole": "leaf", "fabricManagementIp": "1.1.1.1"}
     _link(live, "SITE1", "LINK-UUID-6000")["configData"] = None
@@ -740,8 +740,8 @@ def _stray_network(live, fabrics, attach_on="S1_LE1"):
     return serial
 
 
-def test_propagated_copy_of_an_extra_group_object_is_not_an_extra(nd421):
-    topo, live = nd421
+def test_propagated_copy_of_an_extra_group_object_is_not_an_extra(nd441):
+    topo, live = nd441
     serial = _stray_network(live, ["MSD", "SITE1", "SITE2"])
     drifts = drift_overlay(topo, live)
     assert [(d.cls, d.fabric, d.kind) for d in drifts] == [("networks", "MSD", "extra")]
@@ -751,8 +751,8 @@ def test_propagated_copy_of_an_extra_group_object_is_not_an_extra(nd421):
     assert ops[-1] == Op("delete_network", "MSD", "DELETE", "/fabrics/MSD/networks/TEST_NET", None)
 
 
-def test_snapshot_group_extra_held_by_all_members_is_one_extra(nd421):
-    topo, live = nd421
+def test_snapshot_group_extra_held_by_all_members_is_one_extra(nd441):
+    topo, live = nd441
     _stray_network(live, ["SITE1", "SITE2"])
     drifts = drift_overlay(topo, live)
     assert [(d.cls, d.fabric, d.kind) for d in drifts] == [("networks", "MSD", "extra")]
@@ -760,10 +760,10 @@ def test_snapshot_group_extra_held_by_all_members_is_one_extra(nd421):
 
 
 def test_campus_reset_body_uses_ios_xe():
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
-    live = read_live_from_snapshot(HERE / "tests" / "fixtures" / "snapshots" / "nd421", topo)
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
+    live = read_live_from_snapshot(HERE / "tests" / "fixtures" / "snapshots" / "nd441", topo)
     resets = [d for d in compute(topo, live) if d.cls == "interfaces" and d.kind == "extra" and d.subject.startswith("C1_LE1 ") and isinstance(d.delete, Op)]
-    assert resets, "expected campus interface residue in the nd421 snapshot"
+    assert resets, "expected campus interface residue in the nd441 snapshot"
     for d in resets:
         assert d.delete.action == "reset_interface"
         assert d.delete.body["configData"]["networkOS"]["networkOSType"] == "ios-xe"
@@ -774,8 +774,8 @@ def test_campus_reset_body_uses_ios_xe():
 
 
 def test_explicit_interface_on_ios_xe_switch_uses_ios_xe():
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="multicast")
-    live = read_live_from_snapshot(HERE / "tests" / "fixtures" / "snapshots" / "nd421", topo)
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="multicast")
+    live = read_live_from_snapshot(HERE / "tests" / "fixtures" / "snapshots" / "nd441", topo)
     fab = next(f for f in topo.fabrics if f.name == "CAMPUS1")
     intent = InterfaceIntent("C1_LE1", "GigabitEthernet1/0/9", "iosXeTrunkHost", description="x")
     fab = replace(fab, interfaces=[intent])
@@ -785,8 +785,8 @@ def test_explicit_interface_on_ios_xe_switch_uses_ios_xe():
     assert cfg["networkOS"]["networkOSType"] == "ios-xe" and cfg["mode"] == "trunk"
 
 
-def test_interface_marked_for_deletion_is_not_drift(nd421):
-    topo, live = nd421
+def test_interface_marked_for_deletion_is_not_drift(nd441):
+    topo, live = nd441
     pending = {
         "interfaceName": "Port-channel10",
         "interfaceType": "portChannel",
@@ -824,19 +824,19 @@ def _member_drift(topo, live) -> list[Drift]:
     return [d for d in _run_interfaces(_with_interfaces(topo), live) if d.subject == "S1_LE3 Ethernet1/10"]
 
 
-def test_member_of_a_live_port_channel_is_not_a_free_port(nd421):
-    topo, live = nd421
+def test_member_of_a_live_port_channel_is_not_a_free_port(nd441):
+    topo, live = nd441
     _bundle(live, "S1_LE3", "Ethernet1/10", 501)
     live["SITE1"].interfaces["S1_LE3"].append(_channel_row("port-channel501", LIVE_CHANNEL))
     assert not _member_drift(topo, live)
 
 
 @pytest.mark.parametrize("row", [_channel_row("Port-channel501", DELETED_CHANNEL), _channel_row("Port-channel501", None), None])
-def test_member_of_a_port_channel_gone_from_intent_is_a_free_port(nd421, row):
+def test_member_of_a_port_channel_gone_from_intent_is_a_free_port(nd441, row):
     """A test deletes a port-channel and the switch still has the members bundled (`operData.portChannelId`) while ND's intent for them is
     already routedHost. ND keeps the channel as an `interface_delete` row, as a row without a policy (seen on ND 4.2.1 after
     nd_interface_port_channel_access), or not at all. The member is drift now, not only after the next deploy."""
-    topo, live = nd421
+    topo, live = nd441
     _bundle(live, "S1_LE3", "Ethernet1/10", 501)
     if row:
         live["SITE1"].interfaces["S1_LE3"].append(row)
@@ -844,22 +844,22 @@ def test_member_of_a_port_channel_gone_from_intent_is_a_free_port(nd421, row):
     assert drift.kind == "extra" and drift.live.startswith("routedHost") and drift.delete.action == "reset_interface"
 
 
-def test_port_without_operational_data_is_not_a_free_port(nd421):
+def test_port_without_operational_data_is_not_a_free_port(nd441):
     """Unknown membership is not "free": a port ND has no operData for is left unchecked, as before."""
-    topo, live = nd421
+    topo, live = nd441
     _bundle(live, "S1_LE3", "Ethernet1/10", 501).pop("operData")
     assert not _member_drift(topo, live)
 
 
-def test_member_of_another_live_port_channel_stays_excluded(nd421):
-    topo, live = nd421
+def test_member_of_another_live_port_channel_stays_excluded(nd441):
+    topo, live = nd441
     _bundle(live, "S1_LE3", "Ethernet1/10", 502)
     live["SITE1"].interfaces["S1_LE3"] += [_channel_row("Port-channel501", DELETED_CHANNEL), _channel_row("port-channel502", LIVE_CHANNEL)]
     assert not _member_drift(topo, live)
 
 
-def test_logical_interface_names_compare_case_insensitively(nd421):
-    topo, live = nd421
+def test_logical_interface_names_compare_case_insensitively(nd441):
+    topo, live = nd441
     golden = _with_interfaces(topo)
     baseline = _run_interfaces(golden, live)
     _iface(live, "SITE1", "S1_LE1", "port-channel500")["interfaceName"] = "Port-channel500"
@@ -928,11 +928,11 @@ def test_native_converts_only_known_boolean_inputs():
     assert policy["cdp"] is False and policy["adminState"] is True
 
 
-def test_tor_recommendation_for_another_leaf_pair_is_not_a_pairing(nd421):
+def test_tor_recommendation_for_another_leaf_pair_is_not_a_pairing(nd441):
     """ND answers the golden pair's accessAssociations query with a recommendation record when the ToR is paired elsewhere:
     isRecommended false, remarks "Already paired with (...)", resources holding only the ToR port-channel id. That is a MISSING
     pair, not a present one; and the same record seen for a non-golden pair is not an extra."""
-    topo, live = nd421
+    topo, live = nd441
     pair = next(p for p in topo.tor_pairs if p.fabric == "SITE1")
     serial = {h: s["serialNumber"] for h, s in live["SITE1"].switches.items()}
     recommendation = {
@@ -963,9 +963,9 @@ def test_routed_entry_under_a_trunk_role_default_uses_the_routed_seed():
     assert po["configData"]["networkOS"]["policy"] == {"policyType": "l3Po", "adminState": True, "mtu": 9216, "description": "parent"}
 
 
-def test_missing_logical_interface_is_created_with_a_post(nd421):
+def test_missing_logical_interface_is_created_with_a_post(nd441):
     """ND has no object to PUT for a port-channel that does not exist yet; an ethernet port always exists and keeps the PUT."""
-    topo, live = nd421
+    topo, live = nd441
     live["SITE1"].interfaces["S1_TOR1"] = [i for i in live["SITE1"].interfaces["S1_TOR1"] if i["interfaceName"].lower() != "port-channel10"]
     intent = InterfaceIntent("S1_TOR1", "port-channel10", "l3Po", type="portChannel", description="parent", inputs={"mtu": "9216"})
     drift = next(d for d in _run_interfaces(_with_interfaces(topo, [("SITE1", intent)]), live) if d.subject == "S1_TOR1 port-channel10")
@@ -976,8 +976,8 @@ def test_missing_logical_interface_is_created_with_a_post(nd421):
     assert drift.fix.body["interfaces"][0]["configData"]["networkOS"]["policy"]["policyType"] == "l3Po"
 
 
-def test_listed_l3po_as_golden_is_no_drift(nd421):
-    topo, live = nd421
+def test_listed_l3po_as_golden_is_no_drift(nd441):
+    topo, live = nd441
     po = _iface(live, "SITE1", "S1_TOR1", "port-channel10")
     description = po["configData"]["networkOS"]["policy"].get("description", "")
     intent = InterfaceIntent("S1_TOR1", "port-channel10", "l3Po", type="portChannel", description=description, inputs={"mtu": "9216"})
@@ -991,8 +991,8 @@ def _ingress(topo: Topology) -> Topology:
     return replace(topo, replication_mode="ingress", mode_fabrics=("SITE1", "SITE2"))
 
 
-def test_missing_group_member_is_a_drift_with_an_add_member_fix(nd421):
-    topo, live = nd421
+def test_missing_group_member_is_a_drift_with_an_add_member_fix(nd441):
+    topo, live = nd441
     live["MSD"].members = ["SITE2", "ISN"]
     drifts = drift_members(topo, live)
     assert [(d.cls, d.fabric, d.kind, d.subject) for d in drifts] == [("members", "MSD", "missing", "SITE1")]
@@ -1000,16 +1000,16 @@ def test_missing_group_member_is_a_drift_with_an_add_member_fix(nd421):
     assert drifts[0].delete is None and drifts[0].adopt is None
 
 
-def test_extra_group_member_is_reported_only(nd421):
-    topo, live = nd421
+def test_extra_group_member_is_reported_only(nd441):
+    topo, live = nd441
     live["MSD"].members = [*live["MSD"].members, "CAMPUS1"]
     drifts = drift_members(topo, live)
     assert [(d.kind, d.subject) for d in drifts] == [("extra", "CAMPUS1")]
     assert drifts[0].fix is None and drifts[0].delete is None and drifts[0].adopt is None
 
 
-def test_golden_lab_has_no_member_drift_and_compute_places_members_after_switches(nd421):
-    topo, live = nd421
+def test_golden_lab_has_no_member_drift_and_compute_places_members_after_switches(nd441):
+    topo, live = nd441
     assert drift_members(topo, live) == []
     live["MSD"].members = ["ISN"]
     live["SITE1"].switches["S1_NEW"] = {"hostname": "S1_NEW", "serialNumber": "SN9", "switchRole": "leaf", "fabricManagementIp": "1.1.1.1"}
@@ -1017,8 +1017,8 @@ def test_golden_lab_has_no_member_drift_and_compute_places_members_after_switche
     assert classes[:2] == ["switches", "members"]
 
 
-def test_ingress_member_copy_without_enable_ir_is_different_with_a_put_and_deploy_fix(nd421):
-    topo, live = nd421
+def test_ingress_member_copy_without_enable_ir_is_different_with_a_put_and_deploy_fix(nd441):
+    topo, live = nd441
     topo = _ingress(topo)
     drifts = [d for d in drift_overlay(topo, live) if d.cls == "networks"]
     assert [(d.fabric, d.kind, d.subject) for d in drifts] == [("SITE1", "different", "LAB_NET1"), ("SITE2", "different", "LAB_NET1")]
@@ -1034,31 +1034,31 @@ def test_ingress_member_copy_without_enable_ir_is_different_with_a_put_and_deplo
     assert serials
 
 
-def test_ingress_member_copy_with_no_attached_switch_gets_only_the_put(nd421):
-    topo, live = nd421
+def test_ingress_member_copy_with_no_attached_switch_gets_only_the_put(nd441):
+    topo, live = nd441
     live["SITE2"].network_attachments = [r for r in live["SITE2"].network_attachments if r["networkName"] != "LAB_NET1"]
     fixes = {d.fabric: d.fix for d in drift_overlay(_ingress(topo), live) if d.cls == "networks"}
     assert isinstance(fixes["SITE2"], list) and [o.action for o in fixes["SITE2"]] == ["put_network_ir"]  # no deploy with switchIds []
     assert isinstance(fixes["SITE1"], list) and [o.action for o in fixes["SITE1"]] == ["put_network_ir", "deploy_network_ir"]
 
 
-def test_ingress_member_copy_with_enable_ir_is_not_drift(nd421):
-    topo, live = nd421
+def test_ingress_member_copy_with_enable_ir_is_not_drift(nd441):
+    topo, live = nd441
     for name in ("SITE1", "SITE2"):
         live[name].networks[0]["l2Data"]["fabricData"]["enableIr"] = True
     assert [d for d in drift_overlay(_ingress(topo), live) if d.cls == "networks"] == []
 
 
-def test_enable_ir_is_not_compared_in_multicast_mode(nd421):
-    topo, live = nd421
+def test_enable_ir_is_not_compared_in_multicast_mode(nd441):
+    topo, live = nd441
     assert live["SITE1"].networks[0]["l2Data"]["fabricData"]["enableIr"] is False
     for t in (topo, replace(topo, replication_mode="multicast", mode_fabrics=("SITE1", "SITE2"))):
         assert [d for d in drift_overlay(t, live) if d.cls == "networks"] == []
 
 
-def test_put_settings_fix_for_ingress_carries_no_multicast_only_key(nd421):
-    topo, live = nd421
-    topo = load(HERE / "topology_nd421.yaml", replication_mode="ingress")
+def test_put_settings_fix_for_ingress_carries_no_multicast_only_key(nd441):
+    topo, live = nd441
+    topo = load(HERE / "topology_nd441.yaml", replication_mode="ingress")
     live["SITE1"].settings["management"]["replicationMode"] = "multicast"
     live["SITE1"].settings["management"]["multicastGroupSubnet"] = "239.1.1.0/25"
     drifts = [d for d in drift_settings(topo, live) if d.fabric == "SITE1"]
@@ -1069,8 +1069,8 @@ def test_put_settings_fix_for_ingress_carries_no_multicast_only_key(nd421):
 
 
 @pytest.fixture
-def full421(nd421):
-    topo, live = nd421
+def full421(nd441):
+    topo, live = nd441
     _with_tor_associations(topo, live)
     return topo, live
 

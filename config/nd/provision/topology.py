@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Declarative testbed description consumed by provision.py (see topology_nd421.yaml for the schema by example)."""
+"""Declarative testbed description consumed by provision.py (see topology_nd441.yaml for the schema by example)."""
 from __future__ import annotations
 
 import copy

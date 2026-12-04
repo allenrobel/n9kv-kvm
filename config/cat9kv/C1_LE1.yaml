@@ -1,6 +1,6 @@
 ---
-# C1_LE1.yaml - Catalyst 9000v campus leaf managed by ND 4.2.1 (fabric CAMPUS1).
-# C<n> marks the campus fabric; n follows the odd-site = ND 4.2.1 rule (S1/S2 are ND 4.2.1, S3/S4 the ND 4.3.1 mirror).
+# C1_LE1.yaml - Catalyst 9000v campus leaf managed by ND 4.4.1 (fabric CAMPUS1).
+# C<n> marks the campus fabric; n follows the odd-site = ND 4.4.1 rule (S1/S2 are ND 4.4.1, which replaced ND 4.2.1 on 2026-12-03; S3/S4 the ND 4.3.1 mirror).
 # One fabric link to the campus spine on the highest port the 9-NIC launch provides (GigabitEthernet1/0/8), so
 # 1/0/1..1/0/7 stay free for the cisco.nd IOS-XE interface tests. The link was cabled live (`cat9kv.py --attach`).
 name: C1_LE1

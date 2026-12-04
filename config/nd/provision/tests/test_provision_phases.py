@@ -1403,11 +1403,16 @@ def _site1_only():
 def test_phase_switches_retries_config_save_while_nd_reports_the_import_in_progress():
     site1, topo = _site1_only()
     client = _StubClientImportRefusesSave(
-        site1, ["Switch S1_LE3 / 92615XPSM8T - Switch import is not yet completed.", "Switch(es) are either reloading or not reachable. "]
+        site1,
+        [
+            "Switch S1_LE3 / 92615XPSM8T - Switch import is not yet completed.",
+            "Switch(es) are either reloading or not reachable. ",
+            "Switch(es) are reloading, please ensure switches are reachable and then perform Recalculate Config. ",
+        ],
     )
     Provisioner(client, topo).phase_switches()
     posts = [call[1] for call in _posts(client)]
-    assert posts.count("/fabrics/SITE1/actions/configSave") == 3
+    assert posts.count("/fabrics/SITE1/actions/configSave") == 4
     assert posts.index("/fabrics/SITE1/actions/deploy") > max(i for i, p in enumerate(posts) if p == "/fabrics/SITE1/actions/configSave")
 
 

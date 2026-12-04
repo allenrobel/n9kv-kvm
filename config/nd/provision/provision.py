@@ -410,8 +410,8 @@ class Provisioner:
                     break
         return failures
 
-    # configSave answers HTTP 500 with one of these while ND 4.4 is still importing a switch of the fabric.
-    IMPORT_IN_PROGRESS = ("Switch import is not yet completed", "are either reloading or not reachable")
+    # configSave answers HTTP 500 with one of these while ND is still importing a switch of the fabric (the last one is ND 4.3.1's wording).
+    IMPORT_IN_PROGRESS = ("Switch import is not yet completed", "are either reloading or not reachable", "Switch(es) are reloading")
 
     def _config_save_after_import(self, fabric_name: str) -> None:
         """configSave, retried every 30 s for up to `import_timeout` while ND reports an import in progress. The switch

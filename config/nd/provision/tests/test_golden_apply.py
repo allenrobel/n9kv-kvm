@@ -4,7 +4,7 @@ import pytest
 import requests
 
 import provision
-from golden_apply import ApplyError, Applier
+from golden_apply import ApplyError, Applier, spare_link_subnets
 from golden_drift import Op
 from provision import Provisioner
 from tests.test_provision_phases import StubClient, _topo
@@ -29,8 +29,9 @@ class Stub(StubClient):
 
     def put(self, path, json=None):
         self.calls.append(("PUT", path, json))
-        if self.put_errors:
-            raise self.put_errors.pop(0)
+        error = self.put_errors.pop(0) if self.put_errors else None
+        if error is not None:
+            raise error
         return None
 
     def delete(self, path):
@@ -444,3 +445,92 @@ def test_an_item_repeated_across_merged_attach_ops_is_sent_once():
 
     (merged,) = coalesce_attachments([both("SN-LE1", "SN-LE2"), both("SN-LE2", "SN-LE1"), _att("attach", "SITE1", "LAB", "SN-BG1")])
     assert [i["switchId"] for i in merged.body["attachments"]] == ["SN-LE1", "SN-LE2", "SN-BG1"]
+
+
+# --- numbered links ND refuses because another link holds the pinned /30 (ND 4.4 allocates in its own order) ---
+
+
+ALLOCATION_ERROR = 'PUT /links/A -> HTTP 400: {"message":"IP/Subnet allocation failed: 10.14.0.0/30 is allocated to [X/S1_SP1]."}'
+
+
+def _link_op(link_id, src_ip, dst_ip, fabric="SITE1"):
+    body = {"srcSwitchName": "S", "configData": {"policyType": "numbered", "templateInputs": {"srcIp": src_ip, "dstIp": dst_ip, "mtu": 9216}}}
+    return Op("put_link", fabric, "PUT", f"/links/{link_id}", body)
+
+
+def _ips(call):
+    inputs = call[2]["configData"]["templateInputs"]
+    return call[1], inputs["srcIp"], inputs["dstIp"]
+
+
+def test_a_refused_link_address_parks_the_unsent_links_on_spare_subnets_then_pins_them():
+    client = Stub(put_errors=[RuntimeError(ALLOCATION_ERROR)])
+    ops = [_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.0.5", "10.14.0.6")]
+
+    _applier(client).apply(ops)
+
+    assert [_ips(c) for c in client.writes] == [
+        ("/links/A", "10.14.0.2", "10.14.0.1"),  # refused
+        ("/links/A", "10.14.0.254", "10.14.0.253"),  # parked, oriented like the pinned body (higher address on the source side)
+        ("/links/B", "10.14.0.249", "10.14.0.250"),
+        ("/links/A", "10.14.0.2", "10.14.0.1"),
+        ("/links/B", "10.14.0.5", "10.14.0.6"),
+    ]
+    assert client.writes[1][2]["configData"]["templateInputs"]["mtu"] == 9216  # the rest of the body is the pinned one
+
+
+def test_parking_skips_a_spare_subnet_the_baseline_uses():
+    topo = _topo()
+    site1 = next(f for f in topo.fabrics if f.name == "SITE1")
+    first = site1.links[0]
+    taken = type(first)(first.src, first.src_if, first.dst, first.dst_if, "numbered", "10.14.0.253", "10.14.0.254", {})
+    object.__setattr__(site1, "links", [*site1.links, taken])
+
+    assert next(spare_link_subnets(topo, "10.14.0.2")) == ("10.14.0.249", "10.14.0.250")
+    assert next(spare_link_subnets(_topo(), "10.14.0.2")) == ("10.14.0.253", "10.14.0.254")
+    assert next(spare_link_subnets(_topo(), "10.99.7.2")) == ("10.99.7.253", "10.99.7.254")
+
+
+def test_links_of_another_fabric_or_already_sent_are_not_parked():
+    client = Stub(put_errors=[None, RuntimeError(ALLOCATION_ERROR)])
+    ops = [_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.0.5", "10.14.0.6"), _link_op("C", "10.24.0.1", "10.24.0.2", fabric="SITE2")]
+
+    _applier(client).apply(ops)
+
+    assert [c[1] for c in client.writes] == ["/links/A", "/links/B", "/links/B", "/links/B", "/links/C"]
+
+
+def test_a_refused_parking_put_stops_the_restore_naming_the_link():
+    client = Stub(put_errors=[RuntimeError(ALLOCATION_ERROR), RuntimeError("PUT /links/A -> HTTP 400: no")])
+
+    with pytest.raises(ApplyError, match=r"put_link PUT /links/A: could not park the link on 10\.14\.0\.25[34]"):
+        _applier(client).apply([_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.0.5", "10.14.0.6")])
+
+    assert len(client.writes) == 2
+
+
+def test_a_link_still_refused_after_parking_raises_instead_of_parking_again():
+    client = Stub(put_errors=[RuntimeError(ALLOCATION_ERROR), None, RuntimeError(ALLOCATION_ERROR)])
+
+    with pytest.raises(ApplyError, match="IP/Subnet allocation failed"):
+        _applier(client).apply([_link_op("A", "10.14.0.2", "10.14.0.1")])
+
+    assert len(client.writes) == 3
+
+
+def test_a_link_error_that_is_not_an_allocation_refusal_is_not_parked():
+    client = Stub(put_errors=[RuntimeError("PUT /links/A -> HTTP 500: boom")])
+
+    with pytest.raises(ApplyError, match="boom"):
+        _applier(client).apply([_link_op("A", "10.14.0.2", "10.14.0.1"), _link_op("B", "10.14.0.5", "10.14.0.6")])
+
+    assert len(client.writes) == 1
+
+
+def test_a_refused_link_without_numbered_addresses_is_not_parked():
+    client = Stub(put_errors=[RuntimeError(ALLOCATION_ERROR)])
+
+    with pytest.raises(ApplyError, match="IP/Subnet allocation failed"):
+        _applier(client).apply([Op("put_link", "SITE1", "PUT", "/links/A", {"configData": {"policyType": "ebgpVrfLite", "templateInputs": {}}})])
+
+    assert len(client.writes) == 1

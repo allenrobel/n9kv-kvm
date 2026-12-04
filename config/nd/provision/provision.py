@@ -231,6 +231,7 @@ class Provisioner:
         self.topo = topo
         self.dry_run = dry_run
         self.settle_seconds = settle_seconds
+        self.import_timeout: float = 1800  # how long phase_switches waits for ND to finish importing added switches
 
     # -- helpers -------------------------------------------------------------------------------------------
     def _log(self, msg: str) -> None:
@@ -402,7 +403,27 @@ class Provisioner:
                     break
         return failures
 
-    def config_deploy(self, fabric_name: str) -> None:
+    # configSave answers HTTP 500 with one of these while ND 4.4 is still importing a switch of the fabric.
+    IMPORT_IN_PROGRESS = ("Switch import is not yet completed", "are either reloading or not reachable")
+
+    def _config_save_after_import(self, fabric_name: str) -> None:
+        """configSave, retried every 30 s for up to `import_timeout` while ND reports an import in progress. The switch
+        listing cannot prove the import is over: ND 4.4.1.93 shows a just-added switch as normal and reachable for
+        some seconds before the import (and the reload it causes) starts. Any other error is raised at once."""
+        deadline = time.time() + self.import_timeout
+        while True:
+            try:
+                self._post(f"/fabrics/{fabric_name}/actions/configSave", None, timeout=FABRIC_ACTION_TIMEOUT)
+                return
+            except RuntimeError as exc:
+                if not any(text in str(exc) for text in self.IMPORT_IN_PROGRESS):
+                    raise
+                if time.time() >= deadline:
+                    raise TimeoutError(f"{fabric_name}: import still in progress after {self.import_timeout}s: {str(exc)[:300]}") from exc
+                self._log(f"{fabric_name}: ND is still importing switches; retrying configSave in 30 s")
+                time.sleep(30)
+
+    def config_deploy(self, fabric_name: str, wait_for_import: bool = False) -> None:
         """The GUI's "Recalculate and Deploy": configSave (recalculate intent from the fabric settings + policies)
         followed by deploy (push pending config). Both are synchronous and can run for minutes. The older
         actions/configDeploy is deprecated on 4.3.1 and, as observed there, never generated the underlay intent.
@@ -412,7 +433,10 @@ class Provisioner:
         expected config (the import-time defaults), emit `no vlan 1` and abort the whole switch; the next deploy
         uses the fresh intent and succeeds. So after deploying, if anything is still pending, report the failed
         commands and deploy once more."""
-        self._post(f"/fabrics/{fabric_name}/actions/configSave", None, timeout=FABRIC_ACTION_TIMEOUT)
+        if wait_for_import:
+            self._config_save_after_import(fabric_name)
+        else:
+            self._post(f"/fabrics/{fabric_name}/actions/configSave", None, timeout=FABRIC_ACTION_TIMEOUT)
         started = time.strftime("%Y-%m-%dT%H:%M:%S", time.gmtime())
         self._post(f"/fabrics/{fabric_name}/actions/deploy", None, timeout=FABRIC_ACTION_TIMEOUT)
         if self.dry_run:
@@ -487,7 +511,7 @@ class Provisioner:
                 for s in fabric.switches:
                     if s.platform == "ios-xe" and s.hostname in present:
                         self._ensure_mgmt_cdp_off(fabric.name, present[s.hostname]["serialNumber"], s.ip)
-            self.config_deploy(fabric.name)
+            self.config_deploy(fabric.name, wait_for_import=True)
 
     # -- phase: vpc ------------------------------------------------------------------------------------------
     def phase_vpc(self) -> None:

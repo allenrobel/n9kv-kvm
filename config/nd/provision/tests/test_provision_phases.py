@@ -1359,3 +1359,53 @@ def test_phase_switches_rerun_waits_for_listed_switches_to_finish_importing_befo
     save = client.calls.index(("POST", "/fabrics/SITE1/actions/configSave", None))
     reads_before_save = [c for c in client.calls[:save] if c[:2] == ("GET", "/fabrics/SITE1/switches")]
     assert len(reads_before_save) >= 4  # three reads still reloading, then the one that shows every switch reachable
+
+
+class _StubClientImportRefusesSave(StubClient):
+    """SITE1 is fully listed and looks imported, but configSave is refused with `refusals` (one HTTP 500 per call) first:
+    ND 4.4.1.93 still shows a just-added switch as normal/ok for some seconds before the import starts, so the listing
+    cannot prove the import is over."""
+
+    def __init__(self, fabric, refusals: list[str]) -> None:
+        super().__init__({("/fabrics/SITE1/switches", ()): _already_present(fabric)})
+        self.refusals = list(refusals)
+
+    def post(self, path: str, json=None, timeout=None):
+        if path == "/fabrics/SITE1/actions/configSave" and self.refusals:
+            self.calls.append(("POST", path, json))
+            raise RuntimeError(f'POST {path} -> HTTP 500: {{"code":500,"description":"","message":"{self.refusals.pop(0)}"}}')
+        return super().post(path, json, timeout)
+
+
+def _site1_only():
+    topo = _topo()
+    site1 = next(f for f in topo.fabrics if f.name == "SITE1")
+    return site1, replace(topo, fabrics=[site1])
+
+
+def test_phase_switches_retries_config_save_while_nd_reports_the_import_in_progress():
+    site1, topo = _site1_only()
+    client = _StubClientImportRefusesSave(
+        site1, ["Switch S1_LE3 / 92615XPSM8T - Switch import is not yet completed.", "Switch(es) are either reloading or not reachable. "]
+    )
+    Provisioner(client, topo).phase_switches()
+    posts = [call[1] for call in _posts(client)]
+    assert posts.count("/fabrics/SITE1/actions/configSave") == 3
+    assert posts.index("/fabrics/SITE1/actions/deploy") > max(i for i, p in enumerate(posts) if p == "/fabrics/SITE1/actions/configSave")
+
+
+def test_phase_switches_does_not_retry_config_save_on_another_error():
+    site1, topo = _site1_only()
+    client = _StubClientImportRefusesSave(site1, ["Fabric is in deployment-freeze mode"])
+    with pytest.raises(RuntimeError, match="deployment-freeze"):
+        Provisioner(client, topo).phase_switches()
+    assert [call[1] for call in _posts(client)].count("/fabrics/SITE1/actions/configSave") == 1
+
+
+def test_phase_switches_gives_up_on_an_import_that_never_ends():
+    site1, topo = _site1_only()
+    client = _StubClientImportRefusesSave(site1, ["Switch(es) are either reloading or not reachable. "] * 10_000)
+    prov = Provisioner(client, topo)
+    prov.import_timeout = 0.05
+    with pytest.raises(TimeoutError, match=r"SITE1: import still in progress after 0.05s: .*reloading or not reachable"):
+        prov.phase_switches()

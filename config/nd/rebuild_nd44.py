@@ -49,6 +49,9 @@ BOOTSTRAP_ACCEPTED = ("Cluster bootstrap initiated successfully.", "Bootstrap co
 # Only the end of the output is searched: an earlier log line that mentions a timeout must not turn a real failure into a two-hour wait.
 NOT_READY = (
     "Telemetry Collection service not available",
+    # 4.4.1.111, minutes after the install completed: PUT /fabrics/<name> -> HTTP 500 "...Failed to send request to the internal service: Get
+    # https://nae-configservice-svc...: no such host". The service ND forwards the fabric to is not deployed yet.
+    "Failed to send request to the internal service",
     "the API is not ready",
     "timed out",
     "Connection refused",

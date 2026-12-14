@@ -383,6 +383,19 @@ def test_wait_recognises_the_login_answer_of_a_node_that_is_still_bootstrapping(
     assert len(runner.calls) == 3
 
 
+def test_wait_repeats_while_an_internal_service_nd_forwards_the_fabric_to_is_not_deployed_yet(host):
+    undeployed = (
+        'RuntimeError: PUT /fabrics/SITE1 -> HTTP 500: {"code":500,"description":"","message":"Failed to handle configurations: Failed to make request: '
+        'Failed to send request to the internal service: Get \\"https://nae-configservice-svc.cisco-nir.svc.cluster.case.local:11443/api/telemetry/v2/config\\": '
+        "dial tcp: lookup nae-configservice-svc.cisco-nir.svc.cluster.case.local on 100.80.0.2:53: no such host"
+    )
+    runner = Runner([("--phase fabrics", [Result(1, undeployed), OK])])
+
+    _rebuild(host, runner).wait()
+
+    assert len(runner.calls) == 2
+
+
 def test_wait_judges_by_the_end_of_the_output_not_by_an_earlier_line(host):
     output = "read /fabrics failed (Read timed out.); treating as empty\n" + "log line\n" * 20 + "POST /fabrics -> HTTP 400: bad payload"
     runner = Runner([("--phase fabrics", Result(1, output))])

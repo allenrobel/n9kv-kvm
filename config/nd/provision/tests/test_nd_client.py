@@ -106,3 +106,29 @@ def test_login_does_not_raise_when_200_body_is_json_dict(monkeypatch):
     monkeypatch.setattr(client.session, "post", lambda *args, **kwargs: resp)
 
     client.login()  # must not raise
+
+
+def test_request_logs_in_again_and_repeats_once_when_the_session_has_expired(monkeypatch):
+    """ND 4.4.1.111 ended the session about 20 minutes into `--phase switches`: POST .../configSave -> HTTP 401 "Authorization field missing"."""
+    client = _client()
+    answers = [_FakeResponse(401, '{"error": "Authorization field missing"}', method="POST"), _FakeJsonResponse({"ok": True}, method="POST")]
+    sent: list[str] = []
+    logins: list[int] = []
+    monkeypatch.setattr(client.session, "request", lambda method, url, **kwargs: (sent.append(url), answers.pop(0))[1])
+    monkeypatch.setattr(client, "login", lambda: logins.append(1))
+
+    assert client.post("/fabrics/SITE2/actions/configSave") == {"ok": True}
+
+    assert len(sent) == 2 and sent[0] == sent[1] and logins == [1]
+
+
+def test_request_reports_a_401_that_a_new_login_does_not_cure(monkeypatch):
+    client = _client()
+    monkeypatch.setattr(client.session, "request", lambda method, url, **kwargs: _FakeResponse(401, '{"error": "Authorization field missing"}', method="GET"))
+    logins: list[int] = []
+    monkeypatch.setattr(client, "login", lambda: logins.append(1))
+
+    with pytest.raises(RuntimeError, match="HTTP 401"):
+        client.get("/fabrics")
+
+    assert logins == [1]

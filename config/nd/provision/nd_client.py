@@ -62,7 +62,13 @@ class NDClient:
     def request(self, method: str, path: str, **kwargs: Any) -> requests.Response:
         url = path if path.startswith("http") else f"{self.url}{self.BASE}{path}"
         kwargs.setdefault("timeout", self.timeout)
-        return self.session.request(method, url, **kwargs)
+        resp = self.session.request(method, url, **kwargs)
+        if resp.status_code == 401:
+            # The session ended under a long phase (ND 4.4.1.111: about 20 minutes into `--phase switches`). ND refused the request, so
+            # it is safe to send again once logged in; a second 401 is returned for the caller to report.
+            self.login()
+            resp = self.session.request(method, url, **kwargs)
+        return resp
 
     def _json(self, resp: requests.Response, path: str) -> Any:
         method = resp.request.method

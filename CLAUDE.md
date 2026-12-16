@@ -99,7 +99,9 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
 - **ND has multiple coexisting versions** (`nd_321e.sh`, `nd_411g.sh`, `nd-42-1-*-node*.sh`, …). Each is a distinct VM definition; the lab can run several
   ND clusters simultaneously on different bridges. The numeric suffixes (`.105`, `.119`, `.4`) are the management IP last octet, not version numbers.
   The retired `nd.4.2.1.10.node1` is kept shut off (disks under `/var/lib/libvirt/images/nd/4.2.1.10/`) and shares 10.10.20.10 with
-  the running ND 4.4 build (`nd.4.4.<build>.node1`): never run both. ND 4.4 dropped the app virtual profile, so `nd-4-4-node1.sh <build>` uses the
+  the running ND 4.4 build (`nd.4.4.<build>.node1`): never run both. Likewise `nd.4.3.1.175.node1` is kept shut off and shares 10.10.20.20 with
+  the running `nd.4.3.1.185.node1` (installed from scratch on 2026-12-16, `nd-4-3-1-185-node1.sh`; see the 4.3.1.185 notes in
+  `config/nd/provision/README.md`). ND 4.4 dropped the app virtual profile, so `nd-4-4-node1.sh <build>` uses the
   data profile (32 vCPU / 128 GB / 3 TB).
 - **ND 4.4 dev builds are reinstalled, never upgraded.** Each new build is a qcow2 under `/iso1/nd/beta/<build>/`; `config/nd/rebuild_nd44.py <build>`
   rebuilds the 10.10.20.10 testbed from it to zero drift (steps `preflight retire launch firstboot bootstrap wait provision restore`, `--from` to

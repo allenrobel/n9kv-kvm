@@ -61,6 +61,31 @@ ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from this testbed'
   `uv run config/nd/rebuild_nd44.py <build>` (see its docstring) retires the previous build, installs and bootstraps the new one, waits for
   its services, runs every phase here, then `golden.py restore` and `drift`. `--from <step>` resumes after a failure.
 
+## ND 4.3.1.185 notes (reinstall from 4.3.1.175, 2026-12-16)
+
+ND 4.3.1.185 replaced 4.3.1.175 on 10.10.20.20. An in-place upgrade is supported between the two, but it needs the upgrade ISO
+(`POST /api/v1/infra/systemSoftware/firmwares` imports `nd-dk9.<version>.iso`) and the lab host only had the fresh-install qcow2, so it was
+installed from scratch with `config/nd/nd-4-3-1-185-node1.sh` and built from `topology_nd431.yaml` with the same steps `rebuild_nd44.py` runs
+(first boot, `nd-bootstrap`, `--phase fabrics` until ND is ready, the other phases, `golden.py restore`, `drift`). `nd.4.3.1.175.node1` is kept
+shut off as the way back; it shares 10.10.20.20 and the persistent IPs, so never run both. What came up:
+
+- The node's data-network gateway is 192.168.14.2, the lab host's `BR_ND_DATA_14` address (192.168.12.2 on the other testbed). Nothing
+  answers at `.1`.
+- The bootstrap's cluster validation asks the name server (10.10.0.1) and fails the install when it does not answer within 5 seconds
+  (`check dns failed ... Timed out after waiting 5 seconds`). Encrypted DNS on the gateway caused exactly that; it has to be off. A failed
+  bootstrap was not retried in place: the domain and its two disks were deleted and the launch repeated.
+- While its services activate (about 25 minutes after the install reports complete), 4.3.1.185 answers the fabrics phase in ways
+  `rebuild_nd44.py` does not yet count as "not ready": `POST /fabrics` times out after 60 s but still creates the fabric, so the next try gets
+  HTTP 500 `The group name already exists`, and `PUT /fabrics/<name>` gets HTTP 500 `Failed to handle configurations: Failed to get email
+  settings: Internal server error; ...`. Rerunning `--phase fabrics` until it passes is all it takes.
+- ND allocated the `S3_LE1`/`S3_LE2` vPC peer-link SVI (`Vlan3600`) the /30 that the yaml pins to the `S3_SP1`-`S3_LE4` link (10.14.0.16/30),
+  so `restore` parked the five SITE1 links, pinned four and was refused on the fifth (`is allocated to [.../S3_LE1]`). Parking cannot help:
+  the holder is not a fabric link. The fix by hand: `PUT` both switches' `Vlan3600` with free addresses (10.14.0.25 and .26; ND answers 204
+  but keeps the old allocation, even after a Recalculate), then `POST /fabrics/SITE1/resources` for the link entity
+  `<serial1>~Vlan3600~<serial2>~Vlan3600` (pool `SUBNET`, `resourceValue: 10.14.0.24/30`) and for each `<serial>~Vlan3600`
+  (scope `deviceInterface`, pool `10.14.0.24/30`, the address). A `POST` for an entity that exists moves its allocation. `restore` then
+  pinned the link, deployed and `drift` exited 0. The vPC peer-link /30s are not in the baseline; on 4.3.1.175 they were .20/30 and .24/30.
+
 ## LAN1: the Classic LAN aggregation pair
 
 `LAN1` is a `classicLanEnhanced` fabric (ASN 65004, not in `MSD`) holding one vPC pair of aggregation switches: `S1_AG1`/`S1_AG2`

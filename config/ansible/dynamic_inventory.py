@@ -47,7 +47,7 @@ from os import environ
 
 ND_IP4 = environ.get("ND_IP4", "10.10.20.10")
 ND_IP4_2 = environ.get("ND_IP4_2", "10.10.20.20")
-# ND 4.3.1.175 node1 management IP; data 192.168.14.14 on BR_ND_DATA_14 (persistent data .30-.32, persistent mgmt 10.10.20.60-.62)
+# ND 4.3.1.185 node1 management IP; data 192.168.14.14 on BR_ND_DATA_14 (persistent data .30-.32, persistent mgmt 10.10.20.60-.62)
 ND_431_IP4 = environ.get("ND_431_IP4", "10.10.20.20")
 
 # SITE1 / SITE2

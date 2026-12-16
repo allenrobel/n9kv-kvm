@@ -4,7 +4,7 @@
 #
 # 4.3.1.185 replaced 4.3.1.175 on the ND 4.3.1 testbed (10.10.20.20) on 2026-12-16. It was installed from scratch from the qcow2 (an in-place
 # upgrade from .175 is supported, but needs the upgrade ISO, which was not on the lab host), then provisioned from topology_nd431.yaml.
-# It takes the addresses .175 had, so the two must never run together.
+# It took the addresses .175 had; nd.4.3.1.175.node1 and its disks were deleted once this one was verified.
 ND_VERSION=4.3.1.185
 ND_NODE=node1
 ND_SOURCE_DIR=${ND_SOURCE_ROOT:-/iso1/nd/prod}/$ND_VERSION

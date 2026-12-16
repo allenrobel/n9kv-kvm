@@ -66,8 +66,8 @@ ND 4.4.1.93 replaced ND 4.2.1.10 on 10.10.20.10 and was built from this testbed'
 ND 4.3.1.185 replaced 4.3.1.175 on 10.10.20.20. An in-place upgrade is supported between the two, but it needs the upgrade ISO
 (`POST /api/v1/infra/systemSoftware/firmwares` imports `nd-dk9.<version>.iso`) and the lab host only had the fresh-install qcow2, so it was
 installed from scratch with `config/nd/nd-4-3-1-185-node1.sh` and built from `topology_nd431.yaml` with the same steps `rebuild_nd44.py` runs
-(first boot, `nd-bootstrap`, `--phase fabrics` until ND is ready, the other phases, `golden.py restore`, `drift`). `nd.4.3.1.175.node1` is kept
-shut off as the way back; it shares 10.10.20.20 and the persistent IPs, so never run both. What came up:
+(first boot, `nd-bootstrap`, `--phase fabrics` until ND is ready, the other phases, `golden.py restore`, `drift`). `nd.4.3.1.175.node1` was kept
+shut off as the way back until the new node was verified (zero drift, host pings within and across sites), then deleted. What came up:
 
 - The node's data-network gateway is 192.168.14.2, the lab host's `BR_ND_DATA_14` address (192.168.12.2 on the other testbed). Nothing
   answers at `.1`.

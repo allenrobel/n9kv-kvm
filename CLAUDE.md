@@ -39,7 +39,8 @@ hardcoded defaults. Changing IPs/credentials should be done via the env scripts,
 - Line length is **169** everywhere — `black`, `flake8`, and `pylint` are all configured to it in `pyproject.toml` / `.flake8`. Don't reformat to PEP 8's 79/88 default.
 - Unit tests (`pytest`) live in a `tests/` directory beside the code: `config/nd/provision/tests` (the bulk), `config/nd/tests`, `config/cat9kv/tests`,
   `config/8000v/tests` and `config/nexus9000v/tests`. Run them all with `uv run pytest config -q`, or one directory at a time. `config/containers/`,
-  `monitor/` and the shell scripts have none, except `nd-4-4-node1.sh`, which `config/nd/tests` runs against stub `virsh`/`qemu-img`/`virt-install`.
+  `monitor/` and the shell scripts have none, except `nd-4-4-node1.sh`, which `config/nd/tests` runs against stub `virsh`/`qemu-img`/`virt-install`,
+  and `config/lab_shutdown.sh`, which `config/tests` runs against stub `ps`/`virsh`/`sshpass`/`uv` and a fake QEMU monitor.
   The tests run without a lab, so a green run says nothing about behaviour against a live ND or switch: also validate Python changes
   with `mypy`, `flake8`, and by exercising the script against the lab (or `--dry-run` where supported), and report the two separately.
 - Use `pymarkdown scan <file>` to ensure Markdown files are formatted correctly and `pymarkdown fix <file>` to fix.
@@ -111,6 +112,9 @@ The repo is organized by **lab subsystem**, not by language. Each subdir is larg
 - **Every launch rebuilds the per-VM disk from the base image** (`_prepare_vm_disk` in all three launchers), so a plain relaunch boots day-0 and
   needs a full ND re-provision. After a host reboot relaunch with `--reuse-disk` (`site*.sh` pass it through), which keeps the existing qcow2 and
   its saved startup-config; the launcher falls back to the copy only when no disk exists.
+- **A planned host reboot starts with `config/lab_shutdown.sh`** (on the lab host, env sourced; `--dry-run` first). It checks `golden.py drift`,
+  saves every switch/router config over SSH, then stops the containers, the libvirt domains (ND, never destroyed) and last the raw-QEMU VMs through
+  their monitors. It does not reboot the host or start anything; the restart is the `--reuse-disk` relaunch above.
 - **The provision topology yaml is the golden baseline.** `config/nd/provision/golden.py restore` pushes a live ND back to `topology_nd4*.yaml`; it
   never deletes ND-generated links or switches, resets an unlisted physical port to the role default (`defaults:`) instead of deleting it, and
   really deletes only logical interfaces ND did not generate, and even with no drift it Recalculates and Deploys every golden fabric (CAMPUS1 and ISN
